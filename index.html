@@ -31,6 +31,7 @@ button,[role="button"],select,input:not([type="checkbox"]){min-height:44px}
 .lead h1 span{background:var(--yellow);color:var(--yellow-ink);padding:0 8px;border-radius:4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .lead p{margin:8px 0 0;color:var(--muted);font-size:14px;font-weight:500}
 .lead p b{color:var(--ink)}
+.last-updated{display:inline-block;margin-top:10px;padding:5px 12px;border:1.5px solid var(--ink);border-radius:999px;background:#fff;font-size:12.5px;font-weight:800}
 
 /* search */
 .search-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
@@ -318,6 +319,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
   <div class="lead">
     <h1>機種名を入れるだけ。<br><span>プライス用スペック</span>がすぐ作れる。</h1>
     <p>ハードオフ等の買い取り・販売プライス作成用。<b>機種を選ぶ → 容量と状態を確認 → コピー</b>するだけです。DBにない機種も手入力で作れます。</p>
+    <p class="last-updated" id="lastUpdatedTop">💹 相場・買取価格データ 最終更新日：<span id="lastUpdatedDate">2026年12月5日</span>（内蔵スナップショット）</p>
   </div>
 
   <!-- SEARCH -->
@@ -498,7 +500,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
     </div>
   </div>
 
-  <footer>収録機種はすべて日本国内で販売されたモデルです。スペックは価格.com・メーカー公式・キャリア公式・Wikipedia等で確認した内容のみを登録し、確認できない機種は収録していません（海外専売モデルは削除済み）。載っていない機種は手入力で作成でき、プレビュー下のリンクから価格.comで相場・スペックも確認できます。</footer>
+  <footer><span id="footerUpdated" style="font-weight:700">価格データ最終更新日：2026年12月5日（内蔵スナップショット）</span><br>収録機種はすべて日本国内で販売されたモデルです。スペックは価格.com・メーカー公式・キャリア公式・Wikipedia等で確認した内容のみを登録し、確認できない機種は収録していません（海外専売モデルは削除済み）。載っていない機種は手入力で作成でき、プレビュー下のリンクから価格.comで相場・スペックも確認できます。</footer>
 </div>
 <div class="toast" id="toast">コピーしました ✓</div>
 
@@ -1333,8 +1335,18 @@ var PRICES = {
 // ===== prices.json（GitHub版：Actionsが毎日自動更新する価格ファイル） =====
 // 同じ場所に prices.json があれば読み込んで PRICES を上書きする。
 // 無い場合（ローカル単体・プレビュー等）は内蔵スナップショットのまま動作する。
-var PRICES_UPDATED_AT = "";
+var PRICES_UPDATED_AT = "2026-12-05"; // 内蔵スナップショット時点（同梱prices.jsonのupdated_atと一致）
 var PRICES_SOURCE = "内蔵スナップショット";
+function formatUpdatedJP(s){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||""); return m ? (m[1]+"年"+(+m[2])+"月"+(+m[3])+"日") : (s||""); }
+function renderLastUpdated(n){
+  var jp = formatUpdatedJP(PRICES_UPDATED_AT);
+  var top = document.getElementById("lastUpdatedTop");
+  if(top) top.textContent = "💹 相場・買取価格データ 最終更新日：" + (jp||"―") + "（" + PRICES_SOURCE + (typeof n==="number" ? "・"+n+"件" : "") + "）";
+  var f = document.getElementById("footerUpdated");
+  if(f) f.textContent = "価格データ最終更新日：" + (jp||"―") + "（" + PRICES_SOURCE + "）";
+  var el = document.getElementById("pricesUpdated");
+  if(el) el.textContent = "価格データ：" + PRICES_SOURCE + (jp ? "・最終更新日 " + jp : "") + (typeof n==="number" ? "（"+n+"件を反映）" : "");
+}
 function loadExternalPrices(){
   if (!window.fetch) return;
   fetch("prices.json", {cache:"no-store"}).then(function(r){
@@ -1346,14 +1358,13 @@ function loadExternalPrices(){
     Object.keys(data.prices).forEach(function(k){ PRICES[k] = data.prices[k]; n++; });
     if(data.updated_at) PRICES_UPDATED_AT = data.updated_at;
     PRICES_SOURCE = "prices.json（自動更新）";
-    var el = document.getElementById("pricesUpdated");
-    if(el) el.textContent = "価格データ：" + PRICES_SOURCE + (PRICES_UPDATED_AT ? "・最終更新 " + PRICES_UPDATED_AT : "") + "（" + n + "件を反映）";
+    renderLastUpdated(n);
     if(typeof update === "function"){ try{ update(); }catch(e){} }
   }).catch(function(){
-    var el = document.getElementById("pricesUpdated");
-    if(el) el.textContent = "価格データ：内蔵スナップショットを表示中（prices.json が見つかりませんでした）";
+    renderLastUpdated(); // prices.jsonが読めない環境でも内蔵データの最終更新日を表示する
   });
 }
+renderLastUpdated();
 loadExternalPrices();
 function yenLinks(q){
   var e=encodeURIComponent(q);
@@ -1386,10 +1397,10 @@ function updateMarket(t){
     if(snap.market) h+='<div class="snap market-main"><small>'+escapeHtml(snap.market.label)+' — '+escapeHtml(snap.market.source)+'</small><strong>'+escapeHtml(snap.market.price)+'</strong><span>'+escapeHtml(snap.market.note)+'</span></div>';
     (snap.buy||[]).forEach(function(b){ h+='<div class="snap"><small>買取 — '+escapeHtml(b.site)+'</small><strong>'+escapeHtml(b.price)+'</strong><span>'+escapeHtml(b.note)+'</span></div>'; });
     h+='</div><p class="market-note" style="margin-top:8px">出典：各社公式買取価格表およびその転記まとめ（'+escapeHtml(snap.date)+'）。金額はスナップショットであり、現在の金額とは異なる場合があります。</p>';
-    if(PRICES_UPDATED_AT) h += '<p class="market-note">価格データ最終更新（prices.json）：' + escapeHtml(PRICES_UPDATED_AT) + '</p>';
+    if(PRICES_UPDATED_AT) h += '<p class="market-note">価格データ最終更新日：' + escapeHtml(formatUpdatedJP(PRICES_UPDATED_AT)) + '</p>';
     box.innerHTML=h;
   }else{
-    box.innerHTML='<div class="market-empty">この機種・容量の金額スナップショットは未収録のため、金額は表示していません。下のリンクから各サイトで最新の相場・買取価格を確認してください。</div>';
+    box.innerHTML='<div class="market-empty">この機種・容量の金額スナップショットは未収録のため、金額は表示していません。下のリンクから各サイトで最新の相場・買取価格を確認してください。</div>' + (PRICES_UPDATED_AT ? '<p class="market-note" style="margin-top:8px">価格データ最終更新日：' + escapeHtml(formatUpdatedJP(PRICES_UPDATED_AT)) + '</p>' : '');
   }
   var links=yenLinks(q);
   function fill(id, arr){ var w=$(id); w.innerHTML=""; arr.forEach(function(p){ var a=document.createElement("a"); a.href=p[1]; a.target="_blank"; a.rel="noopener"; a.textContent=p[0]+" ↗"; w.appendChild(a); }); }
