@@ -221,6 +221,16 @@ input.out{width:100%;border:1.5px solid var(--line);border-radius:12px;backgroun
 .add-modal-head h3{margin:0;font-size:17px;font-weight:900}
 .add-modal-close{flex-shrink:0;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:800;cursor:pointer;font-size:13px}
 body.modal-open{overflow:hidden}
+.settings-btn{margin-left:auto;flex-shrink:0;display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:900;font-size:14px;cursor:pointer;box-shadow:var(--shadow)}
+.settings-btn:hover{border-color:var(--blue);color:var(--blue)}
+.settings-btn:active{transform:scale(.97)}
+.lead-top{display:flex;align-items:flex-start;gap:12px;width:100%}
+.admin-note{font-size:12px;color:var(--muted);line-height:1.6;margin:6px 0 10px}
+.admin-error{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:9px 11px;font-size:13px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.admin-error.show{display:block}
+@media(prefers-color-scheme:dark){.admin-error{background:#2a1215;border-color:#7f1d1d;color:#fca5a5}}
+.admin-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.admin-actions .btn{flex:1 1 auto}
 @media(min-width:1400px){.add-plus-btn{min-height:44px;padding:6px 12px;font-size:14px;margin-top:8px}.add-plus-icon{width:28px;height:28px;font-size:20px}}
 /* GitHub package */
 .gh-panel{margin-top:16px}
@@ -353,7 +363,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
 <body>
 <div class="wrap">
   <div class="lead">
-    <h1>機種名を入れるだけ。<br><span>プライス用スペック</span>がすぐ作れる。</h1>
+    <div class="lead-top"><h1>機種名を入れるだけ。<br><span>プライス用スペック</span>がすぐ作れる。</h1><button class="settings-btn" id="openSettingsBtn" type="button" aria-haspopup="dialog" aria-controls="adminModal">⚙ 設定</button></div>
     <p>ハードオフ等の買い取り・販売プライス作成用。<b>機種を選ぶ → 容量と状態を確認 → コピー</b>するだけです。DBにない機種も手入力で作れます。</p>
     <p class="last-updated" id="lastUpdatedTop">💹 相場・買取価格データ 最終更新日：<span id="lastUpdatedDate">2026年12月5日</span>（内蔵スナップショット）</p>
   </div>
@@ -361,8 +371,8 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
   <!-- SEARCH -->
   <section class="search-card" aria-label="機種検索">
     <div class="search-label"><span>STEP 1 — 機種を選ぶ</span><span id="dbCount"></span></div>
-    <button class="add-plus-btn" id="openAddModelBtn" type="button" aria-haspopup="dialog" aria-controls="addModelModal"><span class="add-plus-icon" aria-hidden="true">＋</span>機種を追加する<span class="add-plus-sub">DBにない機種は<br>この＋ボタンから</span></button>
-    <p class="picker-hint">DBにない機種は、上の<strong>＋ボタン</strong>を押して入力するだけで追加できます（コード不要・このパソコンに保存されます）。</p>
+    <p class="picker-hint">DBにない機種の追加は、画面右上の<strong>「⚙ 設定」</strong>から管理者コードを入力した人だけが行えます（勝手な追加を防ぐため）。</p>
+    <div class="notfound" id="catalogError" role="alert"><strong>端末リスト（models.json）が読み込めませんでした。</strong><br>機種データは、プログラム（index.html）とは別のファイル <code>models.json</code> に入っています。GitHub Pagesの公開URLから開くか、下のボタンで同じ場所にある <code>models.json</code> を選んでください。（このパソコンで追加した機種は、リストが無くても残っています）<br><label class="dl-btn" for="catalogFile" style="display:inline-flex;margin-top:8px;cursor:pointer">⬆ models.json を選択して読み込む</label><input id="catalogFile" type="file" accept=".json,application/json" style="display:none"></div>
     <div class="seg" style="margin:10px 0 12px" role="tablist" aria-label="機種の選び方">
       <button id="tabIos" class="active">iPhone（プルダウン）</button>
       <button id="tabAndroid">Android（メーカー／型番）</button>
@@ -383,10 +393,38 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
         <button class="clear-btn" id="clearBtn" aria-label="クリア">×</button>
       </div>
       <div class="results" id="results"></div>
-      <div class="notfound" id="notFound">該当する機種がDBにありません。STEP 1の「＋ 機種を追加する」ボタンから追加するか、下のフォームに手入力すれば、そのままプライス用テキストが作れます。<br><a id="nfKakaku" href="#" target="_blank" rel="noopener">価格.comでこの機種を調べる ↗</a></div>
+      <div class="notfound" id="notFound">該当する機種がDBにありません。追加は画面右上の「⚙ 設定」から管理者コードを入力して行うか、下のフォームに手入力すれば、そのままプライス用テキストが作れます。<br><a id="nfKakaku" href="#" target="_blank" rel="noopener">価格.comでこの機種を調べる ↗</a></div>
       <div class="quick">
         <p>よく使う機種</p>
         <div class="chips" id="quickChips"></div>
+      </div>
+    </div>
+
+    <div class="add-modal-backdrop" id="adminModal" hidden>
+      <div class="add-modal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+      <div class="add-modal-head"><h3 id="adminTitle">⚙ 設定（管理者用）</h3><button class="add-modal-close" id="closeAdminBtn" type="button">× 閉じる</button></div>
+      <div id="adminLockedView">
+        <p class="admin-note">機種の追加は、適当に追加されてしまうのを防ぐため<strong>管理者コード</strong>が必要です。コードを知っている人だけ入力してください。（初期コードは引き継ぎメモ／READMEに記載。設定内で変更できます）</p>
+        <p class="admin-error" id="adminError"></p>
+        <div class="field"><label for="adminCodeInput">管理者コード</label><input id="adminCodeInput" type="password" autocomplete="off" placeholder="管理者コードを入力"></div>
+        <button class="btn btn-primary" id="adminUnlockBtn" type="button" style="width:100%">コードを確認して入る</button>
+        <p class="admin-note">※このコードは「勝手な追加を防ぐための簡易ロック」です。公開ページの仕組み上、厳密なセキュリティではありません。</p>
+      </div>
+      <div id="adminUnlockedView" hidden>
+        <p class="admin-note">✅ 管理者として入っています（このタブを開いている間だけ有効）。</p>
+        <button class="add-plus-btn" id="adminOpenAddBtn" type="button"><span class="add-plus-icon" aria-hidden="true">＋</span>機種を追加する<span class="add-plus-sub">追加・一覧・削除・<br>models.json書き出しはこちら</span></button>
+        <div class="field" style="margin-top:14px"><label for="adminNewCode">管理者コードを変更する <span>（4文字以上・このパソコンだけに保存）</span></label><input id="adminNewCode" type="text" autocomplete="off" placeholder="新しいコード"></div>
+        <div class="admin-actions"><button class="btn btn-ghost" id="adminChangeCodeBtn" type="button">コードを変更</button><button class="btn btn-ghost" id="adminLockBtn" type="button">🔒 ロックして閉じる</button></div>
+        <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:12px">
+          <h4 style="margin:0 0 6px;font-size:14px">🔗 GitHub連携（全端末で自動共有）</h4>
+          <p class="admin-note" style="margin:0 0 8px">設定すると、機種を追加・編集・削除したときに端末リスト（models.json）が GitHub に自動保存され、<strong>他の端末でも、ページを開き直すだけでその機種が検索・選択できる</strong>ようになります。未設定の場合は従来通り、このパソコンだけに保存されます。</p>
+          <div class="field"><label for="ghRepo">リポジトリ名 <span>（例：store-account/price-tool）</span></label><input id="ghRepo" type="text" autocomplete="off" placeholder="アカウント名/リポジトリ名"></div>
+          <div class="field"><label for="ghToken">アクセストークン <span>（この端末のブラウザ内にだけ保存され、画面には表示されません）</span></label><input id="ghToken" type="password" autocomplete="off" placeholder="トークンを入力（設定済みの場合は空欄のままでOK）"></div>
+          <div class="admin-actions"><button class="btn btn-primary" id="ghSaveBtn" type="button">連携を保存して接続テスト</button><button class="btn btn-ghost" id="ghClearBtn" type="button">連携を解除</button></div>
+          <p class="admin-note" id="ghStatus" style="margin-top:8px">GitHub連携：未設定（このパソコンだけに保存されます）</p>
+          <p class="admin-note">※トークンは端末ごとに別々に発行します（1台に1トークン・Token name は端末名）。作り方は README の「全端末で自動共有する（GitHub連携）」を見てください。ここには、この端末用に発行したトークンだけを入れてください（トークンは端末の外に出ません）。</p>
+        </div>
+      </div>
       </div>
     </div>
 
@@ -447,7 +485,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
       <div class="custom-list" id="customListWrap" style="display:none">
         <h4>追加した機種（このパソコンに保存中） <span id="customCount"></span></h4>
         <div id="customList"></div>
-        <p class="a-note" style="margin-top:8px"><b>全店舗で使えるようにするには：</b>下の「models.json を書き出す」でファイルを保存し、GitHubのリポジトリに同じ名前でアップロード（上書き）してください。ページがそのファイルを読み込んで、全店舗のプルダウン・検索にも出るようになります。逆に、他の人が作った <code>models.json</code> は「読み込む」からこのパソコンにも取り込めます。</p>
+        <p class="a-note" style="margin-top:8px"><b>端末リストは別ファイル（models.json）で管理しています：</b>下の「models.json を書き出す」は<strong>全機種入り</strong>の端末リストを保存します。GitHubのリポジトリに同じ名前でアップロード（上書き）すると、全店舗に反映されます。<strong>プログラム（index.html）を更新するときは、models.json は上書きしないでください</strong>（上書きしなければ、追加した機種はプログラム更新後も消えません）。他の人が作った <code>models.json</code> は「読み込む」からこのパソコンにも取り込めます。</p>
         <div class="a-actions">
           <button class="dl-btn" id="aExportBtn" type="button">⬇ models.json を書き出す</button>
           <button class="dl-btn" id="aCopyBtn" type="button">📋 JSONをコピー</button>
@@ -606,545 +644,23 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
     </div>
   </div>
 
-  <footer><span id="footerUpdated" style="font-weight:700">価格データ最終更新日：2026年12月5日（内蔵スナップショット）</span><br>収録機種はすべて日本国内で販売されたモデルです。スペックは価格.com・メーカー公式・キャリア公式・Wikipedia等で確認した内容のみを登録し、確認できない機種は収録していません（海外専売モデルは削除済み）。載っていない機種は、STEP 1の「＋ 機種を追加する」ボタンから入力するだけでDBに追加でき、このブラウザに保存されて次回も選べます（書き出した models.json をGitHubに上げれば全店舗でも使えます）。手入力だけでもプライスは作成でき、プレビュー下のリンクから価格.comで相場・スペックも確認できます。</footer>
+  <footer><span id="footerUpdated" style="font-weight:700">価格データ最終更新日：2026年12月5日（内蔵スナップショット）</span><br>収録機種はすべて日本国内で販売されたモデルです。スペックは価格.com・メーカー公式・キャリア公式・Wikipedia等で確認した内容のみを登録し、確認できない機種は収録していません（海外専売モデルは削除済み）。載っていない機種は、画面右上の「⚙ 設定」から管理者コードを入力した人だけが追加でき、追加分はこのブラウザに保存されて次回も選べます。端末リストはプログラム（index.html）とは別のファイル models.json で管理しているので、プログラムを更新しても、models.json を上書きしない限り追加した機種は消えません（書き出した models.json をGitHubに上げれば全店舗でも使えます）。手入力だけでもプライスは作成でき、プレビュー下のリンクから価格.comで相場・スペックも確認できます。</footer>
 </div>
 <div class="toast" id="toast">コピーしました ✓</div>
 
 <script>
-var DB = [
- // ===== iPhone =====
- {name:"iPhone 18 Pro Max", year:2026, type:"ios", os:"27", cpu:"Apple A20 Pro", ram:"", storages:["256GB","512GB","1TB","2TB"], kw:"iphone18promax アイフォン"},
- {name:"iPhone 18 Pro", year:2026, type:"ios", os:"27", cpu:"Apple A20 Pro", ram:"", storages:["256GB","512GB","1TB","2TB"], kw:"iphone18pro アイフォン"},
- {name:"iPhone Duo", year:2026, type:"ios", os:"27", cpu:"Apple A20 Pro", ram:"", storages:["256GB","512GB","1TB","2TB"], kw:"iphone duo デュオ 折りたたみ アイフォン"},
- {name:"iPhone 17 Pro Max", year:2025, type:"ios", os:"26", cpu:"Apple A19 Pro", ram:"", storages:["256GB","512GB","1TB","2TB"], kw:"iphone17promax アイフォン"},
- {name:"iPhone 17 Pro", year:2025, type:"ios", os:"26", cpu:"Apple A19 Pro", ram:"", storages:["256GB","512GB","1TB"], kw:"iphone17pro アイフォン"},
- {name:"iPhone Air", year:2025, type:"ios", os:"26", cpu:"Apple A19 Pro", ram:"", storages:["256GB","512GB","1TB"], kw:"iphone air エア アイフォン"},
- {name:"iPhone 17", year:2025, type:"ios", os:"26", cpu:"Apple A19", ram:"", storages:["256GB","512GB"], kw:"iphone17 アイフォン"},
- {name:"iPhone 16e", year:2025, type:"ios", os:"18", cpu:"Apple A18", ram:"", storages:["128GB","256GB","512GB"], kw:"iphone16e アイフォン"},
- {name:"iPhone 16 Pro Max", year:2024, type:"ios", os:"18", cpu:"Apple A18 Pro", ram:"", storages:["256GB","512GB","1TB"], kw:"iphone16promax 16promax アイフォン"},
- {name:"iPhone 16 Pro", year:2024, type:"ios", os:"18", cpu:"Apple A18 Pro", ram:"", storages:["128GB","256GB","512GB","1TB"], kw:"iphone16pro アイフォン"},
- {name:"iPhone 16 Plus", year:2024, type:"ios", os:"18", cpu:"Apple A18", ram:"", storages:["128GB","256GB","512GB"], kw:"iphone16plus アイフォン"},
- {name:"iPhone 16", year:2024, type:"ios", os:"18", cpu:"Apple A18", ram:"", storages:["128GB","256GB","512GB"], kw:"iphone16 アイフォン"},
- {name:"iPhone 15 Pro Max", year:2023, type:"ios", os:"17", cpu:"Apple A17 Pro", ram:"", storages:["256GB","512GB","1TB"], kw:"iphone15promax アイフォン"},
- {name:"iPhone 15 Pro", year:2023, type:"ios", os:"17", cpu:"Apple A17 Pro", ram:"", storages:["128GB","256GB","512GB","1TB"], kw:"iphone15pro アイフォン"},
- {name:"iPhone 15 Plus", year:2023, type:"ios", os:"17", cpu:"Apple A16 Bionic", ram:"", storages:["128GB","256GB","512GB"], kw:"iphone15plus アイフォン"},
- {name:"iPhone 15", year:2023, type:"ios", os:"17", cpu:"Apple A16 Bionic", ram:"", storages:["128GB","256GB","512GB"], kw:"iphone15 アイフォン"},
- {name:"iPhone 14 Pro Max", year:2022, type:"ios", os:"16", cpu:"Apple A16 Bionic", ram:"", storages:["128GB","256GB","512GB","1TB"], kw:"iphone14promax アイフォン"},
- {name:"iPhone 14 Pro", year:2022, type:"ios", os:"16", cpu:"Apple A16 Bionic", ram:"", storages:["128GB","256GB","512GB","1TB"], kw:"iphone14pro アイフォン"},
- {name:"iPhone 14 Plus", year:2022, type:"ios", os:"16", cpu:"Apple A15 Bionic", ram:"", storages:["128GB","256GB","512GB"], kw:"iphone14plus アイフォン"},
- {name:"iPhone 14", year:2022, type:"ios", os:"16", cpu:"Apple A15 Bionic", ram:"", storages:["128GB","256GB","512GB"], kw:"iphone14 アイフォン"},
- {name:"iPhone 13 Pro Max", year:2021, type:"ios", os:"15", cpu:"Apple A15 Bionic", ram:"", storages:["128GB","256GB","512GB","1TB"], kw:"iphone13promax アイフォン"},
- {name:"iPhone 13 Pro", year:2021, type:"ios", os:"15", cpu:"Apple A15 Bionic", ram:"", storages:["128GB","256GB","512GB","1TB"], kw:"iphone13pro アイフォン"},
- {name:"iPhone 13", year:2021, type:"ios", os:"15", cpu:"Apple A15 Bionic", ram:"", storages:["128GB","256GB","512GB"], kw:"iphone13 アイフォン"},
- {name:"iPhone 13 mini", year:2021, type:"ios", os:"15", cpu:"Apple A15 Bionic", ram:"", storages:["128GB","256GB","512GB"], kw:"iphone13mini アイフォン"},
- {name:"iPhone 12 Pro Max", year:2020, type:"ios", os:"14", cpu:"Apple A14 Bionic", ram:"", storages:["128GB","256GB","512GB"], kw:"iphone12promax アイフォン"},
- {name:"iPhone 12 Pro", year:2020, type:"ios", os:"14", cpu:"Apple A14 Bionic", ram:"", storages:["128GB","256GB","512GB"], kw:"iphone12pro アイフォン"},
- {name:"iPhone 12", year:2020, type:"ios", os:"14", cpu:"Apple A14 Bionic", ram:"", storages:["64GB","128GB","256GB"], kw:"iphone12 アイフォン"},
- {name:"iPhone 12 mini", year:2020, type:"ios", os:"14", cpu:"Apple A14 Bionic", ram:"", storages:["64GB","128GB","256GB"], kw:"iphone12mini アイフォン"},
- {name:"iPhone 11 Pro Max", year:2019, type:"ios", os:"13", cpu:"Apple A13 Bionic", ram:"", storages:["64GB","256GB","512GB"], kw:"iphone11promax アイフォン"},
- {name:"iPhone 11 Pro", year:2019, type:"ios", os:"13", cpu:"Apple A13 Bionic", ram:"", storages:["64GB","256GB","512GB"], kw:"iphone11pro アイフォン"},
- {name:"iPhone 11", year:2019, type:"ios", os:"13", cpu:"Apple A13 Bionic", ram:"", storages:["64GB","128GB","256GB"], kw:"iphone11 アイフォン"},
- {name:"iPhone SE (第3世代)", year:2022, type:"ios", os:"15", cpu:"Apple A15 Bionic", ram:"", storages:["64GB","128GB","256GB"], kw:"iphonese3 se 第3世代 アイフォン"},
- {name:"iPhone SE (第2世代)", year:2020, type:"ios", os:"13", cpu:"Apple A13 Bionic", ram:"", storages:["64GB","128GB","256GB"], kw:"iphonese2 se 第2世代 アイフォン"},
- {name:"iPhone XS Max", year:2018, type:"ios", os:"12", cpu:"Apple A12 Bionic", ram:"", storages:["64GB","256GB","512GB"], kw:"iphonexsmax アイフォン"},
- {name:"iPhone XS", year:2018, type:"ios", os:"12", cpu:"Apple A12 Bionic", ram:"", storages:["64GB","256GB","512GB"], kw:"iphonexs アイフォン"},
- {name:"iPhone XR", year:2018, type:"ios", os:"12", cpu:"Apple A12 Bionic", ram:"", storages:["64GB","128GB","256GB"], kw:"iphonexr アイフォン"},
- {name:"iPhone X", year:2017, type:"ios", os:"11", cpu:"Apple A11 Bionic", ram:"", storages:["64GB","256GB"], kw:"iphone x アイフォン"},
- {name:"iPhone 8 Plus", year:2017, type:"ios", os:"11", cpu:"Apple A11 Bionic", ram:"", storages:["64GB","128GB","256GB"], kw:"iphone8plus アイフォン"},
- {name:"iPhone 8", year:2017, type:"ios", os:"11", cpu:"Apple A11 Bionic", ram:"", storages:["64GB","128GB","256GB"], kw:"iphone8 アイフォン"},
- {name:"iPhone 7 Plus", year:2016, type:"ios", os:"10", cpu:"Apple A10 Fusion", ram:"", storages:["32GB","128GB","256GB"], kw:"iphone7plus アイフォン"},
- {name:"iPhone 7", year:2016, type:"ios", os:"10", cpu:"Apple A10 Fusion", ram:"", storages:["32GB","128GB","256GB"], kw:"iphone7 アイフォン"},
- {name:"iPhone SE (第1世代)", year:2016, type:"ios", os:"9", cpu:"Apple A9", ram:"", storages:["16GB","32GB","64GB","128GB"], kw:"iphonese1 se 第1世代 アイフォン"},
- {name:"iPhone 6s Plus", year:2015, type:"ios", os:"9", cpu:"Apple A9", ram:"", storages:["16GB","32GB","64GB","128GB"], kw:"iphone6splus アイフォン"},
- {name:"iPhone 6s", year:2015, type:"ios", os:"9", cpu:"Apple A9", ram:"", storages:["16GB","32GB","64GB","128GB"], kw:"iphone6s アイフォン"},
- // ===== Galaxy =====
- {name:"Galaxy S24 Ultra", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"12GB", storages:["256GB","512GB","1TB"], kw:"galaxy s24ultra ギャラクシー"},
- {name:"Galaxy S24+", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy s24+ ギャラクシー"},
- {name:"Galaxy S24", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"8GB", storages:["256GB","512GB"], kw:"galaxy s24 ギャラクシー"},
- {name:"Galaxy S23 Ultra", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"12GB", storages:["256GB","512GB","1TB"], kw:"galaxy s23ultra ギャラクシー"},
- {name:"Galaxy S23", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"8GB", storages:["256GB","512GB"], kw:"galaxy s23 ギャラクシー"},
- {name:"Galaxy S22 Ultra", year:2022, type:"android", os:"12", cpu:"Snapdragon 8 Gen 1", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy s22ultra ギャラクシー"},
- {name:"Galaxy S22", year:2022, type:"android", os:"12", cpu:"Snapdragon 8 Gen 1", ram:"8GB", storages:["256GB"], kw:"galaxy s22 ギャラクシー"},
- {name:"Galaxy Z Fold6", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"12GB", storages:["256GB","512GB","1TB"], kw:"galaxy fold6 フォールド ギャラクシー"},
- {name:"Galaxy Z Flip6", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy flip6 フリップ ギャラクシー"},
- {name:"Galaxy Z Fold5", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"12GB", storages:["256GB","512GB","1TB"], kw:"galaxy fold5 ギャラクシー"},
- {name:"Galaxy Z Flip5", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"8GB", storages:["256GB","512GB"], kw:"galaxy flip5 ギャラクシー"},
- {name:"Galaxy A55 5G", year:2024, type:"android", os:"14", cpu:"Exynos 1480", ram:"8GB", storages:["128GB"], kw:"galaxy a55 ギャラクシー"},
- {name:"Galaxy A54 5G", year:2023, type:"android", os:"13", cpu:"Exynos 1380", ram:"6GB", storages:["128GB"], kw:"galaxy a54 ギャラクシー"},
- {name:"Galaxy A25 5G", year:2025, type:"android", os:"15", cpu:"Exynos 1280", ram:"6GB", storages:["128GB"], kw:"galaxy a25 ギャラクシー sc-53f scg33 型番"},
- {name:"Galaxy S25 Ultra", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"12GB", storages:["256GB","512GB","1TB"], kw:"galaxy s25ultra ギャラクシー"},
- {name:"Galaxy S25+", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy s25+ ギャラクシー"},
- {name:"Galaxy S25", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy s25 ギャラクシー"},
- {name:"Galaxy Z Fold7", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"12GB", storages:["256GB","512GB","1TB"], kw:"galaxy fold7 フォールド ギャラクシー"},
- {name:"Galaxy Z Flip7", year:2025, type:"android", os:"15", cpu:"Exynos 2500", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy flip7 フリップ ギャラクシー"},
- {name:"Galaxy S24 FE", year:2024, type:"android", os:"14", cpu:"Exynos 2400e", ram:"8GB", storages:["128GB","256GB"], kw:"galaxy s24fe ギャラクシー"},
- {name:"Galaxy S23 FE", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 1", ram:"8GB", storages:["128GB","256GB"], kw:"galaxy s23fe ギャラクシー"},
- {name:"Galaxy Z Fold4", year:2022, type:"android", os:"12", cpu:"Snapdragon 8+ Gen 1", ram:"12GB", storages:["256GB","512GB","1TB"], kw:"galaxy fold4 フォールド ギャラクシー"},
- {name:"Galaxy Z Flip4", year:2022, type:"android", os:"12", cpu:"Snapdragon 8+ Gen 1", ram:"8GB", storages:["128GB","256GB"], kw:"galaxy flip4 フリップ ギャラクシー"},
- {name:"Galaxy Z Fold3", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy fold3 フォールド ギャラクシー"},
- {name:"Galaxy Z Flip3", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"8GB", storages:["128GB","256GB"], kw:"galaxy flip3 フリップ ギャラクシー"},
- {name:"Galaxy Z Fold2", year:2020, type:"android", os:"10", cpu:"Snapdragon 865+", ram:"12GB", storages:["256GB"], kw:"galaxy fold2 フォールド ギャラクシー"},
- {name:"Galaxy S21 Ultra", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy s21ultra ギャラクシー"},
- {name:"Galaxy S21+", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"8GB", storages:["128GB","256GB"], kw:"galaxy s21+ ギャラクシー"},
- {name:"Galaxy S21", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"8GB", storages:["128GB","256GB"], kw:"galaxy s21 ギャラクシー"},
- {name:"Galaxy S20+", year:2020, type:"android", os:"10", cpu:"Snapdragon 865", ram:"12GB", storages:["128GB"], kw:"galaxy s20+ ギャラクシー"},
- {name:"Galaxy S20", year:2020, type:"android", os:"10", cpu:"Snapdragon 865", ram:"12GB", storages:["128GB"], kw:"galaxy s20 ギャラクシー"},
- {name:"Galaxy Note20 Ultra", year:2020, type:"android", os:"10", cpu:"Snapdragon 865+", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy note20ultra ノート ギャラクシー"},
- {name:"Galaxy Note10+", year:2019, type:"android", os:"9", cpu:"Snapdragon 855", ram:"12GB", storages:["256GB"], kw:"galaxy note10+ ノート ギャラクシー"},
- {name:"Galaxy Note9", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"6GB", storages:["128GB","512GB"], kw:"galaxy note9 ノート ギャラクシー"},
- {name:"Galaxy Note8", year:2017, type:"android", os:"7", cpu:"Snapdragon 835", ram:"6GB", storages:["64GB"], kw:"galaxy note8 ノート ギャラクシー"},
- {name:"Galaxy S10+", year:2019, type:"android", os:"9", cpu:"Snapdragon 855", ram:"8GB", storages:["128GB","512GB"], kw:"galaxy s10+ ギャラクシー"},
- {name:"Galaxy S10", year:2019, type:"android", os:"9", cpu:"Snapdragon 855", ram:"8GB", storages:["128GB"], kw:"galaxy s10 ギャラクシー"},
- {name:"Galaxy S9+", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"6GB", storages:["64GB","128GB"], kw:"galaxy s9+ ギャラクシー"},
- {name:"Galaxy S9", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB","128GB"], kw:"galaxy s9 ギャラクシー"},
- {name:"Galaxy S8+", year:2017, type:"android", os:"7", cpu:"Snapdragon 835", ram:"4GB", storages:["64GB"], kw:"galaxy s8+ ギャラクシー"},
- {name:"Galaxy S8", year:2017, type:"android", os:"7", cpu:"Snapdragon 835", ram:"4GB", storages:["64GB"], kw:"galaxy s8 ギャラクシー"},
- {name:"Galaxy A53 5G", year:2022, type:"android", os:"12", cpu:"Exynos 1280", ram:"6GB", storages:["128GB"], kw:"galaxy a53 ギャラクシー"},
- {name:"Galaxy A52 5G", year:2021, type:"android", os:"11", cpu:"Snapdragon 750G", ram:"6GB", storages:["128GB"], kw:"galaxy a52 ギャラクシー"},
- {name:"Galaxy A51 5G", year:2020, type:"android", os:"10", cpu:"Exynos 980", ram:"6GB", storages:["128GB"], kw:"galaxy a51 ギャラクシー"},
- {name:"Galaxy A41", year:2020, type:"android", os:"10", cpu:"Helio P65", ram:"4GB", storages:["64GB"], kw:"galaxy a41 ギャラクシー"},
- {name:"Galaxy A32 5G", year:2021, type:"android", os:"11", cpu:"Dimensity 720", ram:"4GB", storages:["64GB"], kw:"galaxy a32 ギャラクシー"},
- {name:"Galaxy A23 5G", year:2022, type:"android", os:"12", cpu:"Dimensity 700", ram:"4GB", storages:["64GB"], kw:"galaxy a23 ギャラクシー"},
- {name:"Galaxy A22 5G", year:2021, type:"android", os:"11", cpu:"Dimensity 700", ram:"4GB", storages:["64GB"], kw:"galaxy a22 ギャラクシー"},
- {name:"Galaxy M23 5G", year:2022, type:"android", os:"12", cpu:"Snapdragon 750G", ram:"6GB", storages:["128GB"], kw:"galaxy m23 ギャラクシー"},
- // ===== Pixel =====
- {name:"Google Pixel 9 Pro XL", year:2024, type:"android", os:"14", cpu:"Google Tensor G4", ram:"16GB", storages:["128GB","256GB","512GB","1TB"], kw:"pixel 9proxl ピクセル"},
- {name:"Google Pixel 9 Pro", year:2024, type:"android", os:"14", cpu:"Google Tensor G4", ram:"16GB", storages:["128GB","256GB","512GB"], kw:"pixel 9pro ピクセル"},
- {name:"Google Pixel 9", year:2024, type:"android", os:"14", cpu:"Google Tensor G4", ram:"12GB", storages:["128GB","256GB"], kw:"pixel 9 ピクセル"},
- {name:"Google Pixel 8 Pro", year:2023, type:"android", os:"14", cpu:"Google Tensor G3", ram:"12GB", storages:["128GB","256GB","512GB"], kw:"pixel 8pro ピクセル"},
- {name:"Google Pixel 8", year:2023, type:"android", os:"14", cpu:"Google Tensor G3", ram:"8GB", storages:["128GB","256GB"], kw:"pixel 8 ピクセル"},
- {name:"Google Pixel 8a", year:2024, type:"android", os:"14", cpu:"Google Tensor G3", ram:"8GB", storages:["128GB"], kw:"pixel 8a ピクセル"},
- {name:"Google Pixel 7 Pro", year:2022, type:"android", os:"13", cpu:"Google Tensor G2", ram:"12GB", storages:["128GB","256GB"], kw:"pixel 7pro ピクセル"},
- {name:"Google Pixel 7", year:2022, type:"android", os:"13", cpu:"Google Tensor G2", ram:"8GB", storages:["128GB","256GB"], kw:"pixel 7 ピクセル"},
- {name:"Google Pixel 7a", year:2023, type:"android", os:"13", cpu:"Google Tensor G2", ram:"8GB", storages:["128GB"], kw:"pixel 7a ピクセル"},
- {name:"Google Pixel 6a", year:2022, type:"android", os:"12", cpu:"Google Tensor", ram:"6GB", storages:["128GB"], kw:"pixel 6a ピクセル"},
- {name:"Google Pixel 10 Pro XL", year:2025, type:"android", os:"16", cpu:"Google Tensor G5", ram:"16GB", storages:["256GB","512GB","1TB"], kw:"pixel 10proxl ピクセル"},
- {name:"Google Pixel 10 Pro", year:2025, type:"android", os:"16", cpu:"Google Tensor G5", ram:"16GB", storages:["128GB","256GB","512GB","1TB"], kw:"pixel 10pro ピクセル"},
- {name:"Google Pixel 10", year:2025, type:"android", os:"16", cpu:"Google Tensor G5", ram:"12GB", storages:["128GB","256GB"], kw:"pixel 10 ピクセル"},
- {name:"Google Pixel 9a", year:2025, type:"android", os:"15", cpu:"Google Tensor G4", ram:"8GB", storages:["128GB","256GB"], kw:"pixel 9a ピクセル"},
- {name:"Google Pixel 9 Pro Fold", year:2024, type:"android", os:"14", cpu:"Google Tensor G4", ram:"16GB", storages:["256GB","512GB"], kw:"pixel 9profold フォールド ピクセル"},
- {name:"Google Pixel Fold", year:2023, type:"android", os:"13", cpu:"Google Tensor G2", ram:"12GB", storages:["256GB","512GB"], kw:"pixel fold フォールド ピクセル"},
- {name:"Google Pixel 6 Pro", year:2021, type:"android", os:"12", cpu:"Google Tensor", ram:"12GB", storages:["128GB","256GB"], kw:"pixel 6pro ピクセル"},
- {name:"Google Pixel 6", year:2021, type:"android", os:"12", cpu:"Google Tensor", ram:"8GB", storages:["128GB","256GB"], kw:"pixel 6 ピクセル"},
- {name:"Google Pixel 5", year:2020, type:"android", os:"11", cpu:"Snapdragon 765G", ram:"8GB", storages:["128GB"], kw:"pixel 5 ピクセル"},
- {name:"Google Pixel 5a", year:2021, type:"android", os:"11", cpu:"Snapdragon 765G", ram:"6GB", storages:["128GB"], kw:"pixel 5a ピクセル"},
- {name:"Google Pixel 4a 5G", year:2020, type:"android", os:"11", cpu:"Snapdragon 765G", ram:"6GB", storages:["128GB"], kw:"pixel 4a5g ピクセル"},
- {name:"Google Pixel 4a", year:2020, type:"android", os:"10", cpu:"Snapdragon 730G", ram:"6GB", storages:["128GB"], kw:"pixel 4a ピクセル"},
- {name:"Google Pixel 4 XL", year:2019, type:"android", os:"10", cpu:"Snapdragon 855", ram:"6GB", storages:["64GB","128GB"], kw:"pixel 4xl ピクセル"},
- {name:"Google Pixel 4", year:2019, type:"android", os:"10", cpu:"Snapdragon 855", ram:"6GB", storages:["64GB","128GB"], kw:"pixel 4 ピクセル"},
- {name:"Google Pixel 3a XL", year:2019, type:"android", os:"9", cpu:"Snapdragon 670", ram:"4GB", storages:["64GB"], kw:"pixel 3axl ピクセル"},
- {name:"Google Pixel 3a", year:2019, type:"android", os:"9", cpu:"Snapdragon 670", ram:"4GB", storages:["64GB"], kw:"pixel 3a ピクセル"},
- {name:"Google Pixel 3 XL", year:2018, type:"android", os:"9", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB","128GB"], kw:"pixel 3xl ピクセル"},
- {name:"Google Pixel 3", year:2018, type:"android", os:"9", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB","128GB"], kw:"pixel 3 ピクセル"},
- // ===== Xperia =====
- {name:"Xperia 1 VI", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"12GB", storages:["256GB","512GB"], kw:"xperia 1vi エクスペリア"},
- {name:"Xperia 1 V", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"12GB", storages:["256GB","512GB"], kw:"xperia 1v エクスペリア"},
- {name:"Xperia 5 V", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"8GB", storages:["128GB","256GB"], kw:"xperia 5v エクスペリア"},
- {name:"Xperia 10 VI", year:2024, type:"android", os:"14", cpu:"Snapdragon 6 Gen 1", ram:"6GB", storages:["128GB"], kw:"xperia 10vi エクスペリア"},
- {name:"Xperia 10 V", year:2023, type:"android", os:"13", cpu:"Snapdragon 695 5G", ram:"6GB", storages:["128GB"], kw:"xperia 10v エクスペリア"},
- {name:"Xperia 1 VII", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"12GB", storages:["256GB","512GB"], kw:"xperia 1vii エクスペリア"},
- {name:"Xperia 10 VII", year:2025, type:"android", os:"15", cpu:"Snapdragon 6 Gen 3", ram:"8GB", storages:["128GB"], kw:"xperia 10vii エクスペリア"},
- {name:"Xperia 1 IV", year:2022, type:"android", os:"12", cpu:"Snapdragon 8 Gen 1", ram:"12GB", storages:["256GB","512GB"], kw:"xperia 1iv エクスペリア"},
- {name:"Xperia 1 III", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"12GB", storages:["256GB","512GB"], kw:"xperia 1iii エクスペリア"},
- {name:"Xperia 1 II", year:2020, type:"android", os:"10", cpu:"Snapdragon 865", ram:"8GB", storages:["128GB","256GB"], kw:"xperia 1ii エクスペリア"},
- {name:"Xperia 1", year:2019, type:"android", os:"9", cpu:"Snapdragon 855", ram:"6GB", storages:["64GB","128GB"], kw:"xperia 1 エクスペリア"},
- {name:"Xperia 5 IV", year:2022, type:"android", os:"12", cpu:"Snapdragon 8 Gen 1", ram:"8GB", storages:["128GB","256GB"], kw:"xperia 5iv エクスペリア"},
- {name:"Xperia 5 III", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"8GB", storages:["128GB","256GB"], kw:"xperia 5iii エクスペリア"},
- {name:"Xperia 5 II", year:2020, type:"android", os:"10", cpu:"Snapdragon 865", ram:"8GB", storages:["128GB","256GB"], kw:"xperia 5ii エクスペリア"},
- {name:"Xperia 5", year:2019, type:"android", os:"9", cpu:"Snapdragon 855", ram:"6GB", storages:["64GB"], kw:"xperia 5 エクスペリア"},
- {name:"Xperia 10 IV", year:2022, type:"android", os:"12", cpu:"Snapdragon 695 5G", ram:"6GB", storages:["128GB"], kw:"xperia 10iv エクスペリア"},
- {name:"Xperia 10 III", year:2021, type:"android", os:"11", cpu:"Snapdragon 690 5G", ram:"6GB", storages:["128GB"], kw:"xperia 10iii エクスペリア"},
- {name:"Xperia 10 II", year:2020, type:"android", os:"10", cpu:"Snapdragon 665", ram:"4GB", storages:["64GB"], kw:"xperia 10ii エクスペリア"},
- {name:"Xperia Ace III", year:2022, type:"android", os:"12", cpu:"Snapdragon 480 Plus", ram:"4GB", storages:["64GB"], kw:"xperia ace3 エース エクスペリア"},
- {name:"Xperia Ace II", year:2021, type:"android", os:"11", cpu:"Helio P35", ram:"4GB", storages:["64GB"], kw:"xperia ace2 エース エクスペリア"},
- {name:"Xperia Ace", year:2019, type:"android", os:"9", cpu:"Snapdragon 630", ram:"4GB", storages:["64GB"], kw:"xperia ace エース エクスペリア"},
- {name:"Xperia 8", year:2019, type:"android", os:"9", cpu:"Snapdragon 630", ram:"4GB", storages:["64GB"], kw:"xperia 8 エクスペリア"},
- {name:"Xperia XZ3", year:2018, type:"android", os:"9", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB"], kw:"xperia xz3 エクスペリア"},
- {name:"Xperia XZ2", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB"], kw:"xperia xz2 エクスペリア"},
- // ===== AQUOS =====
- {name:"AQUOS R9", year:2024, type:"android", os:"14", cpu:"Snapdragon 7+ Gen 3", ram:"12GB", storages:["256GB"], kw:"aquos r9 アクオス"},
- {name:"AQUOS R8 pro", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"12GB", storages:["256GB"], kw:"aquos r8pro アクオス"},
- {name:"AQUOS R8", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"8GB", storages:["256GB"], kw:"aquos r8 アクオス"},
- {name:"AQUOS sense9", year:2024, type:"android", os:"14", cpu:"Snapdragon 7s Gen 2", ram:"6GB", storages:["128GB","256GB"], kw:"aquos sense9 センス アクオス"},
- {name:"AQUOS sense8", year:2023, type:"android", os:"13", cpu:"Snapdragon 6 Gen 1", ram:"6GB", storages:["128GB"], kw:"aquos sense8 センス アクオス"},
- {name:"AQUOS sense7", year:2022, type:"android", os:"12", cpu:"Snapdragon 695 5G", ram:"6GB", storages:["128GB"], kw:"aquos sense7 センス アクオス"},
- {name:"AQUOS wish4", year:2024, type:"android", os:"14", cpu:"Dimensity 7025", ram:"4GB", storages:["64GB"], kw:"aquos wish4 アクオス"},
- {name:"AQUOS wish3", year:2023, type:"android", os:"13", cpu:"Dimensity 700", ram:"4GB", storages:["64GB"], kw:"aquos wish3 アクオス"},
- {name:"AQUOS R10", year:2025, type:"android", os:"15", cpu:"Snapdragon 7+ Gen 3", ram:"12GB", storages:["256GB","512GB"], kw:"aquos r10 アクオス"},
- {name:"AQUOS R9 pro", year:2024, type:"android", os:"14", cpu:"Snapdragon 8s Gen 3", ram:"12GB", storages:["512GB"], kw:"aquos r9pro アクオス"},
- {name:"AQUOS R7", year:2022, type:"android", os:"12", cpu:"Snapdragon 8 Gen 1", ram:"12GB", storages:["256GB"], kw:"aquos r7 アクオス"},
- {name:"AQUOS R6", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"12GB", storages:["128GB"], kw:"aquos r6 アクオス"},
- {name:"AQUOS R5G", year:2020, type:"android", os:"10", cpu:"Snapdragon 865", ram:"12GB", storages:["256GB"], kw:"aquos r5g アクオス"},
- {name:"AQUOS R3", year:2019, type:"android", os:"9", cpu:"Snapdragon 855", ram:"6GB", storages:["128GB"], kw:"aquos r3 アクオス"},
- {name:"AQUOS R2", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB"], kw:"aquos r2 アクオス sh-03k shv42 706sh 型番"},
- {name:"AQUOS sense7 plus", year:2022, type:"android", os:"12", cpu:"Snapdragon 695 5G", ram:"6GB", storages:["128GB"], kw:"aquos sense7plus センス アクオス"},
- {name:"AQUOS sense6", year:2021, type:"android", os:"11", cpu:"Snapdragon 690 5G", ram:"4GB", storages:["64GB","128GB"], kw:"aquos sense6 センス アクオス"},
- {name:"AQUOS sense5G", year:2021, type:"android", os:"11", cpu:"Snapdragon 690 5G", ram:"4GB", storages:["64GB"], kw:"aquos sense5g センス アクオス"},
- {name:"AQUOS sense4 plus", year:2020, type:"android", os:"10", cpu:"Snapdragon 720G", ram:"8GB", storages:["128GB"], kw:"aquos sense4plus センス アクオス"},
- {name:"AQUOS sense4", year:2020, type:"android", os:"10", cpu:"Snapdragon 720G", ram:"4GB", storages:["64GB"], kw:"aquos sense4 センス アクオス"},
- {name:"AQUOS sense3 plus", year:2019, type:"android", os:"9", cpu:"Snapdragon 636", ram:"6GB", storages:["64GB","128GB"], kw:"aquos sense3plus センス アクオス"},
- {name:"AQUOS sense3", year:2019, type:"android", os:"9", cpu:"Snapdragon 630", ram:"4GB", storages:["64GB"], kw:"aquos sense3 センス アクオス"},
- {name:"AQUOS sense2", year:2018, type:"android", os:"8", cpu:"Snapdragon 450", ram:"3GB", storages:["32GB"], kw:"aquos sense2 センス アクオス"},
- {name:"AQUOS sense", year:2017, type:"android", os:"7.1", cpu:"Snapdragon 430", ram:"3GB", storages:["32GB"], kw:"aquos sense センス アクオス shv40 sh-01k 型番"},
- {name:"AQUOS wish5", year:2025, type:"android", os:"15", cpu:"Dimensity 6300", ram:"4GB", storages:["64GB","128GB"], kw:"aquos wish5 アクオス"},
- {name:"AQUOS wish2", year:2022, type:"android", os:"12", cpu:"Snapdragon 695 5G", ram:"4GB", storages:["64GB"], kw:"aquos wish2 アクオス"},
- {name:"AQUOS wish", year:2021, type:"android", os:"11", cpu:"Snapdragon 480", ram:"4GB", storages:["64GB"], kw:"aquos wish アクオス"},
- {name:"AQUOS zero6", year:2021, type:"android", os:"11", cpu:"Snapdragon 750G", ram:"8GB", storages:["128GB"], kw:"aquos zero6 ゼロ アクオス"},
- {name:"AQUOS zero5G basic", year:2020, type:"android", os:"10", cpu:"Snapdragon 765G", ram:"6GB", storages:["64GB","128GB"], kw:"aquos zero5g ゼロ アクオス"},
- {name:"AQUOS zero2", year:2020, type:"android", os:"10", cpu:"Snapdragon 855", ram:"8GB", storages:["256GB"], kw:"aquos zero2 ゼロ アクオス"},
- // ===== その他 Android =====
- {name:"OPPO Reno11 A", year:2024, type:"android", os:"14", cpu:"Dimensity 7050", ram:"8GB", storages:["128GB"], kw:"oppo reno11a オッポ"},
- {name:"OPPO Reno10 Pro 5G", year:2023, type:"android", os:"13", cpu:"Snapdragon 778G 5G", ram:"8GB", storages:["256GB"], kw:"oppo reno10pro オッポ"},
- {name:"OPPO A3 5G", year:2024, type:"android", os:"14", cpu:"Dimensity 6300", ram:"4GB", storages:["128GB"], kw:"oppo a3 オッポ"},
- {name:"Redmi Note 13 Pro 5G", year:2024, type:"android", os:"13", cpu:"Snapdragon 7s Gen 2", ram:"8GB", storages:["256GB"], kw:"redmi note13pro レッドミー xiaomi シャオミ"},
- {name:"Redmi 12 5G", year:2023, type:"android", os:"13", cpu:"Snapdragon 4 Gen 2", ram:"4GB", storages:["128GB","256GB"], kw:"redmi 12 レッドミー xiaomi シャオミ"},
- {name:"Xiaomi 14 Ultra", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"16GB", storages:["512GB"], kw:"xiaomi 14ultra シャオミ"},
- {name:"arrows We2", year:2024, type:"android", os:"14", cpu:"Dimensity 7025", ram:"4GB", storages:["64GB"], kw:"arrows we2 アローズ"},
- {name:"arrows We2 Plus", year:2024, type:"android", os:"14", cpu:"Snapdragon 7s Gen 2", ram:"8GB", storages:["256GB"], kw:"arrows we2plus アローズ"},
- {name:"らくらくスマートフォン F-53E", year:2024, type:"android", os:"14", cpu:"Snapdragon 6 Gen 1", ram:"6GB", storages:["128GB"], kw:"らくらく f-53e ラクラク"},
- {name:"Motorola moto g64 5G", year:2024, type:"android", os:"14", cpu:"Dimensity 7025", ram:"8GB", storages:["128GB"], kw:"moto g64 モトローラ"},
- {name:"Motorola edge 50 pro", year:2024, type:"android", os:"14", cpu:"Snapdragon 7 Gen 3", ram:"12GB", storages:["256GB"], kw:"edge 50pro モトローラ"},
- {name:"Nothing Phone (2a)", year:2024, type:"android", os:"14", cpu:"Dimensity 7200 Pro", ram:"8GB", storages:["128GB","256GB"], kw:"nothing phone 2a ナッシング"},
- {name:"ASUS ROG Phone 8", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"16GB", storages:["256GB"], kw:"rog phone8 asus ログ"},
- {name:"ASUS Zenfone 11 Ultra", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"12GB", storages:["256GB","512GB"], kw:"zenfone 11ultra asus ゼンフォン"},
- {name:"Libero 5G IV", year:2023, type:"android", os:"13", cpu:"Dimensity 700", ram:"4GB", storages:["128GB"], kw:"libero 5g iv リベロ zte"},
- {name:"nubia Flip 5G", year:2024, type:"android", os:"13", cpu:"Dimensity 7050", ram:"6GB", storages:["128GB"], kw:"nubia flip ヌビア"},
- // ===== OPPO 旧モデル =====
- {name:"OPPO Reno13 A", year:2025, type:"android", os:"15", cpu:"Dimensity 7050", ram:"8GB", storages:["128GB"], kw:"oppo reno13a オッポ"},
- {name:"OPPO Reno9 A", year:2023, type:"android", os:"13", cpu:"Snapdragon 695 5G", ram:"8GB", storages:["128GB"], kw:"oppo reno9a オッポ"},
- {name:"OPPO Reno7 A", year:2022, type:"android", os:"12", cpu:"Snapdragon 695 5G", ram:"6GB", storages:["128GB"], kw:"oppo reno7a オッポ"},
- {name:"OPPO Reno5 A", year:2021, type:"android", os:"11", cpu:"Snapdragon 765G", ram:"6GB", storages:["128GB"], kw:"oppo reno5a オッポ"},
- {name:"OPPO Reno3 A", year:2020, type:"android", os:"10", cpu:"Snapdragon 665", ram:"6GB", storages:["128GB"], kw:"oppo reno3a オッポ"},
- {name:"OPPO A79 5G", year:2023, type:"android", os:"13", cpu:"Dimensity 6020", ram:"4GB", storages:["128GB"], kw:"oppo a79 オッポ"},
- {name:"OPPO A77", year:2022, type:"android", os:"12", cpu:"Snapdragon 680", ram:"4GB", storages:["128GB"], kw:"oppo a77 オッポ"},
- {name:"OPPO A73", year:2020, type:"android", os:"10", cpu:"Snapdragon 662", ram:"4GB", storages:["64GB"], kw:"oppo a73 オッポ"},
- {name:"OPPO A54 5G", year:2021, type:"android", os:"11", cpu:"Snapdragon 480", ram:"4GB", storages:["64GB"], kw:"oppo a54 オッポ"},
- {name:"OPPO A55s 5G", year:2021, type:"android", os:"11", cpu:"Snapdragon 480", ram:"4GB", storages:["64GB"], kw:"oppo a55s オッポ"},
- {name:"OPPO Find X3 Pro", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"12GB", storages:["256GB"], kw:"oppo findx3pro オッポ"},
- // ===== Xiaomi 旧モデル =====
- {name:"Xiaomi 15 Ultra", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"16GB", storages:["512GB","1TB"], kw:"xiaomi 15ultra シャオミ"},
- {name:"Xiaomi 15", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"12GB", storages:["256GB","512GB"], kw:"xiaomi 15 シャオミ"},
- {name:"Xiaomi 14", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"12GB", storages:["256GB","512GB"], kw:"xiaomi 14 シャオミ"},
- {name:"Xiaomi 13T Pro", year:2023, type:"android", os:"13", cpu:"Dimensity 9200+", ram:"12GB", storages:["256GB","512GB"], kw:"xiaomi 13tpro シャオミ"},
- {name:"Xiaomi 13T", year:2023, type:"android", os:"13", cpu:"Dimensity 8200 Ultra", ram:"8GB", storages:["256GB"], kw:"xiaomi 13t シャオミ"},
- {name:"Xiaomi 12T Pro", year:2022, type:"android", os:"12", cpu:"Snapdragon 8+ Gen 1", ram:"8GB", storages:["128GB","256GB"], kw:"xiaomi 12tpro シャオミ"},
- {name:"Xiaomi 11T Pro", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"8GB", storages:["128GB","256GB"], kw:"xiaomi 11tpro シャオミ"},
- {name:"Xiaomi 11T", year:2021, type:"android", os:"11", cpu:"Dimensity 1200 Ultra", ram:"8GB", storages:["128GB","256GB"], kw:"xiaomi 11t シャオミ"},
- {name:"Mi 11 Lite 5G", year:2021, type:"android", os:"11", cpu:"Snapdragon 780G", ram:"6GB", storages:["128GB"], kw:"mi 11lite xiaomi シャオミ"},
- {name:"Redmi Note 14 Pro 5G", year:2025, type:"android", os:"14", cpu:"Dimensity 7300 Ultra", ram:"8GB", storages:["256GB"], kw:"redmi note14pro レッドミー xiaomi シャオミ"},
- {name:"Redmi Note 13 Pro+ 5G", year:2024, type:"android", os:"13", cpu:"Dimensity 7200 Ultra", ram:"8GB", storages:["256GB"], kw:"redmi note13pro+ レッドミー xiaomi シャオミ"},
- {name:"Redmi Note 11 Pro 5G", year:2022, type:"android", os:"11", cpu:"Snapdragon 695 5G", ram:"6GB", storages:["128GB"], kw:"redmi note11pro レッドミー xiaomi シャオミ"},
- {name:"Redmi Note 10 Pro", year:2021, type:"android", os:"11", cpu:"Snapdragon 732G", ram:"6GB", storages:["128GB"], kw:"redmi note10pro レッドミー xiaomi シャオミ"},
- {name:"Redmi Note 10 JE", year:2021, type:"android", os:"11", cpu:"Snapdragon 480", ram:"4GB", storages:["64GB"], kw:"redmi note10je レッドミー xiaomi シャオミ"},
- {name:"Redmi Note 9T", year:2021, type:"android", os:"11", cpu:"Dimensity 800U", ram:"4GB", storages:["64GB","128GB"], kw:"redmi note9t レッドミー xiaomi シャオミ"},
- {name:"Redmi Note 9S", year:2020, type:"android", os:"10", cpu:"Snapdragon 720G", ram:"4GB", storages:["64GB","128GB"], kw:"redmi note9s レッドミー xiaomi シャオミ"},
- {name:"Redmi 12C", year:2023, type:"android", os:"13", cpu:"Helio G85", ram:"4GB", storages:["64GB","128GB"], kw:"redmi 12c レッドミー xiaomi シャオミ"},
- {name:"Redmi 9T", year:2021, type:"android", os:"11", cpu:"Snapdragon 662", ram:"4GB", storages:["64GB","128GB"], kw:"redmi 9t レッドミー xiaomi シャオミ"},
- // ===== Motorola =====
- {name:"Motorola razr 40 ultra", year:2023, type:"android", os:"13", cpu:"Snapdragon 8+ Gen 1", ram:"8GB", storages:["256GB"], kw:"razr 40ultra モトローラ"},
- {name:"Motorola razr 40", year:2023, type:"android", os:"13", cpu:"Snapdragon 7 Gen 1", ram:"8GB", storages:["256GB"], kw:"razr 40 モトローラ"},
- {name:"Motorola edge 40", year:2023, type:"android", os:"13", cpu:"Dimensity 8020", ram:"8GB", storages:["256GB"], kw:"edge 40 モトローラ"},
- {name:"Motorola edge 30 pro", year:2022, type:"android", os:"12", cpu:"Snapdragon 8 Gen 1", ram:"12GB", storages:["256GB"], kw:"edge 30pro モトローラ"},
- {name:"Motorola moto g53j 5G", year:2023, type:"android", os:"13", cpu:"Dimensity 700", ram:"8GB", storages:["128GB"], kw:"moto g53j モトローラ"},
- {name:"Motorola moto g52j 5G", year:2022, type:"android", os:"12", cpu:"Snapdragon 695 5G", ram:"6GB", storages:["128GB"], kw:"moto g52j モトローラ"},
- {name:"Motorola moto g32", year:2022, type:"android", os:"12", cpu:"Snapdragon 680", ram:"4GB", storages:["128GB"], kw:"moto g32 モトローラ"},
- {name:"Motorola moto g31", year:2021, type:"android", os:"11", cpu:"Helio G85", ram:"4GB", storages:["128GB"], kw:"moto g31 モトローラ"},
- {name:"Motorola moto e32s", year:2022, type:"android", os:"12", cpu:"Helio G37", ram:"4GB", storages:["64GB"], kw:"moto e32s モトローラ"},
- // ===== ASUS / その他 =====
- {name:"ASUS Zenfone 10", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"8GB", storages:["128GB","256GB"], kw:"zenfone 10 asus ゼンフォン"},
- {name:"ASUS Zenfone 9", year:2022, type:"android", os:"12", cpu:"Snapdragon 8+ Gen 1", ram:"8GB", storages:["128GB","256GB"], kw:"zenfone 9 asus ゼンフォン"},
- {name:"ASUS ROG Phone 7", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"16GB", storages:["256GB","512GB"], kw:"rog phone7 asus ログ"},
- {name:"ASUS ROG Phone 6", year:2022, type:"android", os:"12", cpu:"Snapdragon 8+ Gen 1", ram:"12GB", storages:["256GB","512GB"], kw:"rog phone6 asus ログ"},
- {name:"ASUS ROG Phone 5", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"16GB", storages:["256GB"], kw:"rog phone5 asus ログ"},
- {name:"Nothing Phone (2)", year:2023, type:"android", os:"13", cpu:"Snapdragon 8+ Gen 1", ram:"8GB", storages:["128GB","256GB","512GB"], kw:"nothing phone 2 ナッシング"},
- {name:"Nothing Phone (1)", year:2022, type:"android", os:"12", cpu:"Snapdragon 778G+", ram:"8GB", storages:["128GB","256GB"], kw:"nothing phone 1 ナッシング"},
- {name:"arrows N F-51C", year:2023, type:"android", os:"12", cpu:"Snapdragon 695 5G", ram:"6GB", storages:["128GB"], kw:"arrows n f-51c アローズ"},
- {name:"arrows Be4 Plus F-41B", year:2021, type:"android", os:"11", cpu:"Snapdragon 720G", ram:"4GB", storages:["64GB"], kw:"arrows be4plus f-41b アローズ"},
- {name:"arrows Be4 F-41A", year:2020, type:"android", os:"10", cpu:"Snapdragon 450", ram:"3GB", storages:["32GB"], kw:"arrows be4 f-41a アローズ"},
- {name:"らくらくスマートフォン F-52B", year:2021, type:"android", os:"11", cpu:"Snapdragon 720G", ram:"4GB", storages:["64GB"], kw:"らくらく f-52b ラクラク"},
- {name:"BASIO active", year:2022, type:"android", os:"12", cpu:"Dimensity 700", ram:"4GB", storages:["64GB"], kw:"basio active ベイシオ 京セラ"},
- {name:"BASIO4 KYV47", year:2020, type:"android", os:"10", cpu:"Helio A22", ram:"3GB", storages:["32GB"], kw:"basio4 ベイシオ kyocera 京セラ au 型番 kyv47"},
- {name:"Libero 5G III", year:2022, type:"android", os:"12", cpu:"Dimensity 700", ram:"4GB", storages:["64GB"], kw:"libero 5g iii リベロ zte"},
- {name:"Libero 5G II", year:2021, type:"android", os:"11", cpu:"Dimensity 700", ram:"4GB", storages:["64GB"], kw:"libero 5g ii リベロ zte"},
- {name:"HUAWEI P40 Pro", year:2020, type:"android", os:"10", cpu:"Kirin 990 5G", ram:"8GB", storages:["256GB"], kw:"huawei p40pro ファーウェイ"},
- {name:"HUAWEI P30 lite", year:2019, type:"android", os:"9", cpu:"Kirin 710", ram:"4GB", storages:["64GB"], kw:"huawei p30lite ファーウェイ"},
- {name:"HUAWEI nova lite 3", year:2019, type:"android", os:"9", cpu:"Kirin 710", ram:"3GB", storages:["32GB"], kw:"huawei novalite3 ファーウェイ"},
- // ===== 検証済み旧モデル（2026-12 価格.com・メーカー公式・Wikipedia等で確認） =====
- {name:"iPhone 6 Plus", year:2014, type:"ios", os:"8", cpu:"Apple A8", ram:"", storages:["16GB","64GB","128GB"], kw:"iphone アイフォン"},
- {name:"iPhone 6", year:2014, type:"ios", os:"8", cpu:"Apple A8", ram:"", storages:["16GB","32GB","64GB","128GB"], kw:"iphone アイフォン"},
- {name:"iPhone 5s", year:2013, type:"ios", os:"7", cpu:"Apple A7", ram:"", storages:["16GB","32GB","64GB"], kw:"iphone アイフォン"},
- {name:"iPhone 5c", year:2013, type:"ios", os:"7", cpu:"Apple A6", ram:"", storages:["8GB","16GB","32GB"], kw:"iphone アイフォン"},
- {name:"iPhone 5", year:2012, type:"ios", os:"6", cpu:"Apple A6", ram:"", storages:["16GB","32GB","64GB"], kw:"iphone アイフォン"},
- {name:"iPhone 4s", year:2011, type:"ios", os:"5", cpu:"Apple A5", ram:"", storages:["8GB","16GB","32GB","64GB"], kw:"iphone アイフォン"},
- {name:"iPhone 4", year:2010, type:"ios", os:"4", cpu:"Apple A4", ram:"", storages:["8GB","16GB","32GB"], kw:"iphone アイフォン softbank ソフトバンク"},
- {name:"Galaxy S5", year:2014, type:"android", os:"4.4", cpu:"Snapdragon 801", ram:"2GB", storages:["32GB"], kw:"galaxy ギャラクシー samsung サムスン sc-04f scl23 型番 docomo au"},
- {name:"Galaxy S6", year:2015, type:"android", os:"5", cpu:"Exynos 7420", ram:"3GB", storages:["32GB"], kw:"galaxy ギャラクシー samsung サムスン sc-05g scl23 型番 docomo au"},
- {name:"Galaxy S6 edge", year:2015, type:"android", os:"5", cpu:"Exynos 7420", ram:"3GB", storages:["64GB"], kw:"galaxy ギャラクシー samsung サムスン sc-04g 型番 docomo"},
- {name:"Galaxy Fold", year:2019, type:"android", os:"9", cpu:"Snapdragon 855", ram:"12GB", storages:["512GB"], kw:"galaxy fold フォールド ギャラクシー samsung"},
- {name:"Galaxy Z Flip", year:2020, type:"android", os:"10", cpu:"Snapdragon 855+", ram:"8GB", storages:["256GB"], kw:"galaxy flip フリップ ギャラクシー samsung"},
- {name:"Galaxy S7 edge SC-02H", year:2016, type:"android", os:"6", cpu:"Snapdragon 820", ram:"4GB", storages:["32GB"], kw:"galaxy s7edge ギャラクシー docomo ドコモ sc-02h 型番"},
- {name:"Galaxy S8 SC-02J", year:2017, type:"android", os:"7", cpu:"Snapdragon 835", ram:"4GB", storages:["64GB"], kw:"galaxy s8 ギャラクシー docomo ドコモ sc-02j 型番"},
- {name:"Galaxy S9 SC-02K", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB"], kw:"galaxy s9 ギャラクシー docomo ドコモ sc-02k 型番"},
- {name:"Galaxy S9+ SC-03K", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"6GB", storages:["64GB"], kw:"galaxy s9+ ギャラクシー docomo ドコモ sc-03k 型番"},
- // ===== au 京セラ（型番） =====
- {name:"URBANO V01 KYV31", year:2014, type:"android", os:"4.4", cpu:"Snapdragon 801", ram:"2GB", storages:["16GB"], kw:"urbano アルバーノ kyocera 京セラ au 型番 kyv31"},
- {name:"BASIO KYV32", year:2015, type:"android", os:"4.4", cpu:"Snapdragon 801", ram:"2GB", storages:["16GB"], kw:"basio ベイシオ kyocera 京セラ au 型番 kyv32"},
- {name:"INFOBAR A03 KYV33", year:2015, type:"android", os:"4.4", cpu:"Snapdragon 801", ram:"2GB", storages:["16GB"], kw:"infobar インフォバー kyocera 京セラ au 型番 kyv33"},
- {name:"URBANO V02 KYV34", year:2015, type:"android", os:"5.1", cpu:"Snapdragon 400", ram:"2GB", storages:["16GB"], kw:"urbano アルバーノ kyocera 京セラ au 型番 kyv34"},
- {name:"TORQUE G02 KYV35", year:2015, type:"android", os:"5.1", cpu:"Snapdragon 400", ram:"2GB", storages:["16GB"], kw:"torque トルク kyocera 京セラ au 型番 kyv35"},
- {name:"DIGNO rafre KYV36", year:2015, type:"android", os:"5.1", cpu:"Snapdragon 410", ram:"2GB", storages:["16GB"], kw:"digno rafre ディグノ ラフレ kyocera 京セラ au 型番 kyv36"},
- {name:"Qua phone KYV37", year:2016, type:"android", os:"5.1", cpu:"Snapdragon 410", ram:"2GB", storages:["16GB"], kw:"qua phone キュアフォン kyocera 京セラ au 型番 kyv37"},
- {name:"URBANO V03 KYV38", year:2016, type:"android", os:"6", cpu:"Snapdragon 430", ram:"2GB", storages:["16GB"], kw:"urbano アルバーノ kyocera 京セラ au 型番 kyv38"},
- {name:"miraie f KYV39", year:2017, type:"android", os:"6", cpu:"Snapdragon 425", ram:"2GB", storages:["16GB"], kw:"miraie ミライエ kyocera 京セラ au 型番 kyv39"},
- {name:"rafre KYV40", year:2017, type:"android", os:"7", cpu:"Snapdragon 430", ram:"2GB", storages:["16GB"], kw:"rafre ラフレ kyocera 京セラ au 型番 kyv40"},
- {name:"TORQUE G03 KYV41", year:2017, type:"android", os:"7.1", cpu:"Snapdragon 625", ram:"3GB", storages:["32GB"], kw:"torque トルク kyocera 京セラ au 型番 kyv41"},
- {name:"Qua phone QX KYV42", year:2017, type:"android", os:"7.1", cpu:"Snapdragon 430", ram:"2GB", storages:["16GB"], kw:"qua phone qx キュアフォン kyocera 京セラ au 型番 kyv42"},
- {name:"BASIO3 KYV43", year:2018, type:"android", os:"7.1", cpu:"Snapdragon 430", ram:"3GB", storages:["32GB"], kw:"basio3 ベイシオ kyocera 京セラ au 型番 kyv43"},
- {name:"Qua phone QZ KYV44", year:2018, type:"android", os:"8", cpu:"Snapdragon 430", ram:"3GB", storages:["32GB"], kw:"qua phone qz キュアフォン kyocera 京セラ au 型番 kyv44"},
- {name:"URBANO V04 KYV45", year:2019, type:"android", os:"9", cpu:"Snapdragon 630", ram:"4GB", storages:["64GB"], kw:"urbano アルバーノ kyocera 京セラ au 型番 kyv45"},
- {name:"TORQUE G04 KYV46", year:2019, type:"android", os:"9", cpu:"Snapdragon 660", ram:"4GB", storages:["64GB"], kw:"torque トルク kyocera 京セラ au 型番 kyv46"},
- {name:"GRATINA KYV48", year:2020, type:"android", os:"10", cpu:"Helio P35", ram:"3GB", storages:["32GB"], kw:"gratina グラティーナ kyocera 京セラ au 型番 kyv48"},
- {name:"TORQUE 5G KYG01", year:2021, type:"android", os:"11", cpu:"Snapdragon 765G", ram:"6GB", storages:["128GB"], kw:"torque 5g トルク kyocera 京セラ au 型番 kyg01"},
- {name:"DIGNO BX 901KC", year:2019, type:"android", os:"9", cpu:"Snapdragon 429", ram:"3GB", storages:["32GB"], kw:"digno bx ディグノ kyocera 京セラ softbank ソフトバンク 型番 901kc"},
- // ===== au シャープ（型番） =====
- {name:"AQUOS SERIE mini SHV31", year:2015, type:"android", os:"4.4", cpu:"Snapdragon 801", ram:"2GB", storages:["16GB"], kw:"aquos serie mini アクオス sharp シャープ au 型番 shv31"},
- {name:"AQUOS SERIE SHV32", year:2015, type:"android", os:"5", cpu:"Snapdragon 810", ram:"3GB", storages:["32GB"], kw:"aquos serie アクオス sharp シャープ au 型番 shv32"},
- {name:"AQUOS SERIE mini SHV33", year:2016, type:"android", os:"5.1", cpu:"Snapdragon 808", ram:"3GB", storages:["16GB"], kw:"aquos serie mini アクオス sharp シャープ au 型番 shv33"},
- {name:"AQUOS SERIE SHV34", year:2016, type:"android", os:"6", cpu:"Snapdragon 820", ram:"3GB", storages:["32GB"], kw:"aquos serie アクオス sharp シャープ au 型番 shv34"},
- {name:"AQUOS U SHV35", year:2016, type:"android", os:"6", cpu:"Snapdragon 617", ram:"2GB", storages:["16GB"], kw:"aquos u アクオス sharp シャープ au 型番 shv35"},
- {name:"BASIO2 SHV36", year:2016, type:"android", os:"6", cpu:"Snapdragon 617", ram:"2GB", storages:["16GB"], kw:"basio2 ベイシオ sharp シャープ au 型番 shv36"},
- {name:"AQUOS U SHV37", year:2016, type:"android", os:"6", cpu:"Snapdragon 430", ram:"2GB", storages:["16GB"], kw:"aquos u アクオス sharp シャープ au 型番 shv37"},
- {name:"AQUOS SERIE mini SHV38", year:2017, type:"android", os:"7", cpu:"Snapdragon 617", ram:"3GB", storages:["16GB"], kw:"aquos serie mini アクオス sharp シャープ au 型番 shv38"},
- {name:"AQUOS R SHV39", year:2017, type:"android", os:"7.1", cpu:"Snapdragon 835", ram:"4GB", storages:["64GB"], kw:"aquos r アクオス sharp シャープ au 型番 shv39"},
- {name:"AQUOS R compact SHV41", year:2017, type:"android", os:"8", cpu:"Snapdragon 660", ram:"3GB", storages:["32GB"], kw:"aquos r compact コンパクト アクオス sharp シャープ au 型番 shv41"},
- {name:"AQUOS sense3 plus サウンド SHV46", year:2019, type:"android", os:"9", cpu:"Snapdragon 636", ram:"6GB", storages:["64GB"], kw:"aquos sense3plus センス アクオス sharp シャープ au 型番 shv46"},
- {name:"AQUOS sense3 basic SHV48", year:2020, type:"android", os:"9", cpu:"Snapdragon 630", ram:"3GB", storages:["32GB"], kw:"aquos sense3 basic ベーシック センス アクオス sharp シャープ au 型番 shv48"},
- // ===== docomo（型番） =====
- {name:"arrows Be F-04K", year:2018, type:"android", os:"8.1", cpu:"Snapdragon 450", ram:"3GB", storages:["32GB"], kw:"arrows be アローズ 富士通 docomo ドコモ 型番 f-04k"},
- {name:"arrows Be3 F-02L", year:2019, type:"android", os:"9", cpu:"Snapdragon 450", ram:"3GB", storages:["32GB"], kw:"arrows be3 アローズ 富士通 docomo ドコモ 型番 f-02l"},
- {name:"Xperia XZ1 SO-01K", year:2017, type:"android", os:"8", cpu:"Snapdragon 835", ram:"4GB", storages:["64GB"], kw:"xperia xz1 エクスペリア sony ソニー docomo ドコモ 型番 so-01k"},
- {name:"Xperia XZ2 SO-03K", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB"], kw:"xperia xz2 エクスペリア sony ソニー docomo ドコモ 型番 so-03k"},
- {name:"Xperia XZ3 SO-01L", year:2018, type:"android", os:"9", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB"], kw:"xperia xz3 エクスペリア sony ソニー docomo ドコモ 型番 so-01l"},
- // ===== 国内販売モデル追加（2026-12 価格.com・メーカー公式・キャリア公式で確認） =====
- // --- Samsung 国内 ---
- {name:"Galaxy A36 5G", year:2025, type:"android", os:"15", cpu:"Snapdragon 6 Gen 3", ram:"6GB", storages:["128GB"], kw:"galaxy a36 ギャラクシー docomo ドコモ"},
- {name:"Galaxy A30 SCV43", year:2019, type:"android", os:"9", cpu:"Exynos 7904", ram:"4GB", storages:["64GB"], kw:"galaxy a30 ギャラクシー au 型番 scv43"},
- {name:"Galaxy A21 SC-42A", year:2020, type:"android", os:"10", cpu:"Exynos 7884B", ram:"3GB", storages:["64GB"], kw:"galaxy a21 ギャラクシー docomo ドコモ 型番 sc-42a"},
- {name:"Galaxy A20 SC-02M", year:2019, type:"android", os:"9", cpu:"Exynos 7884B", ram:"3GB", storages:["32GB"], kw:"galaxy a20 ギャラクシー docomo ドコモ au 型番 sc-02m scv46"},
- {name:"Galaxy A7 SM-A750C", year:2019, type:"android", os:"9", cpu:"Exynos 7885", ram:"4GB", storages:["64GB"], kw:"galaxy a7 ギャラクシー 楽天モバイル rakuten 型番"},
- {name:"Galaxy Feel2 SC-02L", year:2018, type:"android", os:"8.1", cpu:"Exynos 7885", ram:"4GB", storages:["32GB"], kw:"galaxy feel2 フィール ギャラクシー docomo ドコモ 型番 sc-02l"},
- {name:"Galaxy Feel SC-04J", year:2017, type:"android", os:"7", cpu:"Exynos 7870", ram:"3GB", storages:["32GB"], kw:"galaxy feel フィール ギャラクシー docomo ドコモ 型番 sc-04j"},
- {name:"Galaxy Note Edge SC-01G", year:2014, type:"android", os:"4.4", cpu:"Snapdragon 805", ram:"3GB", storages:["32GB"], kw:"galaxy note edge ノートエッジ ギャラクシー docomo ドコモ au 型番 sc-01g scl24"},
- // --- Sony Xperia 国内 ---
- {name:"Xperia XZ SO-01J", year:2016, type:"android", os:"6", cpu:"Snapdragon 820", ram:"3GB", storages:["32GB"], kw:"xperia xz エクスペリア sony ソニー docomo ドコモ au 型番 so-01j sov34"},
- {name:"Xperia X Performance SO-04H", year:2016, type:"android", os:"6", cpu:"Snapdragon 820", ram:"3GB", storages:["32GB"], kw:"xperia xperformance パフォーマンス エクスペリア sony ソニー docomo ドコモ 型番 so-04h"},
- {name:"Xperia XZs SO-03J", year:2017, type:"android", os:"7.1", cpu:"Snapdragon 820", ram:"4GB", storages:["32GB"], kw:"xperia xzs エクスペリア sony ソニー docomo ドコモ 型番 so-03j"},
- {name:"Xperia XZ Premium SO-04J", year:2017, type:"android", os:"7.1", cpu:"Snapdragon 835", ram:"4GB", storages:["64GB"], kw:"xperia xz premium プレミアム エクスペリア sony ソニー docomo ドコモ 型番 so-04j"},
- {name:"Xperia XZ1 Compact SO-02K", year:2017, type:"android", os:"8", cpu:"Snapdragon 835", ram:"4GB", storages:["32GB"], kw:"xperia xz1 compact コンパクト エクスペリア sony ソニー docomo ドコモ 型番 so-02k"},
- {name:"Xperia XZ2 Premium SO-04K", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"6GB", storages:["64GB"], kw:"xperia xz2 premium プレミアム エクスペリア sony ソニー docomo ドコモ au 型番 so-04k sov38"},
- {name:"Xperia XZ2 Compact SO-05K", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB"], kw:"xperia xz2 compact コンパクト エクスペリア sony ソニー docomo ドコモ 型番 so-05k"},
- {name:"Xperia Z5 SO-01H", year:2015, type:"android", os:"5.1", cpu:"Snapdragon 810", ram:"3GB", storages:["32GB"], kw:"xperia z5 エクスペリア sony ソニー docomo ドコモ 型番 so-01h"},
- {name:"Xperia Z5 Compact SO-02H", year:2015, type:"android", os:"5.1", cpu:"Snapdragon 810", ram:"2GB", storages:["32GB"], kw:"xperia z5 compact コンパクト エクスペリア sony ソニー docomo ドコモ 型番 so-02h"},
- {name:"Xperia Z5 Premium SO-03H", year:2015, type:"android", os:"5.1", cpu:"Snapdragon 810", ram:"3GB", storages:["32GB"], kw:"xperia z5 premium プレミアム エクスペリア sony ソニー docomo ドコモ 型番 so-03h"},
- {name:"Xperia Z4 SO-03G", year:2015, type:"android", os:"5", cpu:"Snapdragon 810", ram:"3GB", storages:["32GB"], kw:"xperia z4 エクスペリア sony ソニー docomo ドコモ 型番 so-03g"},
- {name:"Xperia Z3 SO-01G", year:2014, type:"android", os:"4.4", cpu:"Snapdragon 801", ram:"3GB", storages:["32GB"], kw:"xperia z3 エクスペリア sony ソニー docomo ドコモ 型番 so-01g"},
- {name:"Xperia Z3 Compact SO-02G", year:2014, type:"android", os:"4.4", cpu:"Snapdragon 801", ram:"2GB", storages:["16GB"], kw:"xperia z3 compact コンパクト エクスペリア sony ソニー docomo ドコモ 型番 so-02g"},
- {name:"Xperia X Compact SO-02J", year:2016, type:"android", os:"6", cpu:"Snapdragon 650", ram:"3GB", storages:["32GB"], kw:"xperia x compact コンパクト エクスペリア sony ソニー docomo ドコモ 型番 so-02j"},
- {name:"Xperia 10 III Lite XQ-BT44", year:2021, type:"android", os:"11", cpu:"Snapdragon 690 5G", ram:"6GB", storages:["64GB"], kw:"xperia 10iii lite ライト エクスペリア sony ソニー 楽天モバイル rakuten 型番 xq-bt44"},
- {name:"Xperia PRO-I XQ-BE42", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"12GB", storages:["512GB"], kw:"xperia pro-i プロ エクスペリア sony ソニー 型番 xq-be42"},
- // --- シャープ AQUOS 国内 ---
- {name:"AQUOS sense10（6GBモデル）", year:2025, type:"android", os:"16", cpu:"Snapdragon 7s Gen 3", ram:"6GB", storages:["128GB"], kw:"aquos sense10 センス アクオス sharp シャープ sh-m33 sh-53f shg15 型番"},
- {name:"AQUOS sense10（8GBモデル）", year:2025, type:"android", os:"16", cpu:"Snapdragon 7s Gen 3", ram:"8GB", storages:["256GB"], kw:"aquos sense10 センス アクオス sharp シャープ sh-m33 型番"},
- {name:"AQUOS R2 compact SH-M09", year:2019, type:"android", os:"9", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB"], kw:"aquos r2compact コンパクト アクオス sharp シャープ 型番 sh-m09"},
- {name:"AQUOS zero 801SH", year:2018, type:"android", os:"9", cpu:"Snapdragon 845", ram:"6GB", storages:["128GB"], kw:"aquos zero ゼロ アクオス sharp シャープ softbank ソフトバンク 型番 801sh"},
- {name:"AQUOS R compact SH-M06", year:2017, type:"android", os:"8", cpu:"Snapdragon 660", ram:"3GB", storages:["32GB"], kw:"aquos rcompact コンパクト アクオス sharp シャープ 型番 sh-m06"},
- {name:"AQUOS ZETA SH-01H", year:2015, type:"android", os:"5.1", cpu:"Snapdragon 808", ram:"3GB", storages:["32GB"], kw:"aquos zeta ゼータ アクオス sharp シャープ docomo ドコモ 型番 sh-01h"},
- {name:"AQUOS sense3 lite SH-RM12", year:2019, type:"android", os:"9", cpu:"Snapdragon 630", ram:"4GB", storages:["64GB"], kw:"aquos sense3lite ライト センス アクオス sharp シャープ 楽天モバイル rakuten 型番 sh-rm12"},
- {name:"AQUOS sense4 lite SH-RM15", year:2020, type:"android", os:"10", cpu:"Snapdragon 720G", ram:"4GB", storages:["64GB"], kw:"aquos sense4lite ライト センス アクオス sharp シャープ 楽天モバイル rakuten 型番 sh-rm15"},
- {name:"AQUOS sense6s SHG07", year:2022, type:"android", os:"11", cpu:"Snapdragon 695 5G", ram:"4GB", storages:["64GB"], kw:"aquos sense6s センス アクオス sharp シャープ au 型番 shg07"},
- {name:"BASIO active2 SHG12", year:2024, type:"android", os:"14", cpu:"Snapdragon 695 5G", ram:"4GB", storages:["64GB"], kw:"basio active2 ベイシオ sharp シャープ au 型番 shg12"},
- // --- 富士通 arrows 国内 ---
- {name:"arrows 5G F-51A", year:2020, type:"android", os:"10", cpu:"Snapdragon 865", ram:"8GB", storages:["128GB"], kw:"arrows 5g アローズ 富士通 docomo ドコモ 型番 f-51a"},
- {name:"arrows NX9 F-52A", year:2020, type:"android", os:"10", cpu:"Snapdragon 765G", ram:"8GB", storages:["128GB"], kw:"arrows nx9 アローズ 富士通 docomo ドコモ 型番 f-52a"},
- {name:"arrows NX F-01K", year:2017, type:"android", os:"7.1", cpu:"Snapdragon 660", ram:"4GB", storages:["32GB"], kw:"arrows nx アローズ 富士通 docomo ドコモ 型番 f-01k"},
- {name:"arrows NX F-01J", year:2016, type:"android", os:"6", cpu:"Snapdragon 625", ram:"3GB", storages:["32GB"], kw:"arrows nx アローズ 富士通 docomo ドコモ 型番 f-01j"},
- {name:"arrows NX F-02H", year:2015, type:"android", os:"5.1", cpu:"Snapdragon 808", ram:"3GB", storages:["32GB"], kw:"arrows nx アローズ 富士通 docomo ドコモ 型番 f-02h"},
- {name:"arrows Be F-05J", year:2017, type:"android", os:"7.1", cpu:"Snapdragon 410", ram:"2GB", storages:["16GB"], kw:"arrows be アローズ 富士通 docomo ドコモ 型番 f-05j"},
- {name:"arrows We F-51B", year:2021, type:"android", os:"11", cpu:"Snapdragon 480", ram:"4GB", storages:["64GB"], kw:"arrows we アローズ 富士通 docomo ドコモ 型番 f-51b"},
- {name:"らくらくスマートフォン me F-01L", year:2019, type:"android", os:"8.1", cpu:"Snapdragon 450", ram:"3GB", storages:["32GB"], kw:"らくらく ラクラク me 富士通 docomo ドコモ 型番 f-01l"},
- // --- 京セラ 国内 ---
- {name:"DIGNO SX3 KYG02", year:2023, type:"android", os:"13", cpu:"Dimensity 700", ram:"4GB", storages:["64GB"], kw:"digno sx3 ディグノ kyocera 京セラ au 型番 kyg02"},
- {name:"DIGNO BX2 A101KC", year:2021, type:"android", os:"11", cpu:"Snapdragon 480", ram:"4GB", storages:["64GB"], kw:"digno bx2 ディグノ kyocera 京セラ softbank ソフトバンク 型番 a101kc"},
- {name:"DIGNO J 704KC", year:2018, type:"android", os:"8.1", cpu:"Snapdragon 430", ram:"3GB", storages:["32GB"], kw:"digno j ディグノ kyocera 京セラ softbank ソフトバンク 型番 704kc"},
- {name:"あんしんスマホ KY-51B", year:2022, type:"android", os:"11", cpu:"Snapdragon 480", ram:"4GB", storages:["64GB"], kw:"あんしんスマホ kyocera 京セラ docomo ドコモ 型番 ky-51b"},
- {name:"かんたんスマホ3 A205KC", year:2023, type:"android", os:"13", cpu:"Dimensity 700", ram:"4GB", storages:["64GB"], kw:"かんたんスマホ3 カンタン kyocera 京セラ ymobile ワイモバイル 型番 a205kc"},
- {name:"かんたんスマホ 705KC", year:2018, type:"android", os:"8.1", cpu:"Snapdragon 430", ram:"3GB", storages:["32GB"], kw:"かんたんスマホ カンタン kyocera 京セラ ymobile ワイモバイル 型番 705kc"},
- {name:"Android One S10", year:2023, type:"android", os:"13", cpu:"Dimensity 700", ram:"4GB", storages:["64GB"], kw:"androidone アンドロイドワン kyocera 京セラ ymobile ワイモバイル"},
- {name:"Android One S9", year:2022, type:"android", os:"12", cpu:"Snapdragon 480", ram:"4GB", storages:["64GB"], kw:"androidone アンドロイドワン kyocera 京セラ ymobile ワイモバイル"},
- {name:"Android One S8", year:2020, type:"android", os:"11", cpu:"Helio P65", ram:"4GB", storages:["64GB"], kw:"androidone アンドロイドワン kyocera 京セラ ymobile ワイモバイル"},
- {name:"Android One X3", year:2018, type:"android", os:"8", cpu:"Snapdragon 630", ram:"3GB", storages:["32GB"], kw:"androidone アンドロイドワン kyocera 京セラ ymobile ワイモバイル"},
- {name:"Android One S4", year:2018, type:"android", os:"8", cpu:"Snapdragon 430", ram:"3GB", storages:["32GB"], kw:"androidone アンドロイドワン kyocera 京セラ ymobile ワイモバイル"},
- // --- Android One（シャープ製） ---
- {name:"Android One X1", year:2017, type:"android", os:"7.1", cpu:"Snapdragon 435", ram:"3GB", storages:["32GB"], kw:"androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"},
- {name:"Android One X4", year:2018, type:"android", os:"8.1", cpu:"Snapdragon 630", ram:"3GB", storages:["32GB"], kw:"androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"},
- {name:"Android One S1", year:2017, type:"android", os:"7", cpu:"Snapdragon 430", ram:"2GB", storages:["16GB"], kw:"androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"},
- {name:"Android One S3", year:2018, type:"android", os:"8", cpu:"Snapdragon 430", ram:"3GB", storages:["32GB"], kw:"androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"},
- {name:"Android One S5", year:2018, type:"android", os:"9", cpu:"Snapdragon 450", ram:"3GB", storages:["32GB"], kw:"androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"},
- {name:"Android One S7", year:2019, type:"android", os:"10", cpu:"Snapdragon 630", ram:"3GB", storages:["32GB"], kw:"androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"},
- // --- LG 国内 ---
- {name:"LG V60 ThinQ 5G L-51A", year:2020, type:"android", os:"10", cpu:"Snapdragon 865", ram:"8GB", storages:["128GB"], kw:"lg v60 thinq docomo ドコモ 型番 l-51a"},
- {name:"LG VELVET L-52A", year:2020, type:"android", os:"10", cpu:"Snapdragon 765G", ram:"6GB", storages:["128GB"], kw:"lg velvet ベルベット docomo ドコモ 型番 l-52a"},
- {name:"LG style3 L-41A", year:2020, type:"android", os:"10", cpu:"Snapdragon 845", ram:"4GB", storages:["64GB"], kw:"lg style3 スタイル docomo ドコモ 型番 l-41a"},
- {name:"LG style2 L-01L", year:2019, type:"android", os:"9", cpu:"Snapdragon 450", ram:"4GB", storages:["64GB"], kw:"lg style2 スタイル docomo ドコモ 型番 l-01l"},
- {name:"LG style L-03K", year:2018, type:"android", os:"8.1", cpu:"Snapdragon 450", ram:"4GB", storages:["64GB"], kw:"lg style スタイル docomo ドコモ 型番 l-03k"},
- {name:"LG K50 802LG", year:2019, type:"android", os:"9", cpu:"MediaTek MT6762", ram:"3GB", storages:["32GB"], kw:"lg k50 softbank ソフトバンク 型番 802lg"},
- {name:"LG G8X ThinQ 901LG", year:2019, type:"android", os:"9", cpu:"Snapdragon 855", ram:"6GB", storages:["64GB"], kw:"lg g8x thinq softbank ソフトバンク 型番 901lg"},
- {name:"isai V30+ L-01K", year:2018, type:"android", os:"8", cpu:"Snapdragon 835", ram:"4GB", storages:["128GB"], kw:"isai v30+ イサイ lg docomo ドコモ 型番 l-01k"},
- {name:"isai Beat LGV34", year:2016, type:"android", os:"7", cpu:"Snapdragon 820", ram:"4GB", storages:["32GB"], kw:"isai beat ビート イサイ lg au 型番 lgv34"},
- {name:"V20 PRO L-01J", year:2017, type:"android", os:"7", cpu:"Snapdragon 820", ram:"4GB", storages:["32GB"], kw:"v20 pro プロ lg docomo ドコモ 型番 l-01j"},
- {name:"Nexus 5X", year:2015, type:"android", os:"6", cpu:"Snapdragon 808", ram:"2GB", storages:["16GB","32GB"], kw:"nexus 5x ネクサス lg google グーグル ymobile ワイモバイル"},
- // --- HTC 国内 ---
- {name:"HTC U11 HTV33", year:2017, type:"android", os:"7.1", cpu:"Snapdragon 835", ram:"4GB", storages:["64GB"], kw:"htc u11 au 型番 htv33"},
- {name:"HTC 10 HTV32", year:2016, type:"android", os:"6", cpu:"Snapdragon 820", ram:"4GB", storages:["32GB"], kw:"htc 10 au 型番 htv32"},
- {name:"HTC J butterfly HTV31", year:2015, type:"android", os:"5", cpu:"Snapdragon 810", ram:"3GB", storages:["32GB"], kw:"htc j butterfly バタフライ au 型番 htv31"},
- {name:"HTC U12+", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"6GB", storages:["128GB"], kw:"htc u12+"},
- {name:"HTC Desire 22 Pro", year:2022, type:"android", os:"12", cpu:"Snapdragon 695 5G", ram:"8GB", storages:["128GB"], kw:"htc desire 22pro ディザイア"},
- {name:"Android One X2", year:2017, type:"android", os:"8", cpu:"Snapdragon 630", ram:"4GB", storages:["64GB"], kw:"androidone アンドロイドワン htc ymobile ワイモバイル"},
- // --- HUAWEI 国内 ---
- {name:"HUAWEI P20 lite", year:2018, type:"android", os:"8", cpu:"Kirin 659", ram:"4GB", storages:["32GB","64GB"], kw:"huawei p20lite ファーウェイ"},
- {name:"HUAWEI P20 Pro HW-01K", year:2018, type:"android", os:"8.1", cpu:"Kirin 970", ram:"6GB", storages:["128GB"], kw:"huawei p20pro ファーウェイ docomo ドコモ 型番 hw-01k"},
- {name:"HUAWEI P20", year:2018, type:"android", os:"8.1", cpu:"Kirin 970", ram:"4GB", storages:["128GB"], kw:"huawei p20 ファーウェイ"},
- {name:"HUAWEI Mate 10 Pro", year:2017, type:"android", os:"8", cpu:"Kirin 970", ram:"6GB", storages:["128GB"], kw:"huawei mate10pro ファーウェイ"},
- {name:"HUAWEI Mate 20 Pro", year:2018, type:"android", os:"9", cpu:"Kirin 980", ram:"6GB", storages:["128GB"], kw:"huawei mate20pro ファーウェイ"},
- {name:"HUAWEI Mate 30 Pro 5G", year:2020, type:"android", os:"10", cpu:"Kirin 990 5G", ram:"8GB", storages:["256GB"], kw:"huawei mate30pro ファーウェイ"},
- {name:"HUAWEI Mate 9", year:2016, type:"android", os:"7", cpu:"Kirin 960", ram:"4GB", storages:["64GB"], kw:"huawei mate9 ファーウェイ"},
- {name:"HUAWEI nova lite 2", year:2018, type:"android", os:"8", cpu:"Kirin 659", ram:"3GB", storages:["32GB"], kw:"huawei novalite2 ファーウェイ"},
- {name:"HUAWEI nova 3", year:2018, type:"android", os:"8.1", cpu:"Kirin 970", ram:"4GB", storages:["128GB"], kw:"huawei nova3 ファーウェイ"},
- {name:"HUAWEI nova 5T", year:2019, type:"android", os:"9", cpu:"Kirin 980", ram:"8GB", storages:["128GB"], kw:"huawei nova5t ファーウェイ"},
- {name:"HUAWEI P30", year:2019, type:"android", os:"9", cpu:"Kirin 980", ram:"6GB", storages:["128GB"], kw:"huawei p30 ファーウェイ"},
- {name:"HUAWEI P30 Pro HW-02L", year:2019, type:"android", os:"9", cpu:"Kirin 980", ram:"6GB", storages:["128GB"], kw:"huawei p30pro ファーウェイ docomo ドコモ 型番 hw-02l"},
- {name:"HUAWEI P10 lite", year:2017, type:"android", os:"7", cpu:"Kirin 658", ram:"3GB", storages:["32GB"], kw:"huawei p10lite ファーウェイ"},
- // --- ASUS 国内 ---
- {name:"ASUS Zenfone 5 ZE620KL", year:2018, type:"android", os:"8", cpu:"Snapdragon 636", ram:"6GB", storages:["64GB"], kw:"zenfone 5 asus ゼンフォン ze620kl"},
- {name:"ASUS Zenfone 5Z ZS620KL", year:2018, type:"android", os:"8", cpu:"Snapdragon 845", ram:"6GB", storages:["128GB"], kw:"zenfone 5z asus ゼンフォン zs620kl"},
- {name:"ASUS Zenfone Max Pro (M2)", year:2019, type:"android", os:"8.1", cpu:"Snapdragon 660", ram:"4GB", storages:["64GB"], kw:"zenfone maxpro m2 asus ゼンフォン zb631kl"},
- {name:"ASUS Zenfone 7 ZS670KS", year:2020, type:"android", os:"10", cpu:"Snapdragon 865", ram:"8GB", storages:["128GB"], kw:"zenfone 7 asus ゼンフォン zs670ks"},
- {name:"ASUS Zenfone 8 ZS590KS", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"8GB", storages:["128GB","256GB"], kw:"zenfone 8 asus ゼンフォン zs590ks"},
- {name:"ASUS Zenfone 8 Flip ZS672KS", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"8GB", storages:["128GB","256GB"], kw:"zenfone 8flip フリップ asus ゼンフォン zs672ks"},
- {name:"ASUS Zenfone 12 Ultra（12GBモデル）", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"12GB", storages:["256GB"], kw:"zenfone 12ultra ウルトラ asus ゼンフォン"},
- {name:"ASUS Zenfone 12 Ultra（16GBモデル）", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"16GB", storages:["512GB"], kw:"zenfone 12ultra ウルトラ asus ゼンフォン"},
- {name:"ASUS ROG Phone II ZS660KL", year:2019, type:"android", os:"9", cpu:"Snapdragon 855+", ram:"12GB", storages:["512GB","1TB"], kw:"rog phone2 asus ログ zs660kl"},
- {name:"ASUS ROG Phone 3 ZS661KS", year:2020, type:"android", os:"10", cpu:"Snapdragon 865+", ram:"12GB", storages:["512GB"], kw:"rog phone3 asus ログ zs661ks"},
- {name:"ASUS ROG Phone 9", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"12GB", storages:["256GB"], kw:"rog phone9 asus ログ"},
- // --- Motorola 国内 ---
- {name:"Motorola moto g100", year:2021, type:"android", os:"11", cpu:"Snapdragon 870", ram:"8GB", storages:["128GB"], kw:"moto g100 モトローラ"},
- {name:"Motorola moto g30", year:2021, type:"android", os:"11", cpu:"Snapdragon 662", ram:"4GB", storages:["128GB"], kw:"moto g30 モトローラ"},
- {name:"Motorola moto g10", year:2021, type:"android", os:"11", cpu:"Snapdragon 460", ram:"4GB", storages:["64GB"], kw:"moto g10 モトローラ"},
- {name:"Motorola moto g9 play", year:2020, type:"android", os:"10", cpu:"Snapdragon 662", ram:"4GB", storages:["64GB"], kw:"moto g9play モトローラ"},
- {name:"Motorola moto g8", year:2020, type:"android", os:"10", cpu:"Snapdragon 665", ram:"4GB", storages:["64GB"], kw:"moto g8 モトローラ"},
- {name:"Motorola moto g7 plus", year:2019, type:"android", os:"9", cpu:"Snapdragon 636", ram:"4GB", storages:["64GB"], kw:"moto g7plus モトローラ"},
- {name:"Motorola moto g7", year:2019, type:"android", os:"9", cpu:"Snapdragon 632", ram:"4GB", storages:["64GB"], kw:"moto g7 モトローラ"},
- {name:"Motorola edge 20", year:2021, type:"android", os:"11", cpu:"Snapdragon 778G", ram:"6GB", storages:["128GB"], kw:"edge 20 モトローラ"},
- {name:"Motorola moto g50 5G", year:2021, type:"android", os:"11", cpu:"Dimensity 700", ram:"4GB", storages:["128GB"], kw:"moto g50 モトローラ"},
- {name:"Motorola moto g53y 5G", year:2023, type:"android", os:"13", cpu:"Snapdragon 480+", ram:"4GB", storages:["128GB"], kw:"moto g53y モトローラ ymobile ワイモバイル"},
- {name:"Motorola moto g64y 5G", year:2024, type:"android", os:"14", cpu:"Dimensity 7025", ram:"4GB", storages:["128GB"], kw:"moto g64y モトローラ ymobile ワイモバイル"},
- {name:"Motorola moto g24", year:2024, type:"android", os:"14", cpu:"Helio G85", ram:"8GB", storages:["128GB"], kw:"moto g24 モトローラ"},
- {name:"Motorola moto g13", year:2023, type:"android", os:"13", cpu:"Helio G85", ram:"4GB", storages:["128GB"], kw:"moto g13 モトローラ"},
- {name:"motorola razr 50", year:2024, type:"android", os:"14", cpu:"Dimensity 7300X", ram:"12GB", storages:["512GB"], kw:"razr 50 レーザー モトローラ"},
- {name:"motorola razr 50 ultra", year:2024, type:"android", os:"14", cpu:"Snapdragon 8s Gen 3", ram:"12GB", storages:["256GB","512GB"], kw:"razr 50ultra ウルトラ レーザー モトローラ"},
- {name:"motorola razr 60 ultra", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"16GB", storages:["512GB"], kw:"razr 60ultra ウルトラ レーザー モトローラ"},
- {name:"Motorola edge 50s pro", year:2024, type:"android", os:"14", cpu:"Snapdragon 7 Gen 3", ram:"8GB", storages:["256GB"], kw:"edge 50spro モトローラ"},
- {name:"motorola edge 60 pro", year:2025, type:"android", os:"15", cpu:"Dimensity 8350", ram:"12GB", storages:["256GB"], kw:"edge 60pro モトローラ"},
- // --- Xiaomi 国内 ---
- {name:"Xiaomi 14T", year:2024, type:"android", os:"14", cpu:"Dimensity 8300 Ultra", ram:"12GB", storages:["256GB"], kw:"xiaomi 14t シャオミ"},
- {name:"Xiaomi 14T Pro", year:2024, type:"android", os:"14", cpu:"Dimensity 9300+", ram:"12GB", storages:["256GB","512GB"], kw:"xiaomi 14tpro シャオミ"},
- {name:"Xiaomi 15T Pro", year:2025, type:"android", os:"15", cpu:"Dimensity 9400+", ram:"12GB", storages:["256GB","512GB","1TB"], kw:"xiaomi 15tpro シャオミ"},
- {name:"Redmi Note 10T", year:2022, type:"android", os:"11", cpu:"Snapdragon 480", ram:"4GB", storages:["64GB"], kw:"redmi note10t レッドミー xiaomi シャオミ softbank ソフトバンク a101xm 型番"},
- {name:"Redmi Note 11", year:2022, type:"android", os:"11", cpu:"Snapdragon 680", ram:"4GB", storages:["64GB"], kw:"redmi note11 レッドミー xiaomi シャオミ"},
- {name:"Redmi 14C（4GBモデル）", year:2024, type:"android", os:"14", cpu:"Helio G81 Ultra", ram:"4GB", storages:["128GB"], kw:"redmi 14c レッドミー xiaomi シャオミ"},
- {name:"Redmi 14C（8GBモデル）", year:2024, type:"android", os:"14", cpu:"Helio G81 Ultra", ram:"8GB", storages:["256GB"], kw:"redmi 14c レッドミー xiaomi シャオミ"},
- {name:"POCO F6 Pro", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 2", ram:"12GB", storages:["256GB","512GB"], kw:"poco f6pro ポコ xiaomi シャオミ"},
- // --- OPPO 国内 ---
- {name:"OPPO Reno A", year:2019, type:"android", os:"9", cpu:"Snapdragon 710", ram:"6GB", storages:["64GB","128GB"], kw:"oppo renoa オッポ 楽天モバイル rakuten"},
- {name:"OPPO A5 2020", year:2019, type:"android", os:"9", cpu:"Snapdragon 665", ram:"4GB", storages:["64GB"], kw:"oppo a5 オッポ"},
- {name:"OPPO Reno3 5G A001OP", year:2020, type:"android", os:"10", cpu:"Snapdragon 765G", ram:"8GB", storages:["128GB"], kw:"oppo reno3 オッポ softbank ソフトバンク 型番 a001op"},
- {name:"OPPO Find X2 Pro OPG01", year:2020, type:"android", os:"10", cpu:"Snapdragon 865", ram:"12GB", storages:["512GB"], kw:"oppo findx2pro オッポ au 型番 opg01"},
- {name:"OPPO Reno 10x Zoom", year:2019, type:"android", os:"9", cpu:"Snapdragon 855", ram:"8GB", storages:["256GB"], kw:"oppo reno 10xzoom オッポ"},
- {name:"OPPO R17 Pro", year:2018, type:"android", os:"8.1", cpu:"Snapdragon 710", ram:"6GB", storages:["128GB"], kw:"oppo r17pro オッポ"},
- {name:"OPPO AX7", year:2018, type:"android", os:"8.1", cpu:"Snapdragon 450", ram:"4GB", storages:["64GB"], kw:"oppo ax7 オッポ"},
- {name:"OPPO Find X8", year:2024, type:"android", os:"15", cpu:"Dimensity 9400", ram:"16GB", storages:["512GB"], kw:"oppo findx8 オッポ"},
- // --- Google / 楽天 / ZTE 国内 ---
- {name:"Google Pixel 10 Pro Fold", year:2025, type:"android", os:"16", cpu:"Google Tensor G5", ram:"16GB", storages:["256GB","512GB"], kw:"pixel 10profold フォールド ピクセル google グーグル"},
- {name:"Nexus 6P", year:2015, type:"android", os:"6", cpu:"Snapdragon 810", ram:"3GB", storages:["32GB","64GB"], kw:"nexus 6p ネクサス huawei ファーウェイ google グーグル"},
- {name:"Rakuten Hand", year:2020, type:"android", os:"10", cpu:"Snapdragon 720G", ram:"4GB", storages:["64GB"], kw:"rakuten hand 楽天ハンド 楽天モバイル"},
- {name:"Rakuten Hand 5G", year:2022, type:"android", os:"11", cpu:"Snapdragon 480", ram:"4GB", storages:["128GB"], kw:"rakuten hand5g 楽天ハンド 楽天モバイル"},
- {name:"Rakuten BIG", year:2020, type:"android", os:"10", cpu:"Snapdragon 765G", ram:"6GB", storages:["128GB"], kw:"rakuten big 楽天ビッグ 楽天モバイル"},
- {name:"Rakuten BIG s", year:2021, type:"android", os:"10", cpu:"Snapdragon 765G", ram:"6GB", storages:["128GB"], kw:"rakuten bigs 楽天ビッグ 楽天モバイル"},
- {name:"Rakuten mini", year:2020, type:"android", os:"9", cpu:"Snapdragon 439", ram:"3GB", storages:["32GB"], kw:"rakuten mini 楽天ミニ 楽天モバイル"},
- {name:"ZTE a1 ZTG01", year:2020, type:"android", os:"10", cpu:"Snapdragon 765G", ram:"6GB", storages:["128GB"], kw:"zte a1 au 型番 ztg01"},
- {name:"Axon 10 Pro 5G 902ZT", year:2020, type:"android", os:"10", cpu:"Snapdragon 865", ram:"6GB", storages:["128GB"], kw:"axon 10pro アクソン zte softbank ソフトバンク 型番 902zt"},
- {name:"Libero S10", year:2019, type:"android", os:"9", cpu:"Snapdragon 450", ram:"3GB", storages:["32GB"], kw:"libero s10 リベロ zte ymobile ワイモバイル"},
- // ===== REDMAGIC（nubia）国内モデル（2026-12 公式・価格.com・4Gamer等で国内版構成を確認） =====
- {name:"REDMAGIC 11 Pro（12GBモデル）", year:2026, type:"android", os:"16", cpu:"Snapdragon 8 Elite Gen 5", ram:"12GB", storages:["256GB"], kw:"redmagic 11pro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 11 Pro（16GBモデル）", year:2026, type:"android", os:"16", cpu:"Snapdragon 8 Elite Gen 5", ram:"16GB", storages:["512GB"], kw:"redmagic 11pro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 11 Pro（24GBモデル）", year:2026, type:"android", os:"16", cpu:"Snapdragon 8 Elite Gen 5", ram:"24GB", storages:["1TB"], kw:"redmagic 11pro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 10S Pro（12GBモデル）", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"12GB", storages:["256GB"], kw:"redmagic 10spro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 10S Pro（16GBモデル）", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"16GB", storages:["512GB"], kw:"redmagic 10spro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 10S Pro（24GBモデル）", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"24GB", storages:["1TB"], kw:"redmagic 10spro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 10 Pro（12GBモデル）", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"12GB", storages:["256GB"], kw:"redmagic 10pro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 10 Pro（16GBモデル）", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"16GB", storages:["512GB"], kw:"redmagic 10pro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 10 Pro（24GBモデル）", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Elite", ram:"24GB", storages:["1TB"], kw:"redmagic 10pro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 10 Air（12GBモデル）", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Gen 3", ram:"12GB", storages:["256GB"], kw:"redmagic 10air エア レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 10 Air（16GBモデル）", year:2025, type:"android", os:"15", cpu:"Snapdragon 8 Gen 3", ram:"16GB", storages:["512GB"], kw:"redmagic 10air エア レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 9S Pro（12GBモデル）", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3 Leading Version", ram:"12GB", storages:["256GB"], kw:"redmagic 9spro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 9S Pro（16GBモデル）", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3 Leading Version", ram:"16GB", storages:["512GB"], kw:"redmagic 9spro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 9 Pro（12GBモデル）", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"12GB", storages:["256GB"], kw:"redmagic 9pro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 9 Pro（16GBモデル）", year:2024, type:"android", os:"14", cpu:"Snapdragon 8 Gen 3", ram:"16GB", storages:["512GB"], kw:"redmagic 9pro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 8S Pro（12GBモデル）", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"12GB", storages:["256GB"], kw:"redmagic 8spro レッドマジック nubia ヌビア ゲーミング nx729j 型番"},
- {name:"REDMAGIC 8S Pro（16GBモデル）", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"16GB", storages:["512GB"], kw:"redmagic 8spro レッドマジック nubia ヌビア ゲーミング nx729j 型番"},
- {name:"REDMAGIC 8 Pro（12GBモデル）", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"12GB", storages:["256GB"], kw:"redmagic 8pro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 8 Pro（16GBモデル）", year:2023, type:"android", os:"13", cpu:"Snapdragon 8 Gen 2", ram:"16GB", storages:["512GB"], kw:"redmagic 8pro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 7（12GBモデル）", year:2022, type:"android", os:"12", cpu:"Snapdragon 8 Gen 1", ram:"12GB", storages:["128GB"], kw:"redmagic 7 レッドマジック nubia ヌビア ゲーミング nx679j 型番"},
- {name:"REDMAGIC 7（18GBモデル）", year:2022, type:"android", os:"12", cpu:"Snapdragon 8 Gen 1", ram:"18GB", storages:["256GB"], kw:"redmagic 7 レッドマジック nubia ヌビア ゲーミング nx679j 型番"},
- {name:"REDMAGIC 6S Pro（12GBモデル）", year:2021, type:"android", os:"11", cpu:"Snapdragon 888+", ram:"12GB", storages:["128GB"], kw:"redmagic 6spro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 6S Pro（16GBモデル）", year:2021, type:"android", os:"11", cpu:"Snapdragon 888+", ram:"16GB", storages:["256GB"], kw:"redmagic 6spro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 6 Pro", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"16GB", storages:["256GB"], kw:"redmagic 6pro レッドマジック nubia ヌビア ゲーミング"},
- {name:"REDMAGIC 6", year:2021, type:"android", os:"11", cpu:"Snapdragon 888", ram:"12GB", storages:["128GB"], kw:"redmagic 6 レッドマジック nubia ヌビア ゲーミング"},
- // ===== 2026年発売モデル（2026-12 価格.com・メーカー公式・キャリア公式・ITmedia等で確認） =====
- {name:"Galaxy S26 Ultra（16GBモデル）", year:2026, type:"android", os:"16", cpu:"Snapdragon 8 Elite Gen 5 for Galaxy", ram:"16GB", storages:["1TB"], kw:"galaxy s26ultra ギャラクシー samsung サムスン sc-53g 型番"},
- {name:"Galaxy S26 Ultra", year:2026, type:"android", os:"16", cpu:"Snapdragon 8 Elite Gen 5 for Galaxy", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy s26ultra ギャラクシー samsung サムスン sc-53g 型番"},
- {name:"Galaxy S26+", year:2026, type:"android", os:"16", cpu:"Snapdragon 8 Elite Gen 5 for Galaxy", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy s26+ ギャラクシー samsung サムスン"},
- {name:"Galaxy S26", year:2026, type:"android", os:"16", cpu:"Snapdragon 8 Elite Gen 5 for Galaxy", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy s26 ギャラクシー samsung サムスン sc-51g 型番"},
- {name:"Galaxy Z Fold8 Ultra（16GBモデル）", year:2026, type:"android", os:"17", cpu:"Snapdragon 8 Elite Gen 5 for Galaxy", ram:"16GB", storages:["1TB"], kw:"galaxy fold8ultra フォールド ギャラクシー samsung サムスン"},
- {name:"Galaxy Z Fold8 Ultra", year:2026, type:"android", os:"17", cpu:"Snapdragon 8 Elite Gen 5 for Galaxy", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy fold8ultra フォールド ギャラクシー samsung サムスン"},
- {name:"Galaxy Z Fold8（16GBモデル）", year:2026, type:"android", os:"17", cpu:"Snapdragon 8 Elite Gen 5 for Galaxy", ram:"16GB", storages:["1TB"], kw:"galaxy fold8 フォールド ギャラクシー samsung サムスン"},
- {name:"Galaxy Z Fold8", year:2026, type:"android", os:"17", cpu:"Snapdragon 8 Elite Gen 5 for Galaxy", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy fold8 フォールド ギャラクシー samsung サムスン"},
- {name:"Galaxy Z Flip8", year:2026, type:"android", os:"17", cpu:"Snapdragon 8 Elite Gen 5 for Galaxy", ram:"12GB", storages:["256GB","512GB"], kw:"galaxy flip8 フリップ ギャラクシー samsung サムスン"},
- {name:"Google Pixel 11 Pro XL（16GBモデル）", year:2026, type:"android", os:"17", cpu:"Google Tensor G6", ram:"16GB", storages:["512GB","1TB"], kw:"pixel 11proxl ピクセル google グーグル"},
- {name:"Google Pixel 11 Pro XL", year:2026, type:"android", os:"17", cpu:"Google Tensor G6", ram:"12GB", storages:["256GB"], kw:"pixel 11proxl ピクセル google グーグル"},
- {name:"Google Pixel 11 Pro（16GBモデル）", year:2026, type:"android", os:"17", cpu:"Google Tensor G6", ram:"16GB", storages:["512GB","1TB"], kw:"pixel 11pro ピクセル google グーグル"},
- {name:"Google Pixel 11 Pro", year:2026, type:"android", os:"17", cpu:"Google Tensor G6", ram:"12GB", storages:["256GB"], kw:"pixel 11pro ピクセル google グーグル"},
- {name:"Google Pixel 11", year:2026, type:"android", os:"17", cpu:"Google Tensor G6", ram:"12GB", storages:["256GB","512GB"], kw:"pixel 11 ピクセル google グーグル"},
- {name:"Google Pixel 10a", year:2026, type:"android", os:"16", cpu:"Google Tensor G4", ram:"8GB", storages:["128GB","256GB"], kw:"pixel 10a ピクセル google グーグル"},
- {name:"Xperia 1 VIII", year:2026, type:"android", os:"16", cpu:"Snapdragon 8 Elite Gen 5", ram:"16GB", storages:["512GB"], kw:"xperia 1viii エクスペリア sony ソニー xq-ge44 型番"},
- {name:"AQUOS R11", year:2026, type:"android", os:"16", cpu:"Snapdragon 8s Gen 4", ram:"12GB", storages:["256GB","512GB"], kw:"aquos r11 アクオス sharp シャープ sh-m35 型番"},
- {name:"AQUOS sense11（12GBモデル）", year:2026, type:"android", os:"17", cpu:"Snapdragon 7s Gen 3", ram:"12GB", storages:["256GB"], kw:"aquos sense11 センス アクオス sharp シャープ sh-m37 型番"},
- {name:"AQUOS sense11", year:2026, type:"android", os:"17", cpu:"Snapdragon 7s Gen 3", ram:"8GB", storages:["128GB"], kw:"aquos sense11 センス アクオス sharp シャープ sh-m37 型番"},
- {name:"Xiaomi 17 Ultra", year:2026, type:"android", os:"16", cpu:"Snapdragon 8 Elite Gen 5", ram:"16GB", storages:["512GB","1TB"], kw:"xiaomi 17ultra シャオミ"},
- {name:"OPPO Reno15 A（12GBモデル）", year:2026, type:"android", os:"16", cpu:"Snapdragon 6 Gen 1", ram:"12GB", storages:["256GB"], kw:"oppo reno15a オッポ cph2801 型番"},
- {name:"OPPO Reno15 A", year:2026, type:"android", os:"16", cpu:"Snapdragon 6 Gen 1", ram:"8GB", storages:["128GB"], kw:"oppo reno15a オッポ"},
- {name:"arrows We3", year:2026, type:"android", os:"16", cpu:"Dimensity 6300", ram:"4GB", storages:["64GB","128GB"], kw:"arrows we3 アローズ fcnt"},
- {name:"Motorola moto g37", year:2026, type:"android", os:"16", cpu:"Dimensity 6300", ram:"8GB", storages:["128GB"], kw:"moto g37 モトローラ motorola"},
- {name:"Motorola moto g37j", year:2026, type:"android", os:"16", cpu:"Dimensity 6300", ram:"4GB", storages:["128GB"], kw:"moto g37j モトローラ motorola"},
- {name:"nubia Flip 3", year:2026, type:"android", os:"15", cpu:"Dimensity 7400X", ram:"6GB", storages:["128GB"], kw:"nubia flip3 フリップ ヌビア zte ymobile ワイモバイル"},
+// ===== 端末リスト（機種DB）は別ファイル models.json が本体 =====
+// プログラム（この index.html）には機種データを入れない。起動時に models.json を
+// 読み込んで DB を作るので、プログラムを更新（index.html だけ差し替え）しても、
+// models.json を上書きしない限り、追加した機種は消えない。
+var DB = [];
+var CATALOG_MODELS = [];   // models.json から読んだ端末リスト全件
+var CATALOG_LOADED = false;
 
-];
-
-// ===== 自分で追加した機種（models.json共有分＋このブラウザ保存分） =====
-// 優先順位: 内蔵DB < models.json（全店舗共有） < このブラウザで追加した分（最新が勝つ）
-var BUILTIN_MAP = {};
-DB.forEach(function(d){ BUILTIN_MAP[d.name] = JSON.parse(JSON.stringify(d)); });
-var SHARED_MODELS = [];   // models.json から読んだ分
+// ===== 端末リスト（models.json）＋自分で追加した機種（このブラウザ保存分） =====
+// 優先順位: 端末リスト models.json < このブラウザで追加した分（最新が勝つ）
+var BUILTIN_MAP = {};   // 端末リスト（models.json）の控え。読み込み時に applyCatalog が入れる
+var SHARED_MODELS = [];   // 互換用（旧・追加分共有）。現在は端末リスト全体が models.json 本体
 var SHARED_MAP = {};
 var CUSTOM_MODELS = [];   // このブラウザで追加した分（localStorage保存）
 var CUSTOM_KEY = "hardoff_custom_models_v1";
@@ -1191,7 +707,7 @@ function saveCustomModels(){
 var state = { type:"android", storage:"", history:[] };
 var $ = function(id){ return document.getElementById(id); };
 
-$("dbCount").textContent = "収録 " + DB.length + "機種";
+$("dbCount").textContent = "端末リスト（models.json）読み込み中…";
 
 // ---- iPhone series buttons + per-series dropdown ----
 function iphoneSeriesOf(d){
@@ -1687,12 +1203,23 @@ function refreshPickersAfterAdd(){
     var sel = $("makerSelect"); sel.style.display = "none"; sel.innerHTML = "";
     setMaker(keep);
   }
+  // よく使う機種チップも作り直す（端末リストの読み込み後に必要）
+  var qwrap = $("quickChips");
+  if(qwrap){ qwrap.innerHTML = "";
+    quickNames.forEach(function(n){
+      var item = DB.find(function(d){ return d.name===n; });
+      if(!item) return;
+      var qb = document.createElement("button"); qb.className = "chip"; qb.textContent = n;
+      qb.addEventListener("click", function(){ selectModel(item); $("searchInput").value = n; });
+      qwrap.appendChild(qb);
+    });
+  }
   $("dbCount").textContent = "収録 " + DB.length + "機種";
 }
 function renderCustomList(){
   var wrap = $("customListWrap"), list = $("customList");
-  var sharedNote = SHARED_MODELS.length ? "／ models.json共有分 " + SHARED_MODELS.length + "件（この画面からは消せません）" : "";
-  if(!CUSTOM_MODELS.length && !SHARED_MODELS.length){ wrap.style.display = "none"; return; }
+  var sharedNote = CATALOG_MODELS.length ? "／ 端末リスト（models.json） " + CATALOG_MODELS.length + "件（この画面からは消せません）" : "";
+  if(!CUSTOM_MODELS.length && !CATALOG_MODELS.length){ wrap.style.display = "none"; return; }
   wrap.style.display = "block";
   $("customCount").textContent = "— このパソコン分 " + CUSTOM_MODELS.length + "件" + sharedNote;
   list.innerHTML = "";
@@ -1714,9 +1241,9 @@ function renderCustomList(){
 }
 function removeCustomModel(name){
   CUSTOM_MODELS = CUSTOM_MODELS.filter(function(d){ return d.name!==name; });
-  saveCustomModels();
-  // DB側: 共有分→内蔵分の順で元に戻し、どちらにも無ければDBから消す
-  var restore = SHARED_MAP[name] || BUILTIN_MAP[name] || null;
+  saveCustomModels(); scheduleGithubSync();
+  // DB側: 端末リスト（models.json）の内容に戻し、リストに無ければDBから消す
+  var restore = BUILTIN_MAP[name] || SHARED_MAP[name] || null;
   for(var i=DB.length-1;i>=0;i--){
     if(DB[i].name===name){ if(restore) DB[i]=JSON.parse(JSON.stringify(restore)); else DB.splice(i,1); }
   }
@@ -1724,15 +1251,17 @@ function removeCustomModel(name){
   toast(name + " を追加分から削除しました");
 }
 function mergedExportModels(){
-  var out = [], seen = {};
-  SHARED_MODELS.concat(CUSTOM_MODELS).forEach(function(item){
+  // 端末リスト全体を書き出す。DBには「端末リスト（models.json）→このパソコンの追加分」の
+  // 順で最新が入っているので、DB全件そのままが完全なリストになる。
+  var out = [];
+  DB.forEach(function(item){
     var clean = normalizeModel(item); if(!clean) return;
-    if(seen[clean.name]){ out[seen[clean.name]] = clean; } else { seen[clean.name] = out.length; out.push(clean); }
+    out.push(clean);
   });
   return out;
 }
 function exportModelsJsonText(){
-  return JSON.stringify({note:"スマホスペック・プライス作成ツール用 追加機種データ。index.html と同じ場所に models.json という名前で置く（GitHubにアップロードする）と、全店舗のページに読み込まれます。内蔵DBと同じ機種名は、こちらの内容で上書きされます。", models: mergedExportModels()}, null, 2) + "\n";
+  return JSON.stringify({note:"スマホスペック・プライス作成ツール用「端末リスト」全体です。index.html と同じ場所に models.json という名前で置く（GitHubにアップロードする）と、全店舗のページでこのリストが使われます。プログラム（index.html）を更新するときは、このファイルを上書きしないでください（追加した機種が消えてしまいます）。", updated_at: new Date().toISOString().slice(0,10), models: mergedExportModels()}, null, 2) + "\n";
 }
 function applyModelList(list, source){
   var n = 0;
@@ -1740,6 +1269,8 @@ function applyModelList(list, source){
     var item = normalizeModel(raw); if(!item) return;
     if(source==="shared"){ SHARED_MAP[item.name]=item; var ex=-1; for(var i=0;i<SHARED_MODELS.length;i++) if(SHARED_MODELS[i].name===item.name) ex=i; if(ex>=0) SHARED_MODELS[ex]=item; else SHARED_MODELS.push(item); }
     if(source==="import"){
+      // 端末リスト（models.json）と同内容の機種は、このパソコンの追加分には入れない
+      if(BUILTIN_MAP[item.name] && JSON.stringify(normalizeModel(BUILTIN_MAP[item.name]))===JSON.stringify(item)) return;
       var ex2=-1; for(var j=0;j<CUSTOM_MODELS.length;j++) if(CUSTOM_MODELS[j].name===item.name) ex2=j;
       if(ex2>=0) CUSTOM_MODELS[ex2]=item; else CUSTOM_MODELS.push(item);
     }
@@ -1747,25 +1278,196 @@ function applyModelList(list, source){
   });
   return n;
 }
-function loadSharedModels(){
-  if(!window.fetch) return;
+function applyCatalog(list, sourceLabel){
+  var items = [];
+  (list||[]).forEach(function(raw){ var item = normalizeModel(raw); if(item) items.push(item); });
+  if(!items.length) return 0;
+  CATALOG_MODELS = items;
+  DB = items.slice();
+  BUILTIN_MAP = {};
+  DB.forEach(function(d){ BUILTIN_MAP[d.name] = JSON.parse(JSON.stringify(d)); });
+  // このパソコンの追加分（最新）をもう一度上書きする
+  CUSTOM_MODELS.forEach(function(item){ upsertDB(item); });
+  CATALOG_LOADED = true;
+  var banner = $("catalogError"); if(banner) banner.classList.remove("show");
+  refreshPickersAfterAdd(); renderCustomList(); initDefaultSelection();
+  return items.length;
+}
+function showCatalogError(){
+  refreshPickersAfterAdd(); renderCustomList(); initDefaultSelection();
+  var banner = $("catalogError"); if(banner) banner.classList.add("show");
+  $("dbCount").textContent = CUSTOM_MODELS.length ? ("収録 " + DB.length + "機種（このパソコンの追加分のみ・端末リスト未読込）") : "端末リスト（models.json）が読み込めませんでした";
+}
+function loadCatalog(){
+  if(!window.fetch){ showCatalogError(); return; }
   fetch("models.json", {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("models.json "+r.status); return r.json(); })
   .then(function(data){
     var list = Array.isArray(data) ? data : (data && data.models) || [];
-    // 共有分を入れたあと、このパソコンの追加分（最新）をもう一度上書きする
-    var n = applyModelList(list, "shared");
-    CUSTOM_MODELS.forEach(function(item){ upsertDB(item); });
-    if(n){ refreshPickersAfterAdd(); }
-    renderCustomList();
-    if(n) toast("共有の追加機種 models.json から " + n + "件を読み込みました");
-  }).catch(function(){ refreshPickersAfterAdd(); renderCustomList(); });
+    var n = applyCatalog(list, "models.json");
+    if(n) toast("端末リスト（models.json）から " + n + "件の機種を読み込みました");
+    else showCatalogError();
+  }).catch(function(){ showCatalogError(); });
 }
+(function initCatalogFile(){
+  var inp = $("catalogFile"); if(!inp) return;
+  inp.addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0]; if(!f) return;
+    f.text().then(function(text){
+      var data; try{ data = JSON.parse(text); }catch(err){ toast("JSONとして読めませんでした。models.json を選んでください"); return; }
+      var list = Array.isArray(data) ? data : (data && data.models) || [];
+      var n = applyCatalog(list, "file");
+      toast(n ? ("端末リストから " + n + "件の機種を読み込みました") : "機種が入っていませんでした。models.json を選んでください");
+    }).catch(function(){ toast("ファイルを読み込めませんでした"); });
+    e.target.value = "";
+  });
+})();
+var ADMIN_CODE_KEY = "hardoff_admin_code_v1";
+var ADMIN_SESSION_KEY = "hardoff_admin_unlocked_v1";
+var ADMIN_DEFAULT_CODE = "1234";
+function getAdminCode(){ try{ return localStorage.getItem(ADMIN_CODE_KEY) || ADMIN_DEFAULT_CODE; }catch(e){ return ADMIN_DEFAULT_CODE; } }
+function isAdminUnlocked(){ try{ return sessionStorage.getItem(ADMIN_SESSION_KEY)==="1"; }catch(e){ return false; } }
+function setAdminUnlocked(v){ try{ if(v) sessionStorage.setItem(ADMIN_SESSION_KEY,"1"); else sessionStorage.removeItem(ADMIN_SESSION_KEY); }catch(e){} }
+
+// ===== GitHub連携（端末リスト models.json の自動共有） =====
+// トークンはこの端末の localStorage にだけ保存し、画面・出力・ログには一切出さない。
+var GH_REPO_KEY = "hardoff_github_repo_v1";
+var GH_TOKEN_KEY = "hardoff_github_token_v1";
+var GH_LAST_KEY = "hardoff_github_last_sync_v1";
+function getGhRepo(){ try{ return localStorage.getItem(GH_REPO_KEY) || ""; }catch(e){ return ""; } }
+function getGhToken(){ try{ return localStorage.getItem(GH_TOKEN_KEY) || ""; }catch(e){ return ""; } }
+function ghConfigured(){ return !!(getGhRepo() && getGhToken()); }
+function ghSetStatus(msg){ var el = $("ghStatus"); if(el) el.textContent = msg; }
+function renderGhSettings(){
+  var repoEl = $("ghRepo"), tokEl = $("ghToken");
+  if(repoEl && document.activeElement !== repoEl) repoEl.value = getGhRepo();
+  if(tokEl) tokEl.value = "";   // 保存済みトークンを画面に戻すことは絶対にしない
+  if(!ghConfigured()){ ghSetStatus("GitHub連携：未設定（このパソコンだけに保存されます）"); return; }
+  var last = ""; try{ last = localStorage.getItem(GH_LAST_KEY) || ""; }catch(e){}
+  ghSetStatus("GitHub連携：設定済み（リポジトリ：" + getGhRepo() + "／トークン：保存済み・非表示）" + (last ? "　最終同期：" + new Date(last).toLocaleString("ja-JP") : "　まだ同期していません"));
+}
+function ghB64Encode(text){
+  if(typeof TextEncoder !== "undefined"){
+    var bytes = new TextEncoder().encode(text), bin = "";
+    for(var i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin);
+  }
+  return btoa(unescape(encodeURIComponent(text)));
+}
+function ghHeaders(){
+  return {"Authorization": "Bearer " + getGhToken(), "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"};
+}
+function ghContentsUrl(){ return "https://api.github.com/repos/" + getGhRepo() + "/contents/models.json"; }
+var ghSyncTimer = null, ghSyncing = false, ghSyncPending = false;
+function scheduleGithubSync(){
+  if(!ghConfigured()) return;
+  if(ghSyncTimer) clearTimeout(ghSyncTimer);
+  ghSyncTimer = setTimeout(function(){ pushModelsToGithub(); }, 600);
+}
+function pushModelsToGithub(){
+  if(!ghConfigured()) return;
+  if(ghSyncing){ ghSyncPending = true; return; }
+  ghSyncing = true; ghSetStatus("GitHubへ同期中…");
+  var url = ghContentsUrl();
+  function doPut(sha){
+    var body = {message: "端末リスト（models.json）をページから自動同期", content: ghB64Encode(exportModelsJsonText())};
+    if(sha) body.sha = sha;
+    var h = ghHeaders(); h["Content-Type"] = "application/json";
+    return fetch(url, {method: "PUT", headers: h, body: JSON.stringify(body)});
+  }
+  function getSha(){
+    return fetch(url, {headers: ghHeaders()}).then(function(r){
+      if(r.ok) return r.json().then(function(j){ return j && j.sha ? j.sha : null; });
+      if(r.status === 404) return null;
+      throw new Error("HTTP " + r.status);
+    });
+  }
+  getSha().then(function(sha){
+    return doPut(sha).then(function(r){
+      if((r.status === 409 || r.status === 422) && sha){
+        return getSha().then(function(fresh){ return doPut(fresh); });
+      }
+      return r;
+    });
+  }).then(function(r){
+    if(!r.ok) throw new Error("HTTP " + r.status);
+    ghSyncing = false;
+    var t = new Date();
+    try{ localStorage.setItem(GH_LAST_KEY, t.toISOString()); }catch(e){}
+    ghSetStatus("✅ GitHubに同期済み（最終同期：" + t.toLocaleString("ja-JP") + "）。他の端末はページを開き直すと反映されます");
+    toast("GitHubへ自動同期しました（全端末に反映されます）");
+    if(ghSyncPending){ ghSyncPending = false; pushModelsToGithub(); }
+  }).catch(function(err){
+    ghSyncing = false;
+    ghSetStatus("⚠️ GitHub同期に失敗しました（" + err.message + "）。このパソコンには保存済みです。リポジトリ名とトークンを確認してください");
+    toast("GitHub同期に失敗しました。このパソコンには保存済みです");
+  });
+}
+function ghTestConnection(){
+  if(!ghConfigured()){ ghSetStatus("リポジトリ名とトークンを入力して保存してください"); return; }
+  ghSetStatus("接続テスト中…");
+  fetch("https://api.github.com/repos/" + getGhRepo(), {headers: ghHeaders()}).then(function(r){
+    if(r.ok){ ghSetStatus("✅ 接続OK（リポジトリ：" + getGhRepo() + "）。機種を追加・編集・削除すると自動で同期されます"); toast("GitHub連携の接続テストに成功しました"); }
+    else { ghSetStatus("⚠️ 接続できませんでした（HTTP " + r.status + "）。リポジトリ名とトークン（このリポジトリの Contents 書き込み権限）を確認してください"); }
+  }).catch(function(){ ghSetStatus("⚠️ 接続テストに失敗しました（通信エラー）"); });
+}
+(function initGithubSettings(){
+  var saveBtn = $("ghSaveBtn"), clearBtn = $("ghClearBtn");
+  if(saveBtn) saveBtn.addEventListener("click", function(){
+    var repo = ($("ghRepo").value || "").trim();
+    var tok = ($("ghToken").value || "").trim();
+    if(!/^[^/\s]+\/[^/\s]+$/.test(repo)){ ghSetStatus("リポジトリ名は「アカウント名/リポジトリ名」の形で入力してください"); return; }
+    if(!tok && !getGhToken()){ ghSetStatus("トークンを入力してください"); return; }
+    try{
+      localStorage.setItem(GH_REPO_KEY, repo);
+      if(tok) localStorage.setItem(GH_TOKEN_KEY, tok);
+    }catch(e){}
+    if($("ghToken")) $("ghToken").value = "";
+    renderGhSettings();
+    ghTestConnection();
+  });
+  if(clearBtn) clearBtn.addEventListener("click", function(){
+    try{ localStorage.removeItem(GH_REPO_KEY); localStorage.removeItem(GH_TOKEN_KEY); localStorage.removeItem(GH_LAST_KEY); }catch(e){}
+    if($("ghRepo")) $("ghRepo").value = "";
+    if($("ghToken")) $("ghToken").value = "";
+    renderGhSettings();
+    toast("GitHub連携を解除しました（このパソコンだけに保存されます）");
+  });
+})();
+
+(function initAdmin(){
+  var modal = $("adminModal"), locked = $("adminLockedView"), unlocked = $("adminUnlockedView"), err = $("adminError");
+  function sync(){ var ok = isAdminUnlocked(); locked.hidden = ok; unlocked.hidden = !ok; err.classList.remove("show"); err.textContent=""; if(ok && typeof renderGhSettings === "function") renderGhSettings(); }
+  function openAdmin(){ sync(); modal.hidden = false; document.body.classList.add("modal-open"); setTimeout(function(){ var n = isAdminUnlocked() ? $("adminOpenAddBtn") : $("adminCodeInput"); if(n) n.focus(); }, 30); }
+  function closeAdmin(){ modal.hidden = true; if($("addModelModal").hidden) document.body.classList.remove("modal-open"); }
+  window.openAdminSettings = openAdmin; window.closeAdminSettings = closeAdmin;
+  $("openSettingsBtn").addEventListener("click", openAdmin);
+  $("closeAdminBtn").addEventListener("click", closeAdmin);
+  modal.addEventListener("click", function(e){ if(e.target===modal) closeAdmin(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !modal.hidden) closeAdmin(); });
+  function tryUnlock(){
+    var v = $("adminCodeInput").value;
+    if(v && v === getAdminCode()){ setAdminUnlocked(true); $("adminCodeInput").value=""; sync(); toast("管理者として入りました"); }
+    else { err.textContent = "管理者コードが違います。コードを知っている人に確認してください。"; err.classList.add("show"); $("adminCodeInput").focus(); }
+  }
+  $("adminUnlockBtn").addEventListener("click", tryUnlock);
+  $("adminCodeInput").addEventListener("keydown", function(e){ if(e.key==="Enter"){ e.preventDefault(); tryUnlock(); } });
+  $("adminOpenAddBtn").addEventListener("click", function(){ closeAdmin(); if(window.openAddModel) window.openAddModel(); });
+  $("adminLockBtn").addEventListener("click", function(){ setAdminUnlocked(false); closeAdmin(); toast("ロックしました。機種を追加するには管理者コードが必要です"); });
+  $("adminChangeCodeBtn").addEventListener("click", function(){
+    var v = $("adminNewCode").value.trim();
+    if(v.length < 4){ toast("コードは4文字以上で入力してください"); return; }
+    try{ localStorage.setItem(ADMIN_CODE_KEY, v); }catch(e){}
+    $("adminNewCode").value=""; toast("管理者コードを変更しました（このパソコンに保存）");
+  });
+})();
 (function initAddModel(){
   var modal = $("addModelModal");
-  function openAddModel(){ modal.hidden = false; document.body.classList.add("modal-open"); setTimeout(function(){ var n=$("aName"); if(n) n.focus(); }, 30); }
+  function openAddModel(){
+    if(!isAdminUnlocked()){ toast("機種の追加には管理者コードが必要です。右上の「⚙ 設定」から入ってください"); if(window.openAdminSettings) window.openAdminSettings(); return; }
+    modal.hidden = false; document.body.classList.add("modal-open"); setTimeout(function(){ var n=$("aName"); if(n) n.focus(); }, 30);
+  }
   function closeAddModel(){ modal.hidden = true; document.body.classList.remove("modal-open"); }
   window.openAddModel = openAddModel; window.closeAddModel = closeAddModel;
-  $("openAddModelBtn").addEventListener("click", openAddModel);
   $("closeAddModelBtn").addEventListener("click", closeAddModel);
   modal.addEventListener("click", function(e){ if(e.target===modal) closeAddModel(); });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !modal.hidden) closeAddModel(); });
@@ -1796,7 +1498,7 @@ function loadSharedModels(){
     }
     var ex=-1; for(var k=0;k<CUSTOM_MODELS.length;k++) if(CUSTOM_MODELS[k].name===item.name) ex=k;
     if(ex>=0) CUSTOM_MODELS[ex]=item; else CUSTOM_MODELS.push(item);
-    saveCustomModels();
+    saveCustomModels(); scheduleGithubSync();
     upsertDB(item);
     refreshPickersAfterAdd(); renderCustomList();
     selectModel(item);
@@ -1807,7 +1509,7 @@ function loadSharedModels(){
     var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "models.json";
     document.body.appendChild(a); a.click();
     setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
-    toast("models.json を書き出しました。GitHubに同じ名前でアップロードすると全店舗に共有されます");
+    toast("models.json（端末リスト全件）を書き出しました。GitHubに同じ名前でアップロードすると全店舗に共有されます");
   });
   $("aCopyBtn").addEventListener("click", function(){
     var text = exportModelsJsonText();
@@ -1820,29 +1522,37 @@ function loadSharedModels(){
       var data; try{ data = JSON.parse(text); }catch(err){ toast("JSONとして読めませんでした。models.json を選んでください"); return; }
       var list = Array.isArray(data) ? data : (data && data.models) || [];
       var n = applyModelList(list, "import");
-      saveCustomModels(); refreshPickersAfterAdd(); renderCustomList();
+      saveCustomModels(); scheduleGithubSync(); refreshPickersAfterAdd(); renderCustomList();
       toast(n ? (n + "件の機種を読み込みました（このブラウザに保存済み）") : "追加できる機種が入っていませんでした");
     }).catch(function(){ toast("ファイルを読み込めませんでした"); });
     e.target.value = "";
   });
   renderCustomList();
-  loadSharedModels();
+  loadCatalog();
 })();
 
-// init — 初期表示は実物カードの記入例（iPhone 15 Pro）
-renderStorageChips(["64GB","128GB","256GB","512GB","1TB"],"256GB");
-state.storage="256GB";
-selectModel(DB.find(function(d){return d.name==="iPhone 15 Pro";}));
-$("fPrice").value="100000";
-$("fWarranty").value="1ヶ月";
-$("fMemo").value="・化粧箱 ・取扱説明書 ・接続ケーブル";
-$("fSim").value="SIMフリー";
-$("fModelCode").value="MTU93J/A";
-$("fSerial").value="356597924799518";
-$("fProductNo").value="2010280000204718（27）";
-renderOsOptions("26");
-setBatt(80);
-update();
+// init — 初期表示は実物カードの記入例（iPhone 15 Pro）。端末リストの読み込み後に1回だけ実行
+var defaultInitDone = false;
+function initDefaultSelection(){
+  if(defaultInitDone) return;
+  var item = DB.find(function(d){ return d.name==="iPhone 15 Pro"; });
+  if(!item) return;
+  defaultInitDone = true;
+  renderStorageChips(["64GB","128GB","256GB","512GB","1TB"],"256GB");
+  state.storage="256GB";
+  selectModel(item);
+  $("fPrice").value="100000";
+  $("fWarranty").value="1ヶ月";
+  $("fMemo").value="・化粧箱 ・取扱説明書 ・接続ケーブル";
+  $("fSim").value="SIMフリー";
+  $("fModelCode").value="MTU93J/A";
+  $("fSerial").value="356597924799518";
+  $("fProductNo").value="2010280000204718（27）";
+  renderOsOptions("26");
+  setBatt(80);
+  update();
+}
+initDefaultSelection();
 </script>
 </body>
 </html>

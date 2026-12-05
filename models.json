@@ -1,1 +1,6175 @@
-{"models":[],"note":"スマホスペック・プライス作成ツール用 追加機種データ。index.html と同じ場所に置く（GitHubにアップロードする）と、全店舗のページに読み込まれます。ページの「＋ 自分で機種を追加する」→「models.json を書き出す」で作ったファイルを、そのままこの名前でアップロード（上書き）してください。内蔵DBと同じ機種名は、こちらの内容で上書きされます。スペックは価格.com・メーカー公式などで確認できた内容だけを入れてください。"}
+{
+  "note": "スマホスペック・プライス作成ツール用「端末リスト」本体です。全機種のスペックはこのファイル（models.json）に入っていて、プログラム本体は index.html です。プログラムを更新するときは index.html だけを差し替えてください。このファイル（models.json）を上書きしなければ、ここに追加した機種は消えません。ページの「⚙ 設定 → ＋ 機種を追加する → models.json を書き出す」で書き出したファイル（全機種入り）を、GitHubに同じ名前でアップロード（上書き）すると、全店舗に反映されます。スペックは価格.com・メーカー公式などで確認できた内容だけを入れてください。",
+  "updated_at": "2026-12-05",
+  "models": [
+    {
+      "name": "iPhone 18 Pro Max",
+      "year": 2026,
+      "type": "ios",
+      "os": "27",
+      "cpu": "Apple A20 Pro",
+      "ram": "",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB",
+        "2TB"
+      ],
+      "kw": "iphone18promax アイフォン"
+    },
+    {
+      "name": "iPhone 18 Pro",
+      "year": 2026,
+      "type": "ios",
+      "os": "27",
+      "cpu": "Apple A20 Pro",
+      "ram": "",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB",
+        "2TB"
+      ],
+      "kw": "iphone18pro アイフォン"
+    },
+    {
+      "name": "iPhone Duo",
+      "year": 2026,
+      "type": "ios",
+      "os": "27",
+      "cpu": "Apple A20 Pro",
+      "ram": "",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB",
+        "2TB"
+      ],
+      "kw": "iphone duo デュオ 折りたたみ アイフォン"
+    },
+    {
+      "name": "iPhone 17 Pro Max",
+      "year": 2025,
+      "type": "ios",
+      "os": "26",
+      "cpu": "Apple A19 Pro",
+      "ram": "",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB",
+        "2TB"
+      ],
+      "kw": "iphone17promax アイフォン"
+    },
+    {
+      "name": "iPhone 17 Pro",
+      "year": 2025,
+      "type": "ios",
+      "os": "26",
+      "cpu": "Apple A19 Pro",
+      "ram": "",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "iphone17pro アイフォン"
+    },
+    {
+      "name": "iPhone Air",
+      "year": 2025,
+      "type": "ios",
+      "os": "26",
+      "cpu": "Apple A19 Pro",
+      "ram": "",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "iphone air エア アイフォン"
+    },
+    {
+      "name": "iPhone 17",
+      "year": 2025,
+      "type": "ios",
+      "os": "26",
+      "cpu": "Apple A19",
+      "ram": "",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone17 アイフォン"
+    },
+    {
+      "name": "iPhone 16e",
+      "year": 2025,
+      "type": "ios",
+      "os": "18",
+      "cpu": "Apple A18",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone16e アイフォン"
+    },
+    {
+      "name": "iPhone 16 Pro Max",
+      "year": 2024,
+      "type": "ios",
+      "os": "18",
+      "cpu": "Apple A18 Pro",
+      "ram": "",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "iphone16promax 16promax アイフォン"
+    },
+    {
+      "name": "iPhone 16 Pro",
+      "year": 2024,
+      "type": "ios",
+      "os": "18",
+      "cpu": "Apple A18 Pro",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "iphone16pro アイフォン"
+    },
+    {
+      "name": "iPhone 16 Plus",
+      "year": 2024,
+      "type": "ios",
+      "os": "18",
+      "cpu": "Apple A18",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone16plus アイフォン"
+    },
+    {
+      "name": "iPhone 16",
+      "year": 2024,
+      "type": "ios",
+      "os": "18",
+      "cpu": "Apple A18",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone16 アイフォン"
+    },
+    {
+      "name": "iPhone 15 Pro Max",
+      "year": 2023,
+      "type": "ios",
+      "os": "17",
+      "cpu": "Apple A17 Pro",
+      "ram": "",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "iphone15promax アイフォン"
+    },
+    {
+      "name": "iPhone 15 Pro",
+      "year": 2023,
+      "type": "ios",
+      "os": "17",
+      "cpu": "Apple A17 Pro",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "iphone15pro アイフォン"
+    },
+    {
+      "name": "iPhone 15 Plus",
+      "year": 2023,
+      "type": "ios",
+      "os": "17",
+      "cpu": "Apple A16 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone15plus アイフォン"
+    },
+    {
+      "name": "iPhone 15",
+      "year": 2023,
+      "type": "ios",
+      "os": "17",
+      "cpu": "Apple A16 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone15 アイフォン"
+    },
+    {
+      "name": "iPhone 14 Pro Max",
+      "year": 2022,
+      "type": "ios",
+      "os": "16",
+      "cpu": "Apple A16 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "iphone14promax アイフォン"
+    },
+    {
+      "name": "iPhone 14 Pro",
+      "year": 2022,
+      "type": "ios",
+      "os": "16",
+      "cpu": "Apple A16 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "iphone14pro アイフォン"
+    },
+    {
+      "name": "iPhone 14 Plus",
+      "year": 2022,
+      "type": "ios",
+      "os": "16",
+      "cpu": "Apple A15 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone14plus アイフォン"
+    },
+    {
+      "name": "iPhone 14",
+      "year": 2022,
+      "type": "ios",
+      "os": "16",
+      "cpu": "Apple A15 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone14 アイフォン"
+    },
+    {
+      "name": "iPhone 13 Pro Max",
+      "year": 2021,
+      "type": "ios",
+      "os": "15",
+      "cpu": "Apple A15 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "iphone13promax アイフォン"
+    },
+    {
+      "name": "iPhone 13 Pro",
+      "year": 2021,
+      "type": "ios",
+      "os": "15",
+      "cpu": "Apple A15 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "iphone13pro アイフォン"
+    },
+    {
+      "name": "iPhone 13",
+      "year": 2021,
+      "type": "ios",
+      "os": "15",
+      "cpu": "Apple A15 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone13 アイフォン"
+    },
+    {
+      "name": "iPhone 13 mini",
+      "year": 2021,
+      "type": "ios",
+      "os": "15",
+      "cpu": "Apple A15 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone13mini アイフォン"
+    },
+    {
+      "name": "iPhone 12 Pro Max",
+      "year": 2020,
+      "type": "ios",
+      "os": "14",
+      "cpu": "Apple A14 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone12promax アイフォン"
+    },
+    {
+      "name": "iPhone 12 Pro",
+      "year": 2020,
+      "type": "ios",
+      "os": "14",
+      "cpu": "Apple A14 Bionic",
+      "ram": "",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone12pro アイフォン"
+    },
+    {
+      "name": "iPhone 12",
+      "year": 2020,
+      "type": "ios",
+      "os": "14",
+      "cpu": "Apple A14 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "128GB",
+        "256GB"
+      ],
+      "kw": "iphone12 アイフォン"
+    },
+    {
+      "name": "iPhone 12 mini",
+      "year": 2020,
+      "type": "ios",
+      "os": "14",
+      "cpu": "Apple A14 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "128GB",
+        "256GB"
+      ],
+      "kw": "iphone12mini アイフォン"
+    },
+    {
+      "name": "iPhone 11 Pro Max",
+      "year": 2019,
+      "type": "ios",
+      "os": "13",
+      "cpu": "Apple A13 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone11promax アイフォン"
+    },
+    {
+      "name": "iPhone 11 Pro",
+      "year": 2019,
+      "type": "ios",
+      "os": "13",
+      "cpu": "Apple A13 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphone11pro アイフォン"
+    },
+    {
+      "name": "iPhone 11",
+      "year": 2019,
+      "type": "ios",
+      "os": "13",
+      "cpu": "Apple A13 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "128GB",
+        "256GB"
+      ],
+      "kw": "iphone11 アイフォン"
+    },
+    {
+      "name": "iPhone SE (第3世代)",
+      "year": 2022,
+      "type": "ios",
+      "os": "15",
+      "cpu": "Apple A15 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "128GB",
+        "256GB"
+      ],
+      "kw": "iphonese3 se 第3世代 アイフォン"
+    },
+    {
+      "name": "iPhone SE (第2世代)",
+      "year": 2020,
+      "type": "ios",
+      "os": "13",
+      "cpu": "Apple A13 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "128GB",
+        "256GB"
+      ],
+      "kw": "iphonese2 se 第2世代 アイフォン"
+    },
+    {
+      "name": "iPhone XS Max",
+      "year": 2018,
+      "type": "ios",
+      "os": "12",
+      "cpu": "Apple A12 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphonexsmax アイフォン"
+    },
+    {
+      "name": "iPhone XS",
+      "year": 2018,
+      "type": "ios",
+      "os": "12",
+      "cpu": "Apple A12 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "iphonexs アイフォン"
+    },
+    {
+      "name": "iPhone XR",
+      "year": 2018,
+      "type": "ios",
+      "os": "12",
+      "cpu": "Apple A12 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "128GB",
+        "256GB"
+      ],
+      "kw": "iphonexr アイフォン"
+    },
+    {
+      "name": "iPhone X",
+      "year": 2017,
+      "type": "ios",
+      "os": "11",
+      "cpu": "Apple A11 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "256GB"
+      ],
+      "kw": "iphone x アイフォン"
+    },
+    {
+      "name": "iPhone 8 Plus",
+      "year": 2017,
+      "type": "ios",
+      "os": "11",
+      "cpu": "Apple A11 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "128GB",
+        "256GB"
+      ],
+      "kw": "iphone8plus アイフォン"
+    },
+    {
+      "name": "iPhone 8",
+      "year": 2017,
+      "type": "ios",
+      "os": "11",
+      "cpu": "Apple A11 Bionic",
+      "ram": "",
+      "storages": [
+        "64GB",
+        "128GB",
+        "256GB"
+      ],
+      "kw": "iphone8 アイフォン"
+    },
+    {
+      "name": "iPhone 7 Plus",
+      "year": 2016,
+      "type": "ios",
+      "os": "10",
+      "cpu": "Apple A10 Fusion",
+      "ram": "",
+      "storages": [
+        "32GB",
+        "128GB",
+        "256GB"
+      ],
+      "kw": "iphone7plus アイフォン"
+    },
+    {
+      "name": "iPhone 7",
+      "year": 2016,
+      "type": "ios",
+      "os": "10",
+      "cpu": "Apple A10 Fusion",
+      "ram": "",
+      "storages": [
+        "32GB",
+        "128GB",
+        "256GB"
+      ],
+      "kw": "iphone7 アイフォン"
+    },
+    {
+      "name": "iPhone SE (第1世代)",
+      "year": 2016,
+      "type": "ios",
+      "os": "9",
+      "cpu": "Apple A9",
+      "ram": "",
+      "storages": [
+        "16GB",
+        "32GB",
+        "64GB",
+        "128GB"
+      ],
+      "kw": "iphonese1 se 第1世代 アイフォン"
+    },
+    {
+      "name": "iPhone 6s Plus",
+      "year": 2015,
+      "type": "ios",
+      "os": "9",
+      "cpu": "Apple A9",
+      "ram": "",
+      "storages": [
+        "16GB",
+        "32GB",
+        "64GB",
+        "128GB"
+      ],
+      "kw": "iphone6splus アイフォン"
+    },
+    {
+      "name": "iPhone 6s",
+      "year": 2015,
+      "type": "ios",
+      "os": "9",
+      "cpu": "Apple A9",
+      "ram": "",
+      "storages": [
+        "16GB",
+        "32GB",
+        "64GB",
+        "128GB"
+      ],
+      "kw": "iphone6s アイフォン"
+    },
+    {
+      "name": "Galaxy S24 Ultra",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "galaxy s24ultra ギャラクシー"
+    },
+    {
+      "name": "Galaxy S24+",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy s24+ ギャラクシー"
+    },
+    {
+      "name": "Galaxy S24",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "8GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy s24 ギャラクシー"
+    },
+    {
+      "name": "Galaxy S23 Ultra",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "galaxy s23ultra ギャラクシー"
+    },
+    {
+      "name": "Galaxy S23",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "8GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy s23 ギャラクシー"
+    },
+    {
+      "name": "Galaxy S22 Ultra",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8 Gen 1",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy s22ultra ギャラクシー"
+    },
+    {
+      "name": "Galaxy S22",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8 Gen 1",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "galaxy s22 ギャラクシー"
+    },
+    {
+      "name": "Galaxy Z Fold6",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "galaxy fold6 フォールド ギャラクシー"
+    },
+    {
+      "name": "Galaxy Z Flip6",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy flip6 フリップ ギャラクシー"
+    },
+    {
+      "name": "Galaxy Z Fold5",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "galaxy fold5 ギャラクシー"
+    },
+    {
+      "name": "Galaxy Z Flip5",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "8GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy flip5 ギャラクシー"
+    },
+    {
+      "name": "Galaxy A55 5G",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Exynos 1480",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "galaxy a55 ギャラクシー"
+    },
+    {
+      "name": "Galaxy A54 5G",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Exynos 1380",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "galaxy a54 ギャラクシー"
+    },
+    {
+      "name": "Galaxy A25 5G",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Exynos 1280",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "galaxy a25 ギャラクシー sc-53f scg33 型番"
+    },
+    {
+      "name": "Galaxy S25 Ultra",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "galaxy s25ultra ギャラクシー"
+    },
+    {
+      "name": "Galaxy S25+",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy s25+ ギャラクシー"
+    },
+    {
+      "name": "Galaxy S25",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy s25 ギャラクシー"
+    },
+    {
+      "name": "Galaxy Z Fold7",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "galaxy fold7 フォールド ギャラクシー"
+    },
+    {
+      "name": "Galaxy Z Flip7",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Exynos 2500",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy flip7 フリップ ギャラクシー"
+    },
+    {
+      "name": "Galaxy S24 FE",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Exynos 2400e",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "galaxy s24fe ギャラクシー"
+    },
+    {
+      "name": "Galaxy S23 FE",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 1",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "galaxy s23fe ギャラクシー"
+    },
+    {
+      "name": "Galaxy Z Fold4",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8+ Gen 1",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "galaxy fold4 フォールド ギャラクシー"
+    },
+    {
+      "name": "Galaxy Z Flip4",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8+ Gen 1",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "galaxy flip4 フリップ ギャラクシー"
+    },
+    {
+      "name": "Galaxy Z Fold3",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy fold3 フォールド ギャラクシー"
+    },
+    {
+      "name": "Galaxy Z Flip3",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "galaxy flip3 フリップ ギャラクシー"
+    },
+    {
+      "name": "Galaxy Z Fold2",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865+",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "galaxy fold2 フォールド ギャラクシー"
+    },
+    {
+      "name": "Galaxy S21 Ultra",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy s21ultra ギャラクシー"
+    },
+    {
+      "name": "Galaxy S21+",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "galaxy s21+ ギャラクシー"
+    },
+    {
+      "name": "Galaxy S21",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "galaxy s21 ギャラクシー"
+    },
+    {
+      "name": "Galaxy S20+",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865",
+      "ram": "12GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "galaxy s20+ ギャラクシー"
+    },
+    {
+      "name": "Galaxy S20",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865",
+      "ram": "12GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "galaxy s20 ギャラクシー"
+    },
+    {
+      "name": "Galaxy Note20 Ultra",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865+",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy note20ultra ノート ギャラクシー"
+    },
+    {
+      "name": "Galaxy Note10+",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 855",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "galaxy note10+ ノート ギャラクシー"
+    },
+    {
+      "name": "Galaxy Note9",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "6GB",
+      "storages": [
+        "128GB",
+        "512GB"
+      ],
+      "kw": "galaxy note9 ノート ギャラクシー"
+    },
+    {
+      "name": "Galaxy Note8",
+      "year": 2017,
+      "type": "android",
+      "os": "7",
+      "cpu": "Snapdragon 835",
+      "ram": "6GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy note8 ノート ギャラクシー"
+    },
+    {
+      "name": "Galaxy S10+",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 855",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "512GB"
+      ],
+      "kw": "galaxy s10+ ギャラクシー"
+    },
+    {
+      "name": "Galaxy S10",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 855",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "galaxy s10 ギャラクシー"
+    },
+    {
+      "name": "Galaxy S9+",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "6GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "galaxy s9+ ギャラクシー"
+    },
+    {
+      "name": "Galaxy S9",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "galaxy s9 ギャラクシー"
+    },
+    {
+      "name": "Galaxy S8+",
+      "year": 2017,
+      "type": "android",
+      "os": "7",
+      "cpu": "Snapdragon 835",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy s8+ ギャラクシー"
+    },
+    {
+      "name": "Galaxy S8",
+      "year": 2017,
+      "type": "android",
+      "os": "7",
+      "cpu": "Snapdragon 835",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy s8 ギャラクシー"
+    },
+    {
+      "name": "Galaxy A53 5G",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Exynos 1280",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "galaxy a53 ギャラクシー"
+    },
+    {
+      "name": "Galaxy A52 5G",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 750G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "galaxy a52 ギャラクシー"
+    },
+    {
+      "name": "Galaxy A51 5G",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Exynos 980",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "galaxy a51 ギャラクシー"
+    },
+    {
+      "name": "Galaxy A41",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Helio P65",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy a41 ギャラクシー"
+    },
+    {
+      "name": "Galaxy A32 5G",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Dimensity 720",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy a32 ギャラクシー"
+    },
+    {
+      "name": "Galaxy A23 5G",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Dimensity 700",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy a23 ギャラクシー"
+    },
+    {
+      "name": "Galaxy A22 5G",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Dimensity 700",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy a22 ギャラクシー"
+    },
+    {
+      "name": "Galaxy M23 5G",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 750G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "galaxy m23 ギャラクシー"
+    },
+    {
+      "name": "Google Pixel 9 Pro XL",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Google Tensor G4",
+      "ram": "16GB",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "pixel 9proxl ピクセル"
+    },
+    {
+      "name": "Google Pixel 9 Pro",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Google Tensor G4",
+      "ram": "16GB",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "pixel 9pro ピクセル"
+    },
+    {
+      "name": "Google Pixel 9",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Google Tensor G4",
+      "ram": "12GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "pixel 9 ピクセル"
+    },
+    {
+      "name": "Google Pixel 8 Pro",
+      "year": 2023,
+      "type": "android",
+      "os": "14",
+      "cpu": "Google Tensor G3",
+      "ram": "12GB",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "pixel 8pro ピクセル"
+    },
+    {
+      "name": "Google Pixel 8",
+      "year": 2023,
+      "type": "android",
+      "os": "14",
+      "cpu": "Google Tensor G3",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "pixel 8 ピクセル"
+    },
+    {
+      "name": "Google Pixel 8a",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Google Tensor G3",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "pixel 8a ピクセル"
+    },
+    {
+      "name": "Google Pixel 7 Pro",
+      "year": 2022,
+      "type": "android",
+      "os": "13",
+      "cpu": "Google Tensor G2",
+      "ram": "12GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "pixel 7pro ピクセル"
+    },
+    {
+      "name": "Google Pixel 7",
+      "year": 2022,
+      "type": "android",
+      "os": "13",
+      "cpu": "Google Tensor G2",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "pixel 7 ピクセル"
+    },
+    {
+      "name": "Google Pixel 7a",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Google Tensor G2",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "pixel 7a ピクセル"
+    },
+    {
+      "name": "Google Pixel 6a",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Google Tensor",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "pixel 6a ピクセル"
+    },
+    {
+      "name": "Google Pixel 10 Pro XL",
+      "year": 2025,
+      "type": "android",
+      "os": "16",
+      "cpu": "Google Tensor G5",
+      "ram": "16GB",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "pixel 10proxl ピクセル"
+    },
+    {
+      "name": "Google Pixel 10 Pro",
+      "year": 2025,
+      "type": "android",
+      "os": "16",
+      "cpu": "Google Tensor G5",
+      "ram": "16GB",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "pixel 10pro ピクセル"
+    },
+    {
+      "name": "Google Pixel 10",
+      "year": 2025,
+      "type": "android",
+      "os": "16",
+      "cpu": "Google Tensor G5",
+      "ram": "12GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "pixel 10 ピクセル"
+    },
+    {
+      "name": "Google Pixel 9a",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Google Tensor G4",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "pixel 9a ピクセル"
+    },
+    {
+      "name": "Google Pixel 9 Pro Fold",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Google Tensor G4",
+      "ram": "16GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "pixel 9profold フォールド ピクセル"
+    },
+    {
+      "name": "Google Pixel Fold",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Google Tensor G2",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "pixel fold フォールド ピクセル"
+    },
+    {
+      "name": "Google Pixel 6 Pro",
+      "year": 2021,
+      "type": "android",
+      "os": "12",
+      "cpu": "Google Tensor",
+      "ram": "12GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "pixel 6pro ピクセル"
+    },
+    {
+      "name": "Google Pixel 6",
+      "year": 2021,
+      "type": "android",
+      "os": "12",
+      "cpu": "Google Tensor",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "pixel 6 ピクセル"
+    },
+    {
+      "name": "Google Pixel 5",
+      "year": 2020,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 765G",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "pixel 5 ピクセル"
+    },
+    {
+      "name": "Google Pixel 5a",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 765G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "pixel 5a ピクセル"
+    },
+    {
+      "name": "Google Pixel 4a 5G",
+      "year": 2020,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 765G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "pixel 4a5g ピクセル"
+    },
+    {
+      "name": "Google Pixel 4a",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 730G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "pixel 4a ピクセル"
+    },
+    {
+      "name": "Google Pixel 4 XL",
+      "year": 2019,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 855",
+      "ram": "6GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "pixel 4xl ピクセル"
+    },
+    {
+      "name": "Google Pixel 4",
+      "year": 2019,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 855",
+      "ram": "6GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "pixel 4 ピクセル"
+    },
+    {
+      "name": "Google Pixel 3a XL",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 670",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "pixel 3axl ピクセル"
+    },
+    {
+      "name": "Google Pixel 3a",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 670",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "pixel 3a ピクセル"
+    },
+    {
+      "name": "Google Pixel 3 XL",
+      "year": 2018,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "pixel 3xl ピクセル"
+    },
+    {
+      "name": "Google Pixel 3",
+      "year": 2018,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "pixel 3 ピクセル"
+    },
+    {
+      "name": "Xperia 1 VI",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "xperia 1vi エクスペリア"
+    },
+    {
+      "name": "Xperia 1 V",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "xperia 1v エクスペリア"
+    },
+    {
+      "name": "Xperia 5 V",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "xperia 5v エクスペリア"
+    },
+    {
+      "name": "Xperia 10 VI",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 6 Gen 1",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "xperia 10vi エクスペリア"
+    },
+    {
+      "name": "Xperia 10 V",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "xperia 10v エクスペリア"
+    },
+    {
+      "name": "Xperia 1 VII",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "xperia 1vii エクスペリア"
+    },
+    {
+      "name": "Xperia 10 VII",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 6 Gen 3",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "xperia 10vii エクスペリア"
+    },
+    {
+      "name": "Xperia 1 IV",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8 Gen 1",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "xperia 1iv エクスペリア"
+    },
+    {
+      "name": "Xperia 1 III",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "xperia 1iii エクスペリア"
+    },
+    {
+      "name": "Xperia 1 II",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "xperia 1ii エクスペリア"
+    },
+    {
+      "name": "Xperia 1",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 855",
+      "ram": "6GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "xperia 1 エクスペリア"
+    },
+    {
+      "name": "Xperia 5 IV",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8 Gen 1",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "xperia 5iv エクスペリア"
+    },
+    {
+      "name": "Xperia 5 III",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "xperia 5iii エクスペリア"
+    },
+    {
+      "name": "Xperia 5 II",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "xperia 5ii エクスペリア"
+    },
+    {
+      "name": "Xperia 5",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 855",
+      "ram": "6GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia 5 エクスペリア"
+    },
+    {
+      "name": "Xperia 10 IV",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "xperia 10iv エクスペリア"
+    },
+    {
+      "name": "Xperia 10 III",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 690 5G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "xperia 10iii エクスペリア"
+    },
+    {
+      "name": "Xperia 10 II",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 665",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia 10ii エクスペリア"
+    },
+    {
+      "name": "Xperia Ace III",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 480 Plus",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia ace3 エース エクスペリア"
+    },
+    {
+      "name": "Xperia Ace II",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Helio P35",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia ace2 エース エクスペリア"
+    },
+    {
+      "name": "Xperia Ace",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 630",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia ace エース エクスペリア"
+    },
+    {
+      "name": "Xperia 8",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 630",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia 8 エクスペリア"
+    },
+    {
+      "name": "Xperia XZ3",
+      "year": 2018,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia xz3 エクスペリア"
+    },
+    {
+      "name": "Xperia XZ2",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia xz2 エクスペリア"
+    },
+    {
+      "name": "AQUOS R9",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 7+ Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "aquos r9 アクオス"
+    },
+    {
+      "name": "AQUOS R8 pro",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "aquos r8pro アクオス"
+    },
+    {
+      "name": "AQUOS R8",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "aquos r8 アクオス"
+    },
+    {
+      "name": "AQUOS sense9",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 7s Gen 2",
+      "ram": "6GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "aquos sense9 センス アクオス"
+    },
+    {
+      "name": "AQUOS sense8",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 6 Gen 1",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "aquos sense8 センス アクオス"
+    },
+    {
+      "name": "AQUOS sense7",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "aquos sense7 センス アクオス"
+    },
+    {
+      "name": "AQUOS wish4",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Dimensity 7025",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos wish4 アクオス"
+    },
+    {
+      "name": "AQUOS wish3",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 700",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos wish3 アクオス"
+    },
+    {
+      "name": "AQUOS R10",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 7+ Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "aquos r10 アクオス"
+    },
+    {
+      "name": "AQUOS R9 pro",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8s Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "aquos r9pro アクオス"
+    },
+    {
+      "name": "AQUOS R7",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8 Gen 1",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "aquos r7 アクオス"
+    },
+    {
+      "name": "AQUOS R6",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "12GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "aquos r6 アクオス"
+    },
+    {
+      "name": "AQUOS R5G",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "aquos r5g アクオス"
+    },
+    {
+      "name": "AQUOS R3",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 855",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "aquos r3 アクオス"
+    },
+    {
+      "name": "AQUOS R2",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos r2 アクオス sh-03k shv42 706sh 型番"
+    },
+    {
+      "name": "AQUOS sense7 plus",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "aquos sense7plus センス アクオス"
+    },
+    {
+      "name": "AQUOS sense6",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 690 5G",
+      "ram": "4GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "aquos sense6 センス アクオス"
+    },
+    {
+      "name": "AQUOS sense5G",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 690 5G",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos sense5g センス アクオス"
+    },
+    {
+      "name": "AQUOS sense4 plus",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 720G",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "aquos sense4plus センス アクオス"
+    },
+    {
+      "name": "AQUOS sense4",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 720G",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos sense4 センス アクオス"
+    },
+    {
+      "name": "AQUOS sense3 plus",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 636",
+      "ram": "6GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "aquos sense3plus センス アクオス"
+    },
+    {
+      "name": "AQUOS sense3",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 630",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos sense3 センス アクオス"
+    },
+    {
+      "name": "AQUOS sense2",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 450",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "aquos sense2 センス アクオス"
+    },
+    {
+      "name": "AQUOS sense",
+      "year": 2017,
+      "type": "android",
+      "os": "7.1",
+      "cpu": "Snapdragon 430",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "aquos sense センス アクオス shv40 sh-01k 型番"
+    },
+    {
+      "name": "AQUOS wish5",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Dimensity 6300",
+      "ram": "4GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "aquos wish5 アクオス"
+    },
+    {
+      "name": "AQUOS wish2",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos wish2 アクオス"
+    },
+    {
+      "name": "AQUOS wish",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 480",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos wish アクオス"
+    },
+    {
+      "name": "AQUOS zero6",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 750G",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "aquos zero6 ゼロ アクオス"
+    },
+    {
+      "name": "AQUOS zero5G basic",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 765G",
+      "ram": "6GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "aquos zero5g ゼロ アクオス"
+    },
+    {
+      "name": "AQUOS zero2",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 855",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "aquos zero2 ゼロ アクオス"
+    },
+    {
+      "name": "OPPO Reno11 A",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Dimensity 7050",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo reno11a オッポ"
+    },
+    {
+      "name": "OPPO Reno10 Pro 5G",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 778G 5G",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "oppo reno10pro オッポ"
+    },
+    {
+      "name": "OPPO A3 5G",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Dimensity 6300",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo a3 オッポ"
+    },
+    {
+      "name": "Redmi Note 13 Pro 5G",
+      "year": 2024,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 7s Gen 2",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmi note13pro レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi 12 5G",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 4 Gen 2",
+      "ram": "4GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "redmi 12 レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Xiaomi 14 Ultra",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "xiaomi 14ultra シャオミ"
+    },
+    {
+      "name": "arrows We2",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Dimensity 7025",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "arrows we2 アローズ"
+    },
+    {
+      "name": "arrows We2 Plus",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 7s Gen 2",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "arrows we2plus アローズ"
+    },
+    {
+      "name": "らくらくスマートフォン F-53E",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 6 Gen 1",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "らくらく f-53e ラクラク"
+    },
+    {
+      "name": "Motorola moto g64 5G",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Dimensity 7025",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g64 モトローラ"
+    },
+    {
+      "name": "Motorola edge 50 pro",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 7 Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "edge 50pro モトローラ"
+    },
+    {
+      "name": "Nothing Phone (2a)",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Dimensity 7200 Pro",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "nothing phone 2a ナッシング"
+    },
+    {
+      "name": "ASUS ROG Phone 8",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "16GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "rog phone8 asus ログ"
+    },
+    {
+      "name": "ASUS Zenfone 11 Ultra",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "zenfone 11ultra asus ゼンフォン"
+    },
+    {
+      "name": "Libero 5G IV",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 700",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "libero 5g iv リベロ zte"
+    },
+    {
+      "name": "nubia Flip 5G",
+      "year": 2024,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 7050",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "nubia flip ヌビア"
+    },
+    {
+      "name": "OPPO Reno13 A",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Dimensity 7050",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo reno13a オッポ"
+    },
+    {
+      "name": "OPPO Reno9 A",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo reno9a オッポ"
+    },
+    {
+      "name": "OPPO Reno7 A",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo reno7a オッポ"
+    },
+    {
+      "name": "OPPO Reno5 A",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 765G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo reno5a オッポ"
+    },
+    {
+      "name": "OPPO Reno3 A",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 665",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo reno3a オッポ"
+    },
+    {
+      "name": "OPPO A79 5G",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 6020",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo a79 オッポ"
+    },
+    {
+      "name": "OPPO A77",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 680",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo a77 オッポ"
+    },
+    {
+      "name": "OPPO A73",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 662",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "oppo a73 オッポ"
+    },
+    {
+      "name": "OPPO A54 5G",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 480",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "oppo a54 オッポ"
+    },
+    {
+      "name": "OPPO A55s 5G",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 480",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "oppo a55s オッポ"
+    },
+    {
+      "name": "OPPO Find X3 Pro",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "oppo findx3pro オッポ"
+    },
+    {
+      "name": "Xiaomi 15 Ultra",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "16GB",
+      "storages": [
+        "512GB",
+        "1TB"
+      ],
+      "kw": "xiaomi 15ultra シャオミ"
+    },
+    {
+      "name": "Xiaomi 15",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "xiaomi 15 シャオミ"
+    },
+    {
+      "name": "Xiaomi 14",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "xiaomi 14 シャオミ"
+    },
+    {
+      "name": "Xiaomi 13T Pro",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 9200+",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "xiaomi 13tpro シャオミ"
+    },
+    {
+      "name": "Xiaomi 13T",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 8200 Ultra",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "xiaomi 13t シャオミ"
+    },
+    {
+      "name": "Xiaomi 12T Pro",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8+ Gen 1",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "xiaomi 12tpro シャオミ"
+    },
+    {
+      "name": "Xiaomi 11T Pro",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "xiaomi 11tpro シャオミ"
+    },
+    {
+      "name": "Xiaomi 11T",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Dimensity 1200 Ultra",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "xiaomi 11t シャオミ"
+    },
+    {
+      "name": "Mi 11 Lite 5G",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 780G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "mi 11lite xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi Note 14 Pro 5G",
+      "year": 2025,
+      "type": "android",
+      "os": "14",
+      "cpu": "Dimensity 7300 Ultra",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmi note14pro レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi Note 13 Pro+ 5G",
+      "year": 2024,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 7200 Ultra",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmi note13pro+ レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi Note 11 Pro 5G",
+      "year": 2022,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "redmi note11pro レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi Note 10 Pro",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 732G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "redmi note10pro レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi Note 10 JE",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 480",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "redmi note10je レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi Note 9T",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Dimensity 800U",
+      "ram": "4GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "redmi note9t レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi Note 9S",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 720G",
+      "ram": "4GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "redmi note9s レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi 12C",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Helio G85",
+      "ram": "4GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "redmi 12c レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi 9T",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 662",
+      "ram": "4GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "redmi 9t レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Motorola razr 40 ultra",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8+ Gen 1",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "razr 40ultra モトローラ"
+    },
+    {
+      "name": "Motorola razr 40",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 7 Gen 1",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "razr 40 モトローラ"
+    },
+    {
+      "name": "Motorola edge 40",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 8020",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "edge 40 モトローラ"
+    },
+    {
+      "name": "Motorola edge 30 pro",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8 Gen 1",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "edge 30pro モトローラ"
+    },
+    {
+      "name": "Motorola moto g53j 5G",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 700",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g53j モトローラ"
+    },
+    {
+      "name": "Motorola moto g52j 5G",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g52j モトローラ"
+    },
+    {
+      "name": "Motorola moto g32",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 680",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g32 モトローラ"
+    },
+    {
+      "name": "Motorola moto g31",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Helio G85",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g31 モトローラ"
+    },
+    {
+      "name": "Motorola moto e32s",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Helio G37",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "moto e32s モトローラ"
+    },
+    {
+      "name": "ASUS Zenfone 10",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "zenfone 10 asus ゼンフォン"
+    },
+    {
+      "name": "ASUS Zenfone 9",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8+ Gen 1",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "zenfone 9 asus ゼンフォン"
+    },
+    {
+      "name": "ASUS ROG Phone 7",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "16GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "rog phone7 asus ログ"
+    },
+    {
+      "name": "ASUS ROG Phone 6",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8+ Gen 1",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "rog phone6 asus ログ"
+    },
+    {
+      "name": "ASUS ROG Phone 5",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "16GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "rog phone5 asus ログ"
+    },
+    {
+      "name": "Nothing Phone (2)",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8+ Gen 1",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB",
+        "512GB"
+      ],
+      "kw": "nothing phone 2 ナッシング"
+    },
+    {
+      "name": "Nothing Phone (1)",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 778G+",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "nothing phone 1 ナッシング"
+    },
+    {
+      "name": "arrows N F-51C",
+      "year": 2023,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "arrows n f-51c アローズ"
+    },
+    {
+      "name": "arrows Be4 Plus F-41B",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 720G",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "arrows be4plus f-41b アローズ"
+    },
+    {
+      "name": "arrows Be4 F-41A",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 450",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "arrows be4 f-41a アローズ"
+    },
+    {
+      "name": "らくらくスマートフォン F-52B",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 720G",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "らくらく f-52b ラクラク"
+    },
+    {
+      "name": "BASIO active",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Dimensity 700",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "basio active ベイシオ 京セラ"
+    },
+    {
+      "name": "BASIO4 KYV47",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Helio A22",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "basio4 ベイシオ kyocera 京セラ au 型番 kyv47"
+    },
+    {
+      "name": "Libero 5G III",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Dimensity 700",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "libero 5g iii リベロ zte"
+    },
+    {
+      "name": "Libero 5G II",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Dimensity 700",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "libero 5g ii リベロ zte"
+    },
+    {
+      "name": "HUAWEI P40 Pro",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Kirin 990 5G",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "huawei p40pro ファーウェイ"
+    },
+    {
+      "name": "HUAWEI P30 lite",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Kirin 710",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "huawei p30lite ファーウェイ"
+    },
+    {
+      "name": "HUAWEI nova lite 3",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Kirin 710",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "huawei novalite3 ファーウェイ"
+    },
+    {
+      "name": "iPhone 6 Plus",
+      "year": 2014,
+      "type": "ios",
+      "os": "8",
+      "cpu": "Apple A8",
+      "ram": "",
+      "storages": [
+        "16GB",
+        "64GB",
+        "128GB"
+      ],
+      "kw": "iphone アイフォン"
+    },
+    {
+      "name": "iPhone 6",
+      "year": 2014,
+      "type": "ios",
+      "os": "8",
+      "cpu": "Apple A8",
+      "ram": "",
+      "storages": [
+        "16GB",
+        "32GB",
+        "64GB",
+        "128GB"
+      ],
+      "kw": "iphone アイフォン"
+    },
+    {
+      "name": "iPhone 5s",
+      "year": 2013,
+      "type": "ios",
+      "os": "7",
+      "cpu": "Apple A7",
+      "ram": "",
+      "storages": [
+        "16GB",
+        "32GB",
+        "64GB"
+      ],
+      "kw": "iphone アイフォン"
+    },
+    {
+      "name": "iPhone 5c",
+      "year": 2013,
+      "type": "ios",
+      "os": "7",
+      "cpu": "Apple A6",
+      "ram": "",
+      "storages": [
+        "8GB",
+        "16GB",
+        "32GB"
+      ],
+      "kw": "iphone アイフォン"
+    },
+    {
+      "name": "iPhone 5",
+      "year": 2012,
+      "type": "ios",
+      "os": "6",
+      "cpu": "Apple A6",
+      "ram": "",
+      "storages": [
+        "16GB",
+        "32GB",
+        "64GB"
+      ],
+      "kw": "iphone アイフォン"
+    },
+    {
+      "name": "iPhone 4s",
+      "year": 2011,
+      "type": "ios",
+      "os": "5",
+      "cpu": "Apple A5",
+      "ram": "",
+      "storages": [
+        "8GB",
+        "16GB",
+        "32GB",
+        "64GB"
+      ],
+      "kw": "iphone アイフォン"
+    },
+    {
+      "name": "iPhone 4",
+      "year": 2010,
+      "type": "ios",
+      "os": "4",
+      "cpu": "Apple A4",
+      "ram": "",
+      "storages": [
+        "8GB",
+        "16GB",
+        "32GB"
+      ],
+      "kw": "iphone アイフォン softbank ソフトバンク"
+    },
+    {
+      "name": "Galaxy S5",
+      "year": 2014,
+      "type": "android",
+      "os": "4.4",
+      "cpu": "Snapdragon 801",
+      "ram": "2GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "galaxy ギャラクシー samsung サムスン sc-04f scl23 型番 docomo au"
+    },
+    {
+      "name": "Galaxy S6",
+      "year": 2015,
+      "type": "android",
+      "os": "5",
+      "cpu": "Exynos 7420",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "galaxy ギャラクシー samsung サムスン sc-05g scl23 型番 docomo au"
+    },
+    {
+      "name": "Galaxy S6 edge",
+      "year": 2015,
+      "type": "android",
+      "os": "5",
+      "cpu": "Exynos 7420",
+      "ram": "3GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy ギャラクシー samsung サムスン sc-04g 型番 docomo"
+    },
+    {
+      "name": "Galaxy Fold",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 855",
+      "ram": "12GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "galaxy fold フォールド ギャラクシー samsung"
+    },
+    {
+      "name": "Galaxy Z Flip",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 855+",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "galaxy flip フリップ ギャラクシー samsung"
+    },
+    {
+      "name": "Galaxy S7 edge SC-02H",
+      "year": 2016,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 820",
+      "ram": "4GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "galaxy s7edge ギャラクシー docomo ドコモ sc-02h 型番"
+    },
+    {
+      "name": "Galaxy S8 SC-02J",
+      "year": 2017,
+      "type": "android",
+      "os": "7",
+      "cpu": "Snapdragon 835",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy s8 ギャラクシー docomo ドコモ sc-02j 型番"
+    },
+    {
+      "name": "Galaxy S9 SC-02K",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy s9 ギャラクシー docomo ドコモ sc-02k 型番"
+    },
+    {
+      "name": "Galaxy S9+ SC-03K",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "6GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy s9+ ギャラクシー docomo ドコモ sc-03k 型番"
+    },
+    {
+      "name": "URBANO V01 KYV31",
+      "year": 2014,
+      "type": "android",
+      "os": "4.4",
+      "cpu": "Snapdragon 801",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "urbano アルバーノ kyocera 京セラ au 型番 kyv31"
+    },
+    {
+      "name": "BASIO KYV32",
+      "year": 2015,
+      "type": "android",
+      "os": "4.4",
+      "cpu": "Snapdragon 801",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "basio ベイシオ kyocera 京セラ au 型番 kyv32"
+    },
+    {
+      "name": "INFOBAR A03 KYV33",
+      "year": 2015,
+      "type": "android",
+      "os": "4.4",
+      "cpu": "Snapdragon 801",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "infobar インフォバー kyocera 京セラ au 型番 kyv33"
+    },
+    {
+      "name": "URBANO V02 KYV34",
+      "year": 2015,
+      "type": "android",
+      "os": "5.1",
+      "cpu": "Snapdragon 400",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "urbano アルバーノ kyocera 京セラ au 型番 kyv34"
+    },
+    {
+      "name": "TORQUE G02 KYV35",
+      "year": 2015,
+      "type": "android",
+      "os": "5.1",
+      "cpu": "Snapdragon 400",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "torque トルク kyocera 京セラ au 型番 kyv35"
+    },
+    {
+      "name": "DIGNO rafre KYV36",
+      "year": 2015,
+      "type": "android",
+      "os": "5.1",
+      "cpu": "Snapdragon 410",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "digno rafre ディグノ ラフレ kyocera 京セラ au 型番 kyv36"
+    },
+    {
+      "name": "Qua phone KYV37",
+      "year": 2016,
+      "type": "android",
+      "os": "5.1",
+      "cpu": "Snapdragon 410",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "qua phone キュアフォン kyocera 京セラ au 型番 kyv37"
+    },
+    {
+      "name": "URBANO V03 KYV38",
+      "year": 2016,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 430",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "urbano アルバーノ kyocera 京セラ au 型番 kyv38"
+    },
+    {
+      "name": "miraie f KYV39",
+      "year": 2017,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 425",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "miraie ミライエ kyocera 京セラ au 型番 kyv39"
+    },
+    {
+      "name": "rafre KYV40",
+      "year": 2017,
+      "type": "android",
+      "os": "7",
+      "cpu": "Snapdragon 430",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "rafre ラフレ kyocera 京セラ au 型番 kyv40"
+    },
+    {
+      "name": "TORQUE G03 KYV41",
+      "year": 2017,
+      "type": "android",
+      "os": "7.1",
+      "cpu": "Snapdragon 625",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "torque トルク kyocera 京セラ au 型番 kyv41"
+    },
+    {
+      "name": "Qua phone QX KYV42",
+      "year": 2017,
+      "type": "android",
+      "os": "7.1",
+      "cpu": "Snapdragon 430",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "qua phone qx キュアフォン kyocera 京セラ au 型番 kyv42"
+    },
+    {
+      "name": "BASIO3 KYV43",
+      "year": 2018,
+      "type": "android",
+      "os": "7.1",
+      "cpu": "Snapdragon 430",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "basio3 ベイシオ kyocera 京セラ au 型番 kyv43"
+    },
+    {
+      "name": "Qua phone QZ KYV44",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 430",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "qua phone qz キュアフォン kyocera 京セラ au 型番 kyv44"
+    },
+    {
+      "name": "URBANO V04 KYV45",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 630",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "urbano アルバーノ kyocera 京セラ au 型番 kyv45"
+    },
+    {
+      "name": "TORQUE G04 KYV46",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 660",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "torque トルク kyocera 京セラ au 型番 kyv46"
+    },
+    {
+      "name": "GRATINA KYV48",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Helio P35",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "gratina グラティーナ kyocera 京セラ au 型番 kyv48"
+    },
+    {
+      "name": "TORQUE 5G KYG01",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 765G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "torque 5g トルク kyocera 京セラ au 型番 kyg01"
+    },
+    {
+      "name": "DIGNO BX 901KC",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 429",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "digno bx ディグノ kyocera 京セラ softbank ソフトバンク 型番 901kc"
+    },
+    {
+      "name": "AQUOS SERIE mini SHV31",
+      "year": 2015,
+      "type": "android",
+      "os": "4.4",
+      "cpu": "Snapdragon 801",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "aquos serie mini アクオス sharp シャープ au 型番 shv31"
+    },
+    {
+      "name": "AQUOS SERIE SHV32",
+      "year": 2015,
+      "type": "android",
+      "os": "5",
+      "cpu": "Snapdragon 810",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "aquos serie アクオス sharp シャープ au 型番 shv32"
+    },
+    {
+      "name": "AQUOS SERIE mini SHV33",
+      "year": 2016,
+      "type": "android",
+      "os": "5.1",
+      "cpu": "Snapdragon 808",
+      "ram": "3GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "aquos serie mini アクオス sharp シャープ au 型番 shv33"
+    },
+    {
+      "name": "AQUOS SERIE SHV34",
+      "year": 2016,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 820",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "aquos serie アクオス sharp シャープ au 型番 shv34"
+    },
+    {
+      "name": "AQUOS U SHV35",
+      "year": 2016,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 617",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "aquos u アクオス sharp シャープ au 型番 shv35"
+    },
+    {
+      "name": "BASIO2 SHV36",
+      "year": 2016,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 617",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "basio2 ベイシオ sharp シャープ au 型番 shv36"
+    },
+    {
+      "name": "AQUOS U SHV37",
+      "year": 2016,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 430",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "aquos u アクオス sharp シャープ au 型番 shv37"
+    },
+    {
+      "name": "AQUOS SERIE mini SHV38",
+      "year": 2017,
+      "type": "android",
+      "os": "7",
+      "cpu": "Snapdragon 617",
+      "ram": "3GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "aquos serie mini アクオス sharp シャープ au 型番 shv38"
+    },
+    {
+      "name": "AQUOS R SHV39",
+      "year": 2017,
+      "type": "android",
+      "os": "7.1",
+      "cpu": "Snapdragon 835",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos r アクオス sharp シャープ au 型番 shv39"
+    },
+    {
+      "name": "AQUOS R compact SHV41",
+      "year": 2017,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 660",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "aquos r compact コンパクト アクオス sharp シャープ au 型番 shv41"
+    },
+    {
+      "name": "AQUOS sense3 plus サウンド SHV46",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 636",
+      "ram": "6GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos sense3plus センス アクオス sharp シャープ au 型番 shv46"
+    },
+    {
+      "name": "AQUOS sense3 basic SHV48",
+      "year": 2020,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 630",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "aquos sense3 basic ベーシック センス アクオス sharp シャープ au 型番 shv48"
+    },
+    {
+      "name": "arrows Be F-04K",
+      "year": 2018,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Snapdragon 450",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "arrows be アローズ 富士通 docomo ドコモ 型番 f-04k"
+    },
+    {
+      "name": "arrows Be3 F-02L",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 450",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "arrows be3 アローズ 富士通 docomo ドコモ 型番 f-02l"
+    },
+    {
+      "name": "Xperia XZ1 SO-01K",
+      "year": 2017,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 835",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia xz1 エクスペリア sony ソニー docomo ドコモ 型番 so-01k"
+    },
+    {
+      "name": "Xperia XZ2 SO-03K",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia xz2 エクスペリア sony ソニー docomo ドコモ 型番 so-03k"
+    },
+    {
+      "name": "Xperia XZ3 SO-01L",
+      "year": 2018,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia xz3 エクスペリア sony ソニー docomo ドコモ 型番 so-01l"
+    },
+    {
+      "name": "Galaxy A36 5G",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 6 Gen 3",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "galaxy a36 ギャラクシー docomo ドコモ"
+    },
+    {
+      "name": "Galaxy A30 SCV43",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Exynos 7904",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy a30 ギャラクシー au 型番 scv43"
+    },
+    {
+      "name": "Galaxy A21 SC-42A",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Exynos 7884B",
+      "ram": "3GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy a21 ギャラクシー docomo ドコモ 型番 sc-42a"
+    },
+    {
+      "name": "Galaxy A20 SC-02M",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Exynos 7884B",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "galaxy a20 ギャラクシー docomo ドコモ au 型番 sc-02m scv46"
+    },
+    {
+      "name": "Galaxy A7 SM-A750C",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Exynos 7885",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "galaxy a7 ギャラクシー 楽天モバイル rakuten 型番"
+    },
+    {
+      "name": "Galaxy Feel2 SC-02L",
+      "year": 2018,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Exynos 7885",
+      "ram": "4GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "galaxy feel2 フィール ギャラクシー docomo ドコモ 型番 sc-02l"
+    },
+    {
+      "name": "Galaxy Feel SC-04J",
+      "year": 2017,
+      "type": "android",
+      "os": "7",
+      "cpu": "Exynos 7870",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "galaxy feel フィール ギャラクシー docomo ドコモ 型番 sc-04j"
+    },
+    {
+      "name": "Galaxy Note Edge SC-01G",
+      "year": 2014,
+      "type": "android",
+      "os": "4.4",
+      "cpu": "Snapdragon 805",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "galaxy note edge ノートエッジ ギャラクシー docomo ドコモ au 型番 sc-01g scl24"
+    },
+    {
+      "name": "Xperia XZ SO-01J",
+      "year": 2016,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 820",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "xperia xz エクスペリア sony ソニー docomo ドコモ au 型番 so-01j sov34"
+    },
+    {
+      "name": "Xperia X Performance SO-04H",
+      "year": 2016,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 820",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "xperia xperformance パフォーマンス エクスペリア sony ソニー docomo ドコモ 型番 so-04h"
+    },
+    {
+      "name": "Xperia XZs SO-03J",
+      "year": 2017,
+      "type": "android",
+      "os": "7.1",
+      "cpu": "Snapdragon 820",
+      "ram": "4GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "xperia xzs エクスペリア sony ソニー docomo ドコモ 型番 so-03j"
+    },
+    {
+      "name": "Xperia XZ Premium SO-04J",
+      "year": 2017,
+      "type": "android",
+      "os": "7.1",
+      "cpu": "Snapdragon 835",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia xz premium プレミアム エクスペリア sony ソニー docomo ドコモ 型番 so-04j"
+    },
+    {
+      "name": "Xperia XZ1 Compact SO-02K",
+      "year": 2017,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 835",
+      "ram": "4GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "xperia xz1 compact コンパクト エクスペリア sony ソニー docomo ドコモ 型番 so-02k"
+    },
+    {
+      "name": "Xperia XZ2 Premium SO-04K",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "6GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia xz2 premium プレミアム エクスペリア sony ソニー docomo ドコモ au 型番 so-04k sov38"
+    },
+    {
+      "name": "Xperia XZ2 Compact SO-05K",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia xz2 compact コンパクト エクスペリア sony ソニー docomo ドコモ 型番 so-05k"
+    },
+    {
+      "name": "Xperia Z5 SO-01H",
+      "year": 2015,
+      "type": "android",
+      "os": "5.1",
+      "cpu": "Snapdragon 810",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "xperia z5 エクスペリア sony ソニー docomo ドコモ 型番 so-01h"
+    },
+    {
+      "name": "Xperia Z5 Compact SO-02H",
+      "year": 2015,
+      "type": "android",
+      "os": "5.1",
+      "cpu": "Snapdragon 810",
+      "ram": "2GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "xperia z5 compact コンパクト エクスペリア sony ソニー docomo ドコモ 型番 so-02h"
+    },
+    {
+      "name": "Xperia Z5 Premium SO-03H",
+      "year": 2015,
+      "type": "android",
+      "os": "5.1",
+      "cpu": "Snapdragon 810",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "xperia z5 premium プレミアム エクスペリア sony ソニー docomo ドコモ 型番 so-03h"
+    },
+    {
+      "name": "Xperia Z4 SO-03G",
+      "year": 2015,
+      "type": "android",
+      "os": "5",
+      "cpu": "Snapdragon 810",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "xperia z4 エクスペリア sony ソニー docomo ドコモ 型番 so-03g"
+    },
+    {
+      "name": "Xperia Z3 SO-01G",
+      "year": 2014,
+      "type": "android",
+      "os": "4.4",
+      "cpu": "Snapdragon 801",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "xperia z3 エクスペリア sony ソニー docomo ドコモ 型番 so-01g"
+    },
+    {
+      "name": "Xperia Z3 Compact SO-02G",
+      "year": 2014,
+      "type": "android",
+      "os": "4.4",
+      "cpu": "Snapdragon 801",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "xperia z3 compact コンパクト エクスペリア sony ソニー docomo ドコモ 型番 so-02g"
+    },
+    {
+      "name": "Xperia X Compact SO-02J",
+      "year": 2016,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 650",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "xperia x compact コンパクト エクスペリア sony ソニー docomo ドコモ 型番 so-02j"
+    },
+    {
+      "name": "Xperia 10 III Lite XQ-BT44",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 690 5G",
+      "ram": "6GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "xperia 10iii lite ライト エクスペリア sony ソニー 楽天モバイル rakuten 型番 xq-bt44"
+    },
+    {
+      "name": "Xperia PRO-I XQ-BE42",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "12GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "xperia pro-i プロ エクスペリア sony ソニー 型番 xq-be42"
+    },
+    {
+      "name": "AQUOS sense10（6GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 7s Gen 3",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "aquos sense10 センス アクオス sharp シャープ sh-m33 sh-53f shg15 型番"
+    },
+    {
+      "name": "AQUOS sense10（8GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 7s Gen 3",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "aquos sense10 センス アクオス sharp シャープ sh-m33 型番"
+    },
+    {
+      "name": "AQUOS R2 compact SH-M09",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos r2compact コンパクト アクオス sharp シャープ 型番 sh-m09"
+    },
+    {
+      "name": "AQUOS zero 801SH",
+      "year": 2018,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 845",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "aquos zero ゼロ アクオス sharp シャープ softbank ソフトバンク 型番 801sh"
+    },
+    {
+      "name": "AQUOS R compact SH-M06",
+      "year": 2017,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 660",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "aquos rcompact コンパクト アクオス sharp シャープ 型番 sh-m06"
+    },
+    {
+      "name": "AQUOS ZETA SH-01H",
+      "year": 2015,
+      "type": "android",
+      "os": "5.1",
+      "cpu": "Snapdragon 808",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "aquos zeta ゼータ アクオス sharp シャープ docomo ドコモ 型番 sh-01h"
+    },
+    {
+      "name": "AQUOS sense3 lite SH-RM12",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 630",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos sense3lite ライト センス アクオス sharp シャープ 楽天モバイル rakuten 型番 sh-rm12"
+    },
+    {
+      "name": "AQUOS sense4 lite SH-RM15",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 720G",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos sense4lite ライト センス アクオス sharp シャープ 楽天モバイル rakuten 型番 sh-rm15"
+    },
+    {
+      "name": "AQUOS sense6s SHG07",
+      "year": 2022,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "aquos sense6s センス アクオス sharp シャープ au 型番 shg07"
+    },
+    {
+      "name": "BASIO active2 SHG12",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "basio active2 ベイシオ sharp シャープ au 型番 shg12"
+    },
+    {
+      "name": "arrows 5G F-51A",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "arrows 5g アローズ 富士通 docomo ドコモ 型番 f-51a"
+    },
+    {
+      "name": "arrows NX9 F-52A",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 765G",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "arrows nx9 アローズ 富士通 docomo ドコモ 型番 f-52a"
+    },
+    {
+      "name": "arrows NX F-01K",
+      "year": 2017,
+      "type": "android",
+      "os": "7.1",
+      "cpu": "Snapdragon 660",
+      "ram": "4GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "arrows nx アローズ 富士通 docomo ドコモ 型番 f-01k"
+    },
+    {
+      "name": "arrows NX F-01J",
+      "year": 2016,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 625",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "arrows nx アローズ 富士通 docomo ドコモ 型番 f-01j"
+    },
+    {
+      "name": "arrows NX F-02H",
+      "year": 2015,
+      "type": "android",
+      "os": "5.1",
+      "cpu": "Snapdragon 808",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "arrows nx アローズ 富士通 docomo ドコモ 型番 f-02h"
+    },
+    {
+      "name": "arrows Be F-05J",
+      "year": 2017,
+      "type": "android",
+      "os": "7.1",
+      "cpu": "Snapdragon 410",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "arrows be アローズ 富士通 docomo ドコモ 型番 f-05j"
+    },
+    {
+      "name": "arrows We F-51B",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 480",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "arrows we アローズ 富士通 docomo ドコモ 型番 f-51b"
+    },
+    {
+      "name": "らくらくスマートフォン me F-01L",
+      "year": 2019,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Snapdragon 450",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "らくらく ラクラク me 富士通 docomo ドコモ 型番 f-01l"
+    },
+    {
+      "name": "DIGNO SX3 KYG02",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 700",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "digno sx3 ディグノ kyocera 京セラ au 型番 kyg02"
+    },
+    {
+      "name": "DIGNO BX2 A101KC",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 480",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "digno bx2 ディグノ kyocera 京セラ softbank ソフトバンク 型番 a101kc"
+    },
+    {
+      "name": "DIGNO J 704KC",
+      "year": 2018,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Snapdragon 430",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "digno j ディグノ kyocera 京セラ softbank ソフトバンク 型番 704kc"
+    },
+    {
+      "name": "あんしんスマホ KY-51B",
+      "year": 2022,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 480",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "あんしんスマホ kyocera 京セラ docomo ドコモ 型番 ky-51b"
+    },
+    {
+      "name": "かんたんスマホ3 A205KC",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 700",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "かんたんスマホ3 カンタン kyocera 京セラ ymobile ワイモバイル 型番 a205kc"
+    },
+    {
+      "name": "かんたんスマホ 705KC",
+      "year": 2018,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Snapdragon 430",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "かんたんスマホ カンタン kyocera 京セラ ymobile ワイモバイル 型番 705kc"
+    },
+    {
+      "name": "Android One S10",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Dimensity 700",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "androidone アンドロイドワン kyocera 京セラ ymobile ワイモバイル"
+    },
+    {
+      "name": "Android One S9",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 480",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "androidone アンドロイドワン kyocera 京セラ ymobile ワイモバイル"
+    },
+    {
+      "name": "Android One S8",
+      "year": 2020,
+      "type": "android",
+      "os": "11",
+      "cpu": "Helio P65",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "androidone アンドロイドワン kyocera 京セラ ymobile ワイモバイル"
+    },
+    {
+      "name": "Android One X3",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 630",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "androidone アンドロイドワン kyocera 京セラ ymobile ワイモバイル"
+    },
+    {
+      "name": "Android One S4",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 430",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "androidone アンドロイドワン kyocera 京セラ ymobile ワイモバイル"
+    },
+    {
+      "name": "Android One X1",
+      "year": 2017,
+      "type": "android",
+      "os": "7.1",
+      "cpu": "Snapdragon 435",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"
+    },
+    {
+      "name": "Android One X4",
+      "year": 2018,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Snapdragon 630",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"
+    },
+    {
+      "name": "Android One S1",
+      "year": 2017,
+      "type": "android",
+      "os": "7",
+      "cpu": "Snapdragon 430",
+      "ram": "2GB",
+      "storages": [
+        "16GB"
+      ],
+      "kw": "androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"
+    },
+    {
+      "name": "Android One S3",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 430",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"
+    },
+    {
+      "name": "Android One S5",
+      "year": 2018,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 450",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"
+    },
+    {
+      "name": "Android One S7",
+      "year": 2019,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 630",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "androidone アンドロイドワン sharp シャープ ymobile ワイモバイル"
+    },
+    {
+      "name": "LG V60 ThinQ 5G L-51A",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "lg v60 thinq docomo ドコモ 型番 l-51a"
+    },
+    {
+      "name": "LG VELVET L-52A",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 765G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "lg velvet ベルベット docomo ドコモ 型番 l-52a"
+    },
+    {
+      "name": "LG style3 L-41A",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 845",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "lg style3 スタイル docomo ドコモ 型番 l-41a"
+    },
+    {
+      "name": "LG style2 L-01L",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 450",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "lg style2 スタイル docomo ドコモ 型番 l-01l"
+    },
+    {
+      "name": "LG style L-03K",
+      "year": 2018,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Snapdragon 450",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "lg style スタイル docomo ドコモ 型番 l-03k"
+    },
+    {
+      "name": "LG K50 802LG",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "MediaTek MT6762",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "lg k50 softbank ソフトバンク 型番 802lg"
+    },
+    {
+      "name": "LG G8X ThinQ 901LG",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 855",
+      "ram": "6GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "lg g8x thinq softbank ソフトバンク 型番 901lg"
+    },
+    {
+      "name": "isai V30+ L-01K",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 835",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "isai v30+ イサイ lg docomo ドコモ 型番 l-01k"
+    },
+    {
+      "name": "isai Beat LGV34",
+      "year": 2016,
+      "type": "android",
+      "os": "7",
+      "cpu": "Snapdragon 820",
+      "ram": "4GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "isai beat ビート イサイ lg au 型番 lgv34"
+    },
+    {
+      "name": "V20 PRO L-01J",
+      "year": 2017,
+      "type": "android",
+      "os": "7",
+      "cpu": "Snapdragon 820",
+      "ram": "4GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "v20 pro プロ lg docomo ドコモ 型番 l-01j"
+    },
+    {
+      "name": "Nexus 5X",
+      "year": 2015,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 808",
+      "ram": "2GB",
+      "storages": [
+        "16GB",
+        "32GB"
+      ],
+      "kw": "nexus 5x ネクサス lg google グーグル ymobile ワイモバイル"
+    },
+    {
+      "name": "HTC U11 HTV33",
+      "year": 2017,
+      "type": "android",
+      "os": "7.1",
+      "cpu": "Snapdragon 835",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "htc u11 au 型番 htv33"
+    },
+    {
+      "name": "HTC 10 HTV32",
+      "year": 2016,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 820",
+      "ram": "4GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "htc 10 au 型番 htv32"
+    },
+    {
+      "name": "HTC J butterfly HTV31",
+      "year": 2015,
+      "type": "android",
+      "os": "5",
+      "cpu": "Snapdragon 810",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "htc j butterfly バタフライ au 型番 htv31"
+    },
+    {
+      "name": "HTC U12+",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "htc u12+"
+    },
+    {
+      "name": "HTC Desire 22 Pro",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 695 5G",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "htc desire 22pro ディザイア"
+    },
+    {
+      "name": "Android One X2",
+      "year": 2017,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 630",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "androidone アンドロイドワン htc ymobile ワイモバイル"
+    },
+    {
+      "name": "HUAWEI P20 lite",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Kirin 659",
+      "ram": "4GB",
+      "storages": [
+        "32GB",
+        "64GB"
+      ],
+      "kw": "huawei p20lite ファーウェイ"
+    },
+    {
+      "name": "HUAWEI P20 Pro HW-01K",
+      "year": 2018,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Kirin 970",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "huawei p20pro ファーウェイ docomo ドコモ 型番 hw-01k"
+    },
+    {
+      "name": "HUAWEI P20",
+      "year": 2018,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Kirin 970",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "huawei p20 ファーウェイ"
+    },
+    {
+      "name": "HUAWEI Mate 10 Pro",
+      "year": 2017,
+      "type": "android",
+      "os": "8",
+      "cpu": "Kirin 970",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "huawei mate10pro ファーウェイ"
+    },
+    {
+      "name": "HUAWEI Mate 20 Pro",
+      "year": 2018,
+      "type": "android",
+      "os": "9",
+      "cpu": "Kirin 980",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "huawei mate20pro ファーウェイ"
+    },
+    {
+      "name": "HUAWEI Mate 30 Pro 5G",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Kirin 990 5G",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "huawei mate30pro ファーウェイ"
+    },
+    {
+      "name": "HUAWEI Mate 9",
+      "year": 2016,
+      "type": "android",
+      "os": "7",
+      "cpu": "Kirin 960",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "huawei mate9 ファーウェイ"
+    },
+    {
+      "name": "HUAWEI nova lite 2",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Kirin 659",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "huawei novalite2 ファーウェイ"
+    },
+    {
+      "name": "HUAWEI nova 3",
+      "year": 2018,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Kirin 970",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "huawei nova3 ファーウェイ"
+    },
+    {
+      "name": "HUAWEI nova 5T",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Kirin 980",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "huawei nova5t ファーウェイ"
+    },
+    {
+      "name": "HUAWEI P30",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Kirin 980",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "huawei p30 ファーウェイ"
+    },
+    {
+      "name": "HUAWEI P30 Pro HW-02L",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Kirin 980",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "huawei p30pro ファーウェイ docomo ドコモ 型番 hw-02l"
+    },
+    {
+      "name": "HUAWEI P10 lite",
+      "year": 2017,
+      "type": "android",
+      "os": "7",
+      "cpu": "Kirin 658",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "huawei p10lite ファーウェイ"
+    },
+    {
+      "name": "ASUS Zenfone 5 ZE620KL",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 636",
+      "ram": "6GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "zenfone 5 asus ゼンフォン ze620kl"
+    },
+    {
+      "name": "ASUS Zenfone 5Z ZS620KL",
+      "year": 2018,
+      "type": "android",
+      "os": "8",
+      "cpu": "Snapdragon 845",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "zenfone 5z asus ゼンフォン zs620kl"
+    },
+    {
+      "name": "ASUS Zenfone Max Pro (M2)",
+      "year": 2019,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Snapdragon 660",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "zenfone maxpro m2 asus ゼンフォン zb631kl"
+    },
+    {
+      "name": "ASUS Zenfone 7 ZS670KS",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "zenfone 7 asus ゼンフォン zs670ks"
+    },
+    {
+      "name": "ASUS Zenfone 8 ZS590KS",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "zenfone 8 asus ゼンフォン zs590ks"
+    },
+    {
+      "name": "ASUS Zenfone 8 Flip ZS672KS",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "zenfone 8flip フリップ asus ゼンフォン zs672ks"
+    },
+    {
+      "name": "ASUS Zenfone 12 Ultra（12GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "zenfone 12ultra ウルトラ asus ゼンフォン"
+    },
+    {
+      "name": "ASUS Zenfone 12 Ultra（16GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "zenfone 12ultra ウルトラ asus ゼンフォン"
+    },
+    {
+      "name": "ASUS ROG Phone II ZS660KL",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 855+",
+      "ram": "12GB",
+      "storages": [
+        "512GB",
+        "1TB"
+      ],
+      "kw": "rog phone2 asus ログ zs660kl"
+    },
+    {
+      "name": "ASUS ROG Phone 3 ZS661KS",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865+",
+      "ram": "12GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "rog phone3 asus ログ zs661ks"
+    },
+    {
+      "name": "ASUS ROG Phone 9",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "rog phone9 asus ログ"
+    },
+    {
+      "name": "Motorola moto g100",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 870",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g100 モトローラ"
+    },
+    {
+      "name": "Motorola moto g30",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 662",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g30 モトローラ"
+    },
+    {
+      "name": "Motorola moto g10",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 460",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "moto g10 モトローラ"
+    },
+    {
+      "name": "Motorola moto g9 play",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 662",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "moto g9play モトローラ"
+    },
+    {
+      "name": "Motorola moto g8",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 665",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "moto g8 モトローラ"
+    },
+    {
+      "name": "Motorola moto g7 plus",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 636",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "moto g7plus モトローラ"
+    },
+    {
+      "name": "Motorola moto g7",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 632",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "moto g7 モトローラ"
+    },
+    {
+      "name": "Motorola edge 20",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 778G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "edge 20 モトローラ"
+    },
+    {
+      "name": "Motorola moto g50 5G",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Dimensity 700",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g50 モトローラ"
+    },
+    {
+      "name": "Motorola moto g53y 5G",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 480+",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g53y モトローラ ymobile ワイモバイル"
+    },
+    {
+      "name": "Motorola moto g64y 5G",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Dimensity 7025",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g64y モトローラ ymobile ワイモバイル"
+    },
+    {
+      "name": "Motorola moto g24",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Helio G85",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g24 モトローラ"
+    },
+    {
+      "name": "Motorola moto g13",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Helio G85",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g13 モトローラ"
+    },
+    {
+      "name": "motorola razr 50",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Dimensity 7300X",
+      "ram": "12GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "razr 50 レーザー モトローラ"
+    },
+    {
+      "name": "motorola razr 50 ultra",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8s Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "razr 50ultra ウルトラ レーザー モトローラ"
+    },
+    {
+      "name": "motorola razr 60 ultra",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "razr 60ultra ウルトラ レーザー モトローラ"
+    },
+    {
+      "name": "Motorola edge 50s pro",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 7 Gen 3",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "edge 50spro モトローラ"
+    },
+    {
+      "name": "motorola edge 60 pro",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Dimensity 8350",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "edge 60pro モトローラ"
+    },
+    {
+      "name": "Xiaomi 14T",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Dimensity 8300 Ultra",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "xiaomi 14t シャオミ"
+    },
+    {
+      "name": "Xiaomi 14T Pro",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Dimensity 9300+",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "xiaomi 14tpro シャオミ"
+    },
+    {
+      "name": "Xiaomi 15T Pro",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Dimensity 9400+",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB",
+        "1TB"
+      ],
+      "kw": "xiaomi 15tpro シャオミ"
+    },
+    {
+      "name": "Redmi Note 10T",
+      "year": 2022,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 480",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "redmi note10t レッドミー xiaomi シャオミ softbank ソフトバンク a101xm 型番"
+    },
+    {
+      "name": "Redmi Note 11",
+      "year": 2022,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 680",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "redmi note11 レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi 14C（4GBモデル）",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Helio G81 Ultra",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "redmi 14c レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "Redmi 14C（8GBモデル）",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Helio G81 Ultra",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmi 14c レッドミー xiaomi シャオミ"
+    },
+    {
+      "name": "POCO F6 Pro",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "poco f6pro ポコ xiaomi シャオミ"
+    },
+    {
+      "name": "OPPO Reno A",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 710",
+      "ram": "6GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "oppo renoa オッポ 楽天モバイル rakuten"
+    },
+    {
+      "name": "OPPO A5 2020",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 665",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "oppo a5 オッポ"
+    },
+    {
+      "name": "OPPO Reno3 5G A001OP",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 765G",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo reno3 オッポ softbank ソフトバンク 型番 a001op"
+    },
+    {
+      "name": "OPPO Find X2 Pro OPG01",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865",
+      "ram": "12GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "oppo findx2pro オッポ au 型番 opg01"
+    },
+    {
+      "name": "OPPO Reno 10x Zoom",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 855",
+      "ram": "8GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "oppo reno 10xzoom オッポ"
+    },
+    {
+      "name": "OPPO R17 Pro",
+      "year": 2018,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Snapdragon 710",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo r17pro オッポ"
+    },
+    {
+      "name": "OPPO AX7",
+      "year": 2018,
+      "type": "android",
+      "os": "8.1",
+      "cpu": "Snapdragon 450",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "oppo ax7 オッポ"
+    },
+    {
+      "name": "OPPO Find X8",
+      "year": 2024,
+      "type": "android",
+      "os": "15",
+      "cpu": "Dimensity 9400",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "oppo findx8 オッポ"
+    },
+    {
+      "name": "Google Pixel 10 Pro Fold",
+      "year": 2025,
+      "type": "android",
+      "os": "16",
+      "cpu": "Google Tensor G5",
+      "ram": "16GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "pixel 10profold フォールド ピクセル google グーグル"
+    },
+    {
+      "name": "Nexus 6P",
+      "year": 2015,
+      "type": "android",
+      "os": "6",
+      "cpu": "Snapdragon 810",
+      "ram": "3GB",
+      "storages": [
+        "32GB",
+        "64GB"
+      ],
+      "kw": "nexus 6p ネクサス huawei ファーウェイ google グーグル"
+    },
+    {
+      "name": "Rakuten Hand",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 720G",
+      "ram": "4GB",
+      "storages": [
+        "64GB"
+      ],
+      "kw": "rakuten hand 楽天ハンド 楽天モバイル"
+    },
+    {
+      "name": "Rakuten Hand 5G",
+      "year": 2022,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 480",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "rakuten hand5g 楽天ハンド 楽天モバイル"
+    },
+    {
+      "name": "Rakuten BIG",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 765G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "rakuten big 楽天ビッグ 楽天モバイル"
+    },
+    {
+      "name": "Rakuten BIG s",
+      "year": 2021,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 765G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "rakuten bigs 楽天ビッグ 楽天モバイル"
+    },
+    {
+      "name": "Rakuten mini",
+      "year": 2020,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 439",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "rakuten mini 楽天ミニ 楽天モバイル"
+    },
+    {
+      "name": "ZTE a1 ZTG01",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 765G",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "zte a1 au 型番 ztg01"
+    },
+    {
+      "name": "Axon 10 Pro 5G 902ZT",
+      "year": 2020,
+      "type": "android",
+      "os": "10",
+      "cpu": "Snapdragon 865",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "axon 10pro アクソン zte softbank ソフトバンク 型番 902zt"
+    },
+    {
+      "name": "Libero S10",
+      "year": 2019,
+      "type": "android",
+      "os": "9",
+      "cpu": "Snapdragon 450",
+      "ram": "3GB",
+      "storages": [
+        "32GB"
+      ],
+      "kw": "libero s10 リベロ zte ymobile ワイモバイル"
+    },
+    {
+      "name": "REDMAGIC 11 Pro（12GBモデル）",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 8 Elite Gen 5",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmagic 11pro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 11 Pro（16GBモデル）",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 8 Elite Gen 5",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "redmagic 11pro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 11 Pro（24GBモデル）",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 8 Elite Gen 5",
+      "ram": "24GB",
+      "storages": [
+        "1TB"
+      ],
+      "kw": "redmagic 11pro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 10S Pro（12GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmagic 10spro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 10S Pro（16GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "redmagic 10spro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 10S Pro（24GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "24GB",
+      "storages": [
+        "1TB"
+      ],
+      "kw": "redmagic 10spro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 10 Pro（12GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmagic 10pro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 10 Pro（16GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "redmagic 10pro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 10 Pro（24GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Elite",
+      "ram": "24GB",
+      "storages": [
+        "1TB"
+      ],
+      "kw": "redmagic 10pro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 10 Air（12GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmagic 10air エア レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 10 Air（16GBモデル）",
+      "year": 2025,
+      "type": "android",
+      "os": "15",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "redmagic 10air エア レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 9S Pro（12GBモデル）",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3 Leading Version",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmagic 9spro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 9S Pro（16GBモデル）",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3 Leading Version",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "redmagic 9spro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 9 Pro（12GBモデル）",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmagic 9pro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 9 Pro（16GBモデル）",
+      "year": 2024,
+      "type": "android",
+      "os": "14",
+      "cpu": "Snapdragon 8 Gen 3",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "redmagic 9pro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 8S Pro（12GBモデル）",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmagic 8spro レッドマジック nubia ヌビア ゲーミング nx729j 型番"
+    },
+    {
+      "name": "REDMAGIC 8S Pro（16GBモデル）",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "redmagic 8spro レッドマジック nubia ヌビア ゲーミング nx729j 型番"
+    },
+    {
+      "name": "REDMAGIC 8 Pro（12GBモデル）",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmagic 8pro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 8 Pro（16GBモデル）",
+      "year": 2023,
+      "type": "android",
+      "os": "13",
+      "cpu": "Snapdragon 8 Gen 2",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "redmagic 8pro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 7（12GBモデル）",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8 Gen 1",
+      "ram": "12GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "redmagic 7 レッドマジック nubia ヌビア ゲーミング nx679j 型番"
+    },
+    {
+      "name": "REDMAGIC 7（18GBモデル）",
+      "year": 2022,
+      "type": "android",
+      "os": "12",
+      "cpu": "Snapdragon 8 Gen 1",
+      "ram": "18GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmagic 7 レッドマジック nubia ヌビア ゲーミング nx679j 型番"
+    },
+    {
+      "name": "REDMAGIC 6S Pro（12GBモデル）",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888+",
+      "ram": "12GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "redmagic 6spro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 6S Pro（16GBモデル）",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888+",
+      "ram": "16GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmagic 6spro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 6 Pro",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "16GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "redmagic 6pro レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "REDMAGIC 6",
+      "year": 2021,
+      "type": "android",
+      "os": "11",
+      "cpu": "Snapdragon 888",
+      "ram": "12GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "redmagic 6 レッドマジック nubia ヌビア ゲーミング"
+    },
+    {
+      "name": "Galaxy S26 Ultra（16GBモデル）",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "16GB",
+      "storages": [
+        "1TB"
+      ],
+      "kw": "galaxy s26ultra ギャラクシー samsung サムスン sc-53g 型番"
+    },
+    {
+      "name": "Galaxy S26 Ultra",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy s26ultra ギャラクシー samsung サムスン sc-53g 型番"
+    },
+    {
+      "name": "Galaxy S26+",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy s26+ ギャラクシー samsung サムスン"
+    },
+    {
+      "name": "Galaxy S26",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy s26 ギャラクシー samsung サムスン sc-51g 型番"
+    },
+    {
+      "name": "Galaxy Z Fold8 Ultra（16GBモデル）",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "16GB",
+      "storages": [
+        "1TB"
+      ],
+      "kw": "galaxy fold8ultra フォールド ギャラクシー samsung サムスン"
+    },
+    {
+      "name": "Galaxy Z Fold8 Ultra",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy fold8ultra フォールド ギャラクシー samsung サムスン"
+    },
+    {
+      "name": "Galaxy Z Fold8（16GBモデル）",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "16GB",
+      "storages": [
+        "1TB"
+      ],
+      "kw": "galaxy fold8 フォールド ギャラクシー samsung サムスン"
+    },
+    {
+      "name": "Galaxy Z Fold8",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy fold8 フォールド ギャラクシー samsung サムスン"
+    },
+    {
+      "name": "Galaxy Z Flip8",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Snapdragon 8 Elite Gen 5 for Galaxy",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "galaxy flip8 フリップ ギャラクシー samsung サムスン"
+    },
+    {
+      "name": "Google Pixel 11 Pro XL（16GBモデル）",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Google Tensor G6",
+      "ram": "16GB",
+      "storages": [
+        "512GB",
+        "1TB"
+      ],
+      "kw": "pixel 11proxl ピクセル google グーグル"
+    },
+    {
+      "name": "Google Pixel 11 Pro XL",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Google Tensor G6",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "pixel 11proxl ピクセル google グーグル"
+    },
+    {
+      "name": "Google Pixel 11 Pro（16GBモデル）",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Google Tensor G6",
+      "ram": "16GB",
+      "storages": [
+        "512GB",
+        "1TB"
+      ],
+      "kw": "pixel 11pro ピクセル google グーグル"
+    },
+    {
+      "name": "Google Pixel 11 Pro",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Google Tensor G6",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "pixel 11pro ピクセル google グーグル"
+    },
+    {
+      "name": "Google Pixel 11",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Google Tensor G6",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "pixel 11 ピクセル google グーグル"
+    },
+    {
+      "name": "Google Pixel 10a",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Google Tensor G4",
+      "ram": "8GB",
+      "storages": [
+        "128GB",
+        "256GB"
+      ],
+      "kw": "pixel 10a ピクセル google グーグル"
+    },
+    {
+      "name": "Xperia 1 VIII",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 8 Elite Gen 5",
+      "ram": "16GB",
+      "storages": [
+        "512GB"
+      ],
+      "kw": "xperia 1viii エクスペリア sony ソニー xq-ge44 型番"
+    },
+    {
+      "name": "AQUOS R11",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 8s Gen 4",
+      "ram": "12GB",
+      "storages": [
+        "256GB",
+        "512GB"
+      ],
+      "kw": "aquos r11 アクオス sharp シャープ sh-m35 型番"
+    },
+    {
+      "name": "AQUOS sense11（12GBモデル）",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Snapdragon 7s Gen 3",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "aquos sense11 センス アクオス sharp シャープ sh-m37 型番"
+    },
+    {
+      "name": "AQUOS sense11",
+      "year": 2026,
+      "type": "android",
+      "os": "17",
+      "cpu": "Snapdragon 7s Gen 3",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "aquos sense11 センス アクオス sharp シャープ sh-m37 型番"
+    },
+    {
+      "name": "Xiaomi 17 Ultra",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 8 Elite Gen 5",
+      "ram": "16GB",
+      "storages": [
+        "512GB",
+        "1TB"
+      ],
+      "kw": "xiaomi 17ultra シャオミ"
+    },
+    {
+      "name": "OPPO Reno15 A（12GBモデル）",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 6 Gen 1",
+      "ram": "12GB",
+      "storages": [
+        "256GB"
+      ],
+      "kw": "oppo reno15a オッポ cph2801 型番"
+    },
+    {
+      "name": "OPPO Reno15 A",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Snapdragon 6 Gen 1",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "oppo reno15a オッポ"
+    },
+    {
+      "name": "arrows We3",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Dimensity 6300",
+      "ram": "4GB",
+      "storages": [
+        "64GB",
+        "128GB"
+      ],
+      "kw": "arrows we3 アローズ fcnt"
+    },
+    {
+      "name": "Motorola moto g37",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Dimensity 6300",
+      "ram": "8GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g37 モトローラ motorola"
+    },
+    {
+      "name": "Motorola moto g37j",
+      "year": 2026,
+      "type": "android",
+      "os": "16",
+      "cpu": "Dimensity 6300",
+      "ram": "4GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "moto g37j モトローラ motorola"
+    },
+    {
+      "name": "nubia Flip 3",
+      "year": 2026,
+      "type": "android",
+      "os": "15",
+      "cpu": "Dimensity 7400X",
+      "ram": "6GB",
+      "storages": [
+        "128GB"
+      ],
+      "kw": "nubia flip3 フリップ ヌビア zte ymobile ワイモバイル"
+    }
+  ]
+}
