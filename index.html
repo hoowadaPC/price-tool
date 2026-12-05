@@ -186,6 +186,42 @@ input.out{width:100%;border:1.5px solid var(--line);border-radius:12px;backgroun
 .link-grid a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 6px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:800;text-decoration:none;text-align:center;line-height:1.3}
 .link-grid a:hover,.link-grid a:active{border-color:var(--blue);color:var(--blue)}
 .market-empty{font-size:13px;font-weight:600;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
+/* add-model (自分で機種を追加) */
+.add-model{margin-top:12px;border-top:1px dashed var(--line);padding-top:4px}
+.add-model summary{color:var(--blue)}
+.add-model .a-note{font-size:12px;color:var(--muted);line-height:1.6;margin:6px 0 10px}
+.add-model .a-error{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:9px 11px;font-size:13px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.add-model .a-error.show{display:block}
+@media(prefers-color-scheme:dark){.add-model .a-error{background:#2a1215;border-color:#7f1d1d;color:#fca5a5}}
+.a-storage-grid{display:flex;flex-wrap:wrap;gap:6px 14px}
+.a-storage-grid label{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;min-height:36px;cursor:pointer}
+.a-storage-grid input{width:20px;height:20px;accent-color:var(--blue)}
+.custom-list{margin-top:12px}
+.custom-list h4{margin:0 0 6px;font-size:13px}
+.custom-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface2);border-radius:10px;padding:8px 11px;margin-bottom:6px;font-size:13px}
+.custom-item b{display:block;line-height:1.35}
+.custom-item small{color:var(--muted);display:block;line-height:1.4}
+.custom-item button{flex-shrink:0;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--surface);font-weight:800;cursor:pointer;font-size:12px;color:var(--ink)}
+.a-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.a-actions .dl-btn{flex:1 1 auto;text-align:center}
+/* plus button + add-model modal */
+.add-plus-btn{width:100%;display:flex;align-items:center;gap:10px;margin:10px 0 2px;padding:10px 14px;border:0;border-radius:12px;background:var(--blue);color:#fff;font-weight:900;font-size:15.5px;cursor:pointer;min-height:54px;text-align:left;box-shadow:0 3px 10px rgba(0,75,141,.25)}
+.add-plus-btn:hover{background:var(--blue2)}
+.add-plus-btn:active{transform:scale(.98)}
+.add-plus-icon{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--blue);font-size:24px;font-weight:900;line-height:1;flex-shrink:0}
+.add-plus-sub{font-size:11.5px;font-weight:600;opacity:.88;margin-left:auto;text-align:right;line-height:1.4}
+.add-modal-backdrop{position:fixed;inset:0;background:rgba(10,12,16,.58);z-index:90;display:flex;align-items:flex-start;justify-content:center;padding:18px 14px;overflow-y:auto}
+.add-modal-backdrop[hidden]{display:none}
+.add-modal{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.35);width:min(640px,100%);padding:18px 18px 20px;margin:auto 0}
+.add-modal .a-note{font-size:12px;color:var(--muted);line-height:1.6;margin:6px 0 10px}
+.add-modal .a-error{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:10px;padding:9px 11px;font-size:13px;font-weight:700;margin:0 0 10px;line-height:1.5}
+.add-modal .a-error.show{display:block}
+@media(prefers-color-scheme:dark){.add-modal .a-error{background:#2a1215;border-color:#7f1d1d;color:#fca5a5}}
+.add-modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.add-modal-head h3{margin:0;font-size:17px;font-weight:900}
+.add-modal-close{flex-shrink:0;min-height:40px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:800;cursor:pointer;font-size:13px}
+body.modal-open{overflow:hidden}
+@media(min-width:1400px){.add-plus-btn{min-height:44px;padding:6px 12px;font-size:14px;margin-top:8px}.add-plus-icon{width:28px;height:28px;font-size:20px}}
 /* GitHub package */
 .gh-panel{margin-top:16px}
 .gh-panel code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:var(--surface2);border:1px solid var(--line);border-radius:6px;padding:0 5px}
@@ -325,6 +361,8 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
   <!-- SEARCH -->
   <section class="search-card" aria-label="機種検索">
     <div class="search-label"><span>STEP 1 — 機種を選ぶ</span><span id="dbCount"></span></div>
+    <button class="add-plus-btn" id="openAddModelBtn" type="button" aria-haspopup="dialog" aria-controls="addModelModal"><span class="add-plus-icon" aria-hidden="true">＋</span>機種を追加する<span class="add-plus-sub">DBにない機種は<br>この＋ボタンから</span></button>
+    <p class="picker-hint">DBにない機種は、上の<strong>＋ボタン</strong>を押して入力するだけで追加できます（コード不要・このパソコンに保存されます）。</p>
     <div class="seg" style="margin:10px 0 12px" role="tablist" aria-label="機種の選び方">
       <button id="tabIos" class="active">iPhone（プルダウン）</button>
       <button id="tabAndroid">Android（メーカー／型番）</button>
@@ -345,10 +383,78 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
         <button class="clear-btn" id="clearBtn" aria-label="クリア">×</button>
       </div>
       <div class="results" id="results"></div>
-      <div class="notfound" id="notFound">該当する機種がDBにありません。下のフォームに手入力すれば、そのままプライス用テキストが作れます。<br><a id="nfKakaku" href="#" target="_blank" rel="noopener">価格.comでこの機種を調べる ↗</a></div>
+      <div class="notfound" id="notFound">該当する機種がDBにありません。STEP 1の「＋ 機種を追加する」ボタンから追加するか、下のフォームに手入力すれば、そのままプライス用テキストが作れます。<br><a id="nfKakaku" href="#" target="_blank" rel="noopener">価格.comでこの機種を調べる ↗</a></div>
       <div class="quick">
         <p>よく使う機種</p>
         <div class="chips" id="quickChips"></div>
+      </div>
+    </div>
+
+    <div class="add-modal-backdrop" id="addModelModal" hidden>
+      <div class="add-model add-modal" role="dialog" aria-modal="true" aria-labelledby="addModelTitle">
+      <div class="add-modal-head"><h3 id="addModelTitle">＋ 自分で機種を追加する</h3><button class="add-modal-close" id="closeAddModelBtn" type="button">× 閉じる</button></div>
+      <p class="a-note" style="margin-top:0">コード不要・このパソコンに保存されます。入力して「この機種を追加して選ぶ」を押すと、そのまま選んだ状態になります。</p>
+      <p class="a-note">DBにないスマホは、ここにスペックを入力するだけで追加できます。追加した機種は<b>このブラウザに保存され、次回開いても検索・プルダウン・メーカーのボタンから選べます</b>。スペックは価格.com・メーカー公式などで確認できた内容だけを入れてください（分からない項目は空欄でも追加できます）。</p>
+      <p class="a-error" id="aError"></p>
+      <div class="field">
+        <label for="aType">種類</label>
+        <select id="aType"><option value="android">Android</option><option value="ios">iPhone (iOS)</option></select>
+      </div>
+      <div class="field">
+        <label for="aName">機種名 <span>（必須・例：Galaxy S26 / iPhone 18 / Xperia 10 VII）</span></label>
+        <input id="aName" type="text" placeholder="例：Galaxy S26" autocomplete="off">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="aYear">発売年</label>
+          <input id="aYear" type="number" min="2010" max="2035" inputmode="numeric" placeholder="例：2026">
+        </div>
+        <div class="field">
+          <label for="aOs">OSバージョン <span>（発売時・例：16）</span></label>
+          <input id="aOs" type="text" inputmode="decimal" placeholder="例：16" autocomplete="off">
+        </div>
+      </div>
+      <div class="field">
+        <label for="aCpu">CPU / SoC <span>（例：Snapdragon 8 Elite）</span></label>
+        <input id="aCpu" type="text" placeholder="例：Snapdragon 8 Elite" autocomplete="off">
+      </div>
+      <div class="field" id="aRamWrap">
+        <label for="aRam">メモリ (RAM) <span>— Androidのみ</span></label>
+        <select id="aRam">
+          <option value="">— 選択 —</option>
+          <option>2GB</option><option>3GB</option><option>4GB</option><option>6GB</option><option>8GB</option>
+          <option>12GB</option><option>16GB</option><option>18GB</option><option>24GB</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>容量 (ストレージ) <span>— ある容量をすべて選んでください（必須）</span></label>
+        <div class="a-storage-grid" id="aStorageGrid">
+          <label><input type="checkbox" class="a-storage" value="32GB">32GB</label>
+          <label><input type="checkbox" class="a-storage" value="64GB">64GB</label>
+          <label><input type="checkbox" class="a-storage" value="128GB" checked>128GB</label>
+          <label><input type="checkbox" class="a-storage" value="256GB">256GB</label>
+          <label><input type="checkbox" class="a-storage" value="512GB">512GB</label>
+          <label><input type="checkbox" class="a-storage" value="1TB">1TB</label>
+          <label><input type="checkbox" class="a-storage" value="2TB">2TB</label>
+        </div>
+        <input id="aStorageCustom" type="text" placeholder="その他の容量（カンマ区切り・例：3TB）" style="margin-top:8px;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink);font-weight:600" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="aKw">検索用の型番・キーワード <span>（任意・例：SC-51F スナドラ 型番）</span></label>
+        <input id="aKw" type="text" placeholder="例：SC-51F" autocomplete="off">
+      </div>
+      <button class="btn btn-primary" id="aAddBtn" type="button" style="width:100%">この機種を追加して選ぶ</button>
+      <div class="custom-list" id="customListWrap" style="display:none">
+        <h4>追加した機種（このパソコンに保存中） <span id="customCount"></span></h4>
+        <div id="customList"></div>
+        <p class="a-note" style="margin-top:8px"><b>全店舗で使えるようにするには：</b>下の「models.json を書き出す」でファイルを保存し、GitHubのリポジトリに同じ名前でアップロード（上書き）してください。ページがそのファイルを読み込んで、全店舗のプルダウン・検索にも出るようになります。逆に、他の人が作った <code>models.json</code> は「読み込む」からこのパソコンにも取り込めます。</p>
+        <div class="a-actions">
+          <button class="dl-btn" id="aExportBtn" type="button">⬇ models.json を書き出す</button>
+          <button class="dl-btn" id="aCopyBtn" type="button">📋 JSONをコピー</button>
+          <label class="dl-btn" for="aImportFile" style="display:flex;align-items:center;justify-content:center;cursor:pointer">⬆ models.json を読み込む</label>
+          <input id="aImportFile" type="file" accept=".json,application/json" style="display:none">
+        </div>
+      </div>
       </div>
     </div>
   </section>
@@ -500,7 +606,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
     </div>
   </div>
 
-  <footer><span id="footerUpdated" style="font-weight:700">価格データ最終更新日：2026年12月5日（内蔵スナップショット）</span><br>収録機種はすべて日本国内で販売されたモデルです。スペックは価格.com・メーカー公式・キャリア公式・Wikipedia等で確認した内容のみを登録し、確認できない機種は収録していません（海外専売モデルは削除済み）。載っていない機種は手入力で作成でき、プレビュー下のリンクから価格.comで相場・スペックも確認できます。</footer>
+  <footer><span id="footerUpdated" style="font-weight:700">価格データ最終更新日：2026年12月5日（内蔵スナップショット）</span><br>収録機種はすべて日本国内で販売されたモデルです。スペックは価格.com・メーカー公式・キャリア公式・Wikipedia等で確認した内容のみを登録し、確認できない機種は収録していません（海外専売モデルは削除済み）。載っていない機種は、STEP 1の「＋ 機種を追加する」ボタンから入力するだけでDBに追加でき、このブラウザに保存されて次回も選べます（書き出した models.json をGitHubに上げれば全店舗でも使えます）。手入力だけでもプライスは作成でき、プレビュー下のリンクから価格.comで相場・スペックも確認できます。</footer>
 </div>
 <div class="toast" id="toast">コピーしました ✓</div>
 
@@ -1034,6 +1140,54 @@ var DB = [
 
 ];
 
+// ===== 自分で追加した機種（models.json共有分＋このブラウザ保存分） =====
+// 優先順位: 内蔵DB < models.json（全店舗共有） < このブラウザで追加した分（最新が勝つ）
+var BUILTIN_MAP = {};
+DB.forEach(function(d){ BUILTIN_MAP[d.name] = JSON.parse(JSON.stringify(d)); });
+var SHARED_MODELS = [];   // models.json から読んだ分
+var SHARED_MAP = {};
+var CUSTOM_MODELS = [];   // このブラウザで追加した分（localStorage保存）
+var CUSTOM_KEY = "hardoff_custom_models_v1";
+function normalizeModel(raw){
+  if(!raw || !String(raw.name||"").trim()) return null;
+  var storages = [];
+  (Array.isArray(raw.storages)?raw.storages:[]).forEach(function(s){
+    s = String(s||"").trim().toUpperCase().replace(/\s+/g,"");
+    if(/^\d+$/.test(s)) s = s + "GB";
+    if(s && storages.indexOf(s)===-1) storages.push(s);
+  });
+  if(!storages.length) storages = ["128GB"];
+  var y = parseInt(raw.year,10);
+  return {
+    name: String(raw.name).trim(),
+    year: (y>=2010 && y<=2035) ? y : "",
+    type: raw.type==="ios" ? "ios" : "android",
+    os: String(raw.os==null?"":raw.os).trim(),
+    cpu: String(raw.cpu||"").trim(),
+    ram: raw.type==="ios" ? "" : String(raw.ram||"").trim(),
+    storages: storages,
+    kw: String(raw.kw||"").trim() || String(raw.name).trim().toLowerCase()
+  };
+}
+function upsertDB(item){
+  for(var i=0;i<DB.length;i++){ if(DB[i].name===item.name){ DB[i]=item; return "updated"; } }
+  DB.push(item); return "added";
+}
+function saveCustomModels(){
+  try{ localStorage.setItem(CUSTOM_KEY, JSON.stringify(CUSTOM_MODELS)); }catch(e){}
+}
+(function loadCustomModels(){
+  var arr = [];
+  try{ arr = JSON.parse(localStorage.getItem(CUSTOM_KEY)||"[]"); }catch(e){ arr = []; }
+  if(!Array.isArray(arr)) arr = [];
+  arr.forEach(function(raw){
+    var item = normalizeModel(raw);
+    if(!item) return;
+    CUSTOM_MODELS.push(item);
+    upsertDB(item);
+  });
+})();
+
 var state = { type:"android", storage:"", history:[] };
 var $ = function(id){ return document.getElementById(id); };
 
@@ -1434,7 +1588,7 @@ function drawQr(){
   var seed=$("fProductNo").value.trim();
   if(!seed){ cv.style.display="none"; return; }
   cv.style.display="block";
-  var ctx=cv.getContext("2d");
+  var ctx=cv.getContext("2d"); if(!ctx) return;
   var N=25, W=cv.width, s=W/N;
   ctx.fillStyle="#ffffff"; ctx.fillRect(0,0,W,W);
   var x=0; for(var i=0;i<seed.length;i++){ x=((x*31)+seed.charCodeAt(i))>>>0; }
@@ -1498,6 +1652,182 @@ $("copyMain").addEventListener("click",function(){ copyText(buildTexts().one); }
 
 var toastTimer=null;
 function toast(msg){ var el=$("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.classList.remove("show"); },2200); }
+
+// ===== 機種追加フォーム（コード不要） =====
+function refreshPickersAfterAdd(){
+  // iPhoneシリーズのボタンを作り直す
+  var wrap = $("iphoneSeriesChips"); wrap.innerHTML = "";
+  // 内蔵リストに無い新しいシリーズ（例：将来の iPhone 19）も、DBにあればボタンを自動で出す
+  var seriesList = IPHONE_SERIES.slice();
+  var extras = [];
+  DB.forEach(function(d){ if(d.type!=="ios") return; var s = iphoneSeriesOf(d); if(seriesList.indexOf(s)===-1 && extras.indexOf(s)===-1) extras.push(s); });
+  extras.sort(function(a,b){ return (parseInt(b,10)||0) - (parseInt(a,10)||0); });
+  seriesList = extras.concat(seriesList);
+  seriesList.forEach(function(s){
+    var items = DB.filter(function(d){ return d.type==="ios" && iphoneSeriesOf(d)===s; });
+    if(!items.length) return;
+    var b = document.createElement("button"); b.className = "chip"; b.setAttribute("data-series", s);
+    b.textContent = s==="X" ? "iPhone X" : s==="SE" ? "iPhone SE" : "iPhone " + s;
+    b.addEventListener("click", function(){ setType("ios"); setIphoneSeries(s); $("iphoneSelect").focus(); });
+    wrap.appendChild(b);
+  });
+  setIphoneSeries(currentIphoneSeries);
+  // Androidメーカーのボタンを作り直す
+  var mwrap = $("makerChips"); mwrap.innerHTML = "";
+  MAKER_ORDER.forEach(function(m){
+    var items = DB.filter(function(d){ return d.type==="android" && makerOf(d)===m; });
+    if(!items.length) return;
+    var b = document.createElement("button"); b.className = "chip"; b.setAttribute("data-maker", m);
+    b.textContent = m + "（" + items.length + "）";
+    b.addEventListener("click", function(){ setType("android"); setMaker(m); });
+    mwrap.appendChild(b);
+  });
+  if(currentMaker){
+    var keep = currentMaker; currentMaker = "";
+    var sel = $("makerSelect"); sel.style.display = "none"; sel.innerHTML = "";
+    setMaker(keep);
+  }
+  $("dbCount").textContent = "収録 " + DB.length + "機種";
+}
+function renderCustomList(){
+  var wrap = $("customListWrap"), list = $("customList");
+  var sharedNote = SHARED_MODELS.length ? "／ models.json共有分 " + SHARED_MODELS.length + "件（この画面からは消せません）" : "";
+  if(!CUSTOM_MODELS.length && !SHARED_MODELS.length){ wrap.style.display = "none"; return; }
+  wrap.style.display = "block";
+  $("customCount").textContent = "— このパソコン分 " + CUSTOM_MODELS.length + "件" + sharedNote;
+  list.innerHTML = "";
+  CUSTOM_MODELS.forEach(function(item){
+    var d = document.createElement("div"); d.className = "custom-item";
+    var info = document.createElement("span");
+    var b = document.createElement("b"); b.textContent = item.name; info.appendChild(b);
+    var sm = document.createElement("small");
+    sm.textContent = (item.type==="ios" ? "iPhone / iOS " : "Android ") + (item.os||"―") + " ・ " + (item.cpu||"CPU未入力") + (item.ram ? " ・ " + item.ram : "") + " ・ " + item.storages.join(" / ") + (item.year ? " ・ " + item.year + "年" : "");
+    info.appendChild(sm);
+    var del = document.createElement("button"); del.type = "button"; del.textContent = "削除";
+    del.addEventListener("click", function(){ removeCustomModel(item.name); });
+    var pick = document.createElement("button"); pick.type = "button"; pick.textContent = "選ぶ";
+    pick.addEventListener("click", function(){ selectModel(item); var m=document.getElementById("addModelModal"); if(m) m.hidden=true; document.body.classList.remove("modal-open"); });
+    var btns = document.createElement("span"); btns.style.display = "flex"; btns.style.gap = "6px";
+    btns.appendChild(pick); btns.appendChild(del);
+    d.appendChild(info); d.appendChild(btns); list.appendChild(d);
+  });
+}
+function removeCustomModel(name){
+  CUSTOM_MODELS = CUSTOM_MODELS.filter(function(d){ return d.name!==name; });
+  saveCustomModels();
+  // DB側: 共有分→内蔵分の順で元に戻し、どちらにも無ければDBから消す
+  var restore = SHARED_MAP[name] || BUILTIN_MAP[name] || null;
+  for(var i=DB.length-1;i>=0;i--){
+    if(DB[i].name===name){ if(restore) DB[i]=JSON.parse(JSON.stringify(restore)); else DB.splice(i,1); }
+  }
+  refreshPickersAfterAdd(); renderCustomList();
+  toast(name + " を追加分から削除しました");
+}
+function mergedExportModels(){
+  var out = [], seen = {};
+  SHARED_MODELS.concat(CUSTOM_MODELS).forEach(function(item){
+    var clean = normalizeModel(item); if(!clean) return;
+    if(seen[clean.name]){ out[seen[clean.name]] = clean; } else { seen[clean.name] = out.length; out.push(clean); }
+  });
+  return out;
+}
+function exportModelsJsonText(){
+  return JSON.stringify({note:"スマホスペック・プライス作成ツール用 追加機種データ。index.html と同じ場所に models.json という名前で置く（GitHubにアップロードする）と、全店舗のページに読み込まれます。内蔵DBと同じ機種名は、こちらの内容で上書きされます。", models: mergedExportModels()}, null, 2) + "\n";
+}
+function applyModelList(list, source){
+  var n = 0;
+  (list||[]).forEach(function(raw){
+    var item = normalizeModel(raw); if(!item) return;
+    if(source==="shared"){ SHARED_MAP[item.name]=item; var ex=-1; for(var i=0;i<SHARED_MODELS.length;i++) if(SHARED_MODELS[i].name===item.name) ex=i; if(ex>=0) SHARED_MODELS[ex]=item; else SHARED_MODELS.push(item); }
+    if(source==="import"){
+      var ex2=-1; for(var j=0;j<CUSTOM_MODELS.length;j++) if(CUSTOM_MODELS[j].name===item.name) ex2=j;
+      if(ex2>=0) CUSTOM_MODELS[ex2]=item; else CUSTOM_MODELS.push(item);
+    }
+    upsertDB(item); n++;
+  });
+  return n;
+}
+function loadSharedModels(){
+  if(!window.fetch) return;
+  fetch("models.json", {cache:"no-store"}).then(function(r){ if(!r.ok) throw new Error("models.json "+r.status); return r.json(); })
+  .then(function(data){
+    var list = Array.isArray(data) ? data : (data && data.models) || [];
+    // 共有分を入れたあと、このパソコンの追加分（最新）をもう一度上書きする
+    var n = applyModelList(list, "shared");
+    CUSTOM_MODELS.forEach(function(item){ upsertDB(item); });
+    if(n){ refreshPickersAfterAdd(); }
+    renderCustomList();
+    if(n) toast("共有の追加機種 models.json から " + n + "件を読み込みました");
+  }).catch(function(){ refreshPickersAfterAdd(); renderCustomList(); });
+}
+(function initAddModel(){
+  var modal = $("addModelModal");
+  function openAddModel(){ modal.hidden = false; document.body.classList.add("modal-open"); setTimeout(function(){ var n=$("aName"); if(n) n.focus(); }, 30); }
+  function closeAddModel(){ modal.hidden = true; document.body.classList.remove("modal-open"); }
+  window.openAddModel = openAddModel; window.closeAddModel = closeAddModel;
+  $("openAddModelBtn").addEventListener("click", openAddModel);
+  $("closeAddModelBtn").addEventListener("click", closeAddModel);
+  modal.addEventListener("click", function(e){ if(e.target===modal) closeAddModel(); });
+  document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !modal.hidden) closeAddModel(); });
+  var typeSel = $("aType");
+  function syncRam(){ $("aRamWrap").style.display = typeSel.value==="ios" ? "none" : "block"; }
+  typeSel.addEventListener("change", syncRam); syncRam();
+  $("aAddBtn").addEventListener("click", function(){
+    var err = $("aError"); err.classList.remove("show"); err.textContent = "";
+    var storages = [];
+    var boxes = document.querySelectorAll(".a-storage");
+    for(var i=0;i<boxes.length;i++) if(boxes[i].checked) storages.push(boxes[i].value);
+    $("aStorageCustom").value.split(/[,、\s]+/).forEach(function(s){ if(s.trim()) storages.push(s.trim()); });
+    var item = normalizeModel({
+      name: $("aName").value, type: typeSel.value, year: $("aYear").value,
+      os: $("aOs").value, cpu: $("aCpu").value, ram: $("aRam").value,
+      storages: storages, kw: $("aKw").value
+    });
+    if(!$("aName").value.trim()){
+      err.textContent = "機種名を入力してください。"; err.classList.add("show"); $("aName").focus(); return;
+    }
+    if(!storages.length){
+      err.textContent = "容量を1つ以上選んでください（その他の容量への入力でもOKです）。"; err.classList.add("show"); return;
+    }
+    var isBuiltinOrShared = !!BUILTIN_MAP[item.name] || !!SHARED_MAP[item.name];
+    var isCustom = CUSTOM_MODELS.some(function(d){ return d.name===item.name; });
+    if(isBuiltinOrShared && !isCustom){
+      if(!window.confirm("「" + item.name + "」はすでに収録されています。このパソコン用の内容で上書きして追加しますか？（書き出して共有すると全店舗でも上書きされます）")) return;
+    }
+    var ex=-1; for(var k=0;k<CUSTOM_MODELS.length;k++) if(CUSTOM_MODELS[k].name===item.name) ex=k;
+    if(ex>=0) CUSTOM_MODELS[ex]=item; else CUSTOM_MODELS.push(item);
+    saveCustomModels();
+    upsertDB(item);
+    refreshPickersAfterAdd(); renderCustomList();
+    selectModel(item);
+    toast(item.name + " を追加しました（このブラウザに保存済み）"); closeAddModel();
+  });
+  $("aExportBtn").addEventListener("click", function(){
+    var blob = new Blob([exportModelsJsonText()], {type:"application/json"});
+    var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "models.json";
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+    toast("models.json を書き出しました。GitHubに同じ名前でアップロードすると全店舗に共有されます");
+  });
+  $("aCopyBtn").addEventListener("click", function(){
+    var text = exportModelsJsonText();
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(function(){ toast("models.json の内容をコピーしました"); }).catch(function(){ toast("コピーできませんでした。書き出しを使ってください"); }); }
+    else toast("このブラウザではコピーできません。書き出しを使ってください");
+  });
+  $("aImportFile").addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0]; if(!f) return;
+    f.text().then(function(text){
+      var data; try{ data = JSON.parse(text); }catch(err){ toast("JSONとして読めませんでした。models.json を選んでください"); return; }
+      var list = Array.isArray(data) ? data : (data && data.models) || [];
+      var n = applyModelList(list, "import");
+      saveCustomModels(); refreshPickersAfterAdd(); renderCustomList();
+      toast(n ? (n + "件の機種を読み込みました（このブラウザに保存済み）") : "追加できる機種が入っていませんでした");
+    }).catch(function(){ toast("ファイルを読み込めませんでした"); });
+    e.target.value = "";
+  });
+  renderCustomList();
+  loadSharedModels();
+})();
 
 // init — 初期表示は実物カードの記入例（iPhone 15 Pro）
 renderStorageChips(["64GB","128GB","256GB","512GB","1TB"],"256GB");
