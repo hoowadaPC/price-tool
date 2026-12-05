@@ -130,6 +130,9 @@ summary{font-weight:800;font-size:13px;cursor:pointer;min-height:36px;display:fl
 #hoYear{font-size:2.85cqw;font-weight:700}
 .ho-spec{padding:1cqw .3cqw .7cqw;font-size:2.08cqw;line-height:1.5;font-weight:500;color:#1c1c1c;display:flex;gap:1.4cqw;align-items:center;flex-wrap:nowrap;flex-shrink:0}
 .ho-spec>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ho-spec.two-line>span{white-space:pre-line;overflow:visible;text-overflow:clip;line-height:1.5}
+.cat-seg button{padding:11px 8px;font-size:16px}
+textarea.out{width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--surface2);color:var(--ink);padding:10px 12px;font-family:"IBM Plex Mono","Noto Sans JP",monospace;font-size:12.5px;line-height:1.55;resize:none}
 .ho-spec.empty{color:#a3a3a3}
 #hoQr{width:6.4cqw;height:6.4cqw;flex-shrink:0;display:none}
 .ho-memo{display:flex;align-items:center;gap:1.2cqw;border-top:.3cqw solid var(--ho-red);border-bottom:.3cqw solid var(--ho-red);padding:.6cqw 0;min-width:0;flex-shrink:0}
@@ -186,6 +189,17 @@ input.out{width:100%;border:1.5px solid var(--line);border-radius:12px;backgroun
 .link-grid a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:8px 6px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:800;text-decoration:none;text-align:center;line-height:1.3}
 .link-grid a:hover,.link-grid a:active{border-color:var(--blue);color:var(--blue)}
 .market-empty{font-size:13px;font-weight:600;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:10px;padding:10px 12px;line-height:1.6}
+.copy-split{display:flex;gap:8px;margin-top:10px}
+.copy-split .btn{flex:1;font-size:15px;min-height:56px}
+.live-box{border:1.5px solid var(--blue);background:var(--surface);border-radius:10px;padding:10px 12px;margin:0 0 10px}
+.live-head{font-size:12px;font-weight:900;letter-spacing:.04em;color:var(--blue);margin-bottom:6px}
+.live-loading{font-size:13px;font-weight:700;color:var(--muted);margin:4px 0;line-height:1.6}
+.live-loading::before{content:"⏳ "}
+.live-err{font-size:13px;font-weight:600;color:var(--muted);margin:4px 0;line-height:1.6}
+.live-meta{font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
+.live-retry{margin-top:8px;min-height:40px;padding:0 16px;border-radius:9px;border:1.5px solid var(--blue);background:var(--surface);color:var(--blue);font-weight:900;font-size:13px;cursor:pointer}
+.live-retry:active{transform:scale(.98)}
+.snap a.live-shop-link{color:var(--blue);font-weight:800;text-decoration:none}
 /* add-model (自分で機種を追加) */
 .add-model{margin-top:12px;border-top:1px dashed var(--line);padding-top:4px}
 .add-model summary{color:var(--blue)}
@@ -373,6 +387,11 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
     <div class="search-label"><span>STEP 1 — 機種を選ぶ</span><span id="dbCount"></span></div>
     <p class="picker-hint">DBにない機種の追加は、画面右上の<strong>「⚙ 設定」</strong>から管理者コードを入力した人だけが行えます（勝手な追加を防ぐため）。</p>
     <div class="notfound" id="catalogError" role="alert"><strong>端末リスト（models.json）が読み込めませんでした。</strong><br>機種データは、プログラム（index.html）とは別のファイル <code>models.json</code> に入っています。GitHub Pagesの公開URLから開くか、下のボタンで同じ場所にある <code>models.json</code> を選んでください。（このパソコンで追加した機種は、リストが無くても残っています）<br><label class="dl-btn" for="catalogFile" style="display:inline-flex;margin-top:8px;cursor:pointer">⬆ models.json を選択して読み込む</label><input id="catalogFile" type="file" accept=".json,application/json" style="display:none"></div>
+    <div class="seg cat-seg" style="margin:10px 0 6px" role="tablist" aria-label="スマホとタブレットの切り替え">
+      <button id="catPhone" class="active" type="button">📱 スマホ</button>
+      <button id="catTablet" type="button">🖥 タブレット</button>
+    </div>
+    <p class="picker-hint" style="margin:0 0 4px">タブレットは「タブレット」ボタンに切り替えると、iPad／Androidタブレットだけが選べます。スペックはタブレット用の2行表記になります。</p>
     <div class="seg" style="margin:10px 0 12px" role="tablist" aria-label="機種の選び方">
       <button id="tabIos" class="active">iPhone（プルダウン）</button>
       <button id="tabAndroid">Android（メーカー／型番）</button>
@@ -394,7 +413,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
       </div>
       <div class="results" id="results"></div>
       <div class="notfound" id="notFound">該当する機種がDBにありません。追加は画面右上の「⚙ 設定」から管理者コードを入力して行うか、下のフォームに手入力すれば、そのままプライス用テキストが作れます。<br><a id="nfKakaku" href="#" target="_blank" rel="noopener">価格.comでこの機種を調べる ↗</a></div>
-      <div class="quick">
+      <div class="quick" id="quickWrap">
         <p>よく使う機種</p>
         <div class="chips" id="quickChips"></div>
       </div>
@@ -434,9 +453,15 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
       <p class="a-note" style="margin-top:0">コード不要・このパソコンに保存されます。入力して「この機種を追加して選ぶ」を押すと、そのまま選んだ状態になります。</p>
       <p class="a-note">DBにないスマホは、ここにスペックを入力するだけで追加できます。追加した機種は<b>このブラウザに保存され、次回開いても検索・プルダウン・メーカーのボタンから選べます</b>。スペックは価格.com・メーカー公式などで確認できた内容だけを入れてください（分からない項目は空欄でも追加できます）。</p>
       <p class="a-error" id="aError"></p>
-      <div class="field">
-        <label for="aType">種類</label>
-        <select id="aType"><option value="android">Android</option><option value="ios">iPhone (iOS)</option></select>
+      <div class="field-row">
+        <div class="field">
+          <label for="aCategory">スマホ／タブレット</label>
+          <select id="aCategory"><option value="phone">スマホ</option><option value="tablet">タブレット</option></select>
+        </div>
+        <div class="field">
+          <label for="aType">種類</label>
+          <select id="aType"><option value="android">Androidスマホ</option><option value="ios">iPhone (iOS)</option></select>
+        </div>
       </div>
       <div class="field">
         <label for="aName">機種名 <span>（必須・例：Galaxy S26 / iPhone 18 / Xperia 10 VII）</span></label>
@@ -457,7 +482,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
         <input id="aCpu" type="text" placeholder="例：Snapdragon 8 Elite" autocomplete="off">
       </div>
       <div class="field" id="aRamWrap">
-        <label for="aRam">メモリ (RAM) <span>— Androidのみ</span></label>
+        <label for="aRam">メモリ (RAM) <span>— iPhone以外（Android／iPad）</span></label>
         <select id="aRam">
           <option value="">— 選択 —</option>
           <option>2GB</option><option>3GB</option><option>4GB</option><option>6GB</option><option>8GB</option>
@@ -476,6 +501,22 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
           <label><input type="checkbox" class="a-storage" value="2TB">2TB</label>
         </div>
         <input id="aStorageCustom" type="text" placeholder="その他の容量（カンマ区切り・例：3TB）" style="margin-top:8px;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink);font-weight:600" autocomplete="off">
+      </div>
+      <div id="aTabletFields" style="display:none">
+        <div class="field-row">
+          <div class="field">
+            <label for="aScreen">画面サイズ <span>（インチ・例：11）</span></label>
+            <input id="aScreen" type="text" inputmode="decimal" placeholder="例：11" autocomplete="off">
+          </div>
+          <div class="field">
+            <label for="aResolution">解像度 <span>（例：2360×1640）</span></label>
+            <input id="aResolution" type="text" placeholder="例：2360×1640" autocomplete="off">
+          </div>
+        </div>
+        <div class="field" id="aOsNameWrap" style="display:none">
+          <label for="aOsName">OSの種類 <span>（iPad用）</span></label>
+          <select id="aOsName"><option value="iPadOS">iPadOS</option><option value="iOS">iOS（古いモデル）</option></select>
+        </div>
       </div>
       <div class="field">
         <label for="aKw">検索用の型番・キーワード <span>（任意・例：SC-51F スナドラ 型番）</span></label>
@@ -533,6 +574,22 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
           <option>2GB</option><option>3GB</option><option>4GB</option><option>6GB</option><option>8GB</option>
           <option>12GB</option><option>16GB</option><option>18GB</option><option>24GB</option>
         </select>
+      </div>
+      <div class="field" id="osNameField" style="display:none">
+        <label for="fOsName">OSの種類 <span>— iPad用（古いモデルは iOS）</span></label>
+        <select id="fOsName"><option value="iPadOS">iPadOS</option><option value="iOS">iOS</option></select>
+      </div>
+      <div id="tabletFields" style="display:none">
+        <div class="field-row">
+          <div class="field">
+            <label for="fScreen">画面サイズ <span>（インチ）</span></label>
+            <input id="fScreen" type="text" inputmode="decimal" placeholder="例：11">
+          </div>
+          <div class="field">
+            <label for="fResolution">解像度</label>
+            <input id="fResolution" type="text" placeholder="例：2360×1640">
+          </div>
+        </div>
       </div>
       <div class="field">
         <label>容量 (ストレージ) <span>— 実機の容量を選んでください</span></label>
@@ -612,9 +669,11 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
       </div>
 
       <div class="output-box">
-        <label>プライス用テキスト（1行） <em>そのまま貼り付けOK</em></label>
+        <label><span id="outLabel">プライス用テキスト（1行）</span> <em>そのまま貼り付けOK</em></label>
         <input class="out" id="outOneLine" type="text" readonly>
+        <textarea class="out" id="outMulti" rows="2" readonly style="display:none"></textarea>
         <button class="btn btn-yellow copy-main" id="copyMain">📋 この1行をコピーする</button>
+        <div class="copy-split" id="copySplit" style="display:none"><button class="btn btn-yellow" id="copyLine1" type="button">📋 1行目をコピー</button><button class="btn btn-yellow" id="copyLine2" type="button">📋 2行目をコピー</button></div>
       </div>
 
       <a id="kakakuLink" class="btn btn-ghost kakaku-btn" href="#" target="_blank" rel="noopener" style="display:none">価格.comで相場・スペックを確認 ↗</a>
@@ -633,7 +692,9 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
       <p class="mq" id="marketQuery"></p>
       <p class="mq" id="pricesUpdated" style="font-weight:700"></p>
       <p class="market-note" id="priceUpdatedLine" style="display:none;margin:0 0 10px"></p>
+      <div id="livePriceBox"></div>
       <div id="marketSnapshot"></div>
+      <p class="market-note" id="pricesFetchStatus" style="margin-top:8px"></p>
       <div class="market-links">
         <h4>中古相場・販売価格を各サイトで見る</h4>
         <div class="link-grid" id="marketLinksSale"></div>
@@ -674,15 +735,21 @@ function normalizeModel(raw){
   });
   if(!storages.length) storages = ["128GB"];
   var y = parseInt(raw.year,10);
+  var cat = raw.category==="tablet" ? "tablet" : "phone";
+  var isIos = raw.type==="ios";
   return {
     name: String(raw.name).trim(),
     year: (y>=2010 && y<=2035) ? y : "",
-    type: raw.type==="ios" ? "ios" : "android",
+    type: isIos ? "ios" : "android",
     os: String(raw.os==null?"":raw.os).trim(),
     cpu: String(raw.cpu||"").trim(),
-    ram: raw.type==="ios" ? "" : String(raw.ram||"").trim(),
+    ram: (isIos && cat!=="tablet") ? "" : String(raw.ram||"").trim(),
     storages: storages,
-    kw: String(raw.kw||"").trim() || String(raw.name).trim().toLowerCase()
+    kw: String(raw.kw||"").trim() || String(raw.name).trim().toLowerCase(),
+    category: cat,
+    screen: String(raw.screen==null?"":raw.screen).trim(),
+    resolution: String(raw.resolution||"").trim(),
+    osName: String(raw.osName||"").trim()
   };
 }
 function upsertDB(item){
@@ -704,7 +771,9 @@ function saveCustomModels(){
   });
 })();
 
-var state = { type:"android", storage:"", history:[] };
+var state = { type:"android", category:"phone", storage:"", history:[] };
+function catOf(d){ return d && d.category==="tablet" ? "tablet" : "phone"; }
+function isCurrentCat(d){ return catOf(d)===state.category; }
 var $ = function(id){ return document.getElementById(id); };
 
 $("dbCount").textContent = "端末リスト（models.json）読み込み中…";
@@ -722,13 +791,58 @@ function iphoneSeriesOf(d){
 }
 var IPHONE_SERIES=["18","17","16","15","14","13","12","11","X","8","7","6","5","4","SE"];
 var currentIphoneSeries="15";
+function ipadGroupOf(d){
+  var n=d.name;
+  if(n.indexOf("mini")>-1) return "mini";
+  if(n.indexOf("Pro")>-1) return "Pro";
+  if(n.indexOf("Air")>-1) return "Air";
+  return "iPad";
+}
+var IPAD_GROUPS=["Pro","Air","iPad","mini"];
+function iosGroupOf(d){ return state.category==="tablet" ? ipadGroupOf(d) : iphoneSeriesOf(d); }
+function iosGroupList(){ return state.category==="tablet" ? IPAD_GROUPS : IPHONE_SERIES; }
+function iosGroupLabel(s){
+  if(state.category==="tablet") return s==="iPad" ? "iPad（無印）" : "iPad "+s;
+  return s==="X" ? "iPhone X" : s==="SE" ? "iPhone SE" : "iPhone "+s;
+}
+function buildIosChips(){
+  var wrap=$("iphoneSeriesChips"); if(!wrap) return; wrap.innerHTML="";
+  var list=iosGroupList().slice();
+  if(state.category!=="tablet"){
+    var extras=[];
+    DB.forEach(function(d){ if(d.type!=="ios" || !isCurrentCat(d)) return; var s=iphoneSeriesOf(d); if(list.indexOf(s)===-1 && extras.indexOf(s)===-1) extras.push(s); });
+    extras.sort(function(a,b){ return (parseInt(b,10)||0)-(parseInt(a,10)||0); });
+    list=extras.concat(list);
+  }
+  list.forEach(function(s){
+    var items=DB.filter(function(d){ return d.type==="ios" && isCurrentCat(d) && iosGroupOf(d)===s; });
+    if(!items.length) return;
+    var b=document.createElement("button"); b.className="chip"; b.setAttribute("data-series",s);
+    b.textContent=iosGroupLabel(s);
+    b.classList.toggle("active", s===currentIphoneSeries);
+    b.addEventListener("click",function(){ setType("ios"); setIphoneSeries(s); $("iphoneSelect").focus(); });
+    wrap.appendChild(b);
+  });
+}
+function buildMakerChips(){
+  var wrap=$("makerChips"); if(!wrap) return; wrap.innerHTML="";
+  MAKER_ORDER.forEach(function(m){
+    var items=DB.filter(function(d){ return d.type==="android" && isCurrentCat(d) && makerOf(d)===m; });
+    if(!items.length) return;
+    var b=document.createElement("button"); b.className="chip"; b.setAttribute("data-maker",m);
+    b.textContent=m+"（"+items.length+"）";
+    b.classList.toggle("active", m===currentMaker);
+    b.addEventListener("click",function(){ setType("android"); setMaker(m); });
+    wrap.appendChild(b);
+  });
+}
 function setIphoneSeries(s){
   currentIphoneSeries=s;
   var chips=$("iphoneSeriesChips").children;
   for(var i=0;i<chips.length;i++) chips[i].classList.toggle("active", chips[i].getAttribute("data-series")===s);
   var sel=$("iphoneSelect"); sel.innerHTML="";
-  var ph=document.createElement("option"); ph.value=""; ph.textContent="— iPhone "+(s==="X"?"X":s==="SE"?"SE":s)+" シリーズの機種を選んでください —"; sel.appendChild(ph);
-  DB.filter(function(d){return d.type==="ios" && iphoneSeriesOf(d)===s;})
+  var ph=document.createElement("option"); ph.value=""; ph.textContent = state.category==="tablet" ? ("— iPad "+(s==="iPad"?"（無印）":s)+" の機種を選んでください —") : ("— iPhone "+(s==="X"?"X":s==="SE"?"SE":s)+" シリーズの機種を選んでください —"); sel.appendChild(ph);
+  DB.filter(function(d){return d.type==="ios" && isCurrentCat(d) && iosGroupOf(d)===s;})
     .sort(function(a,b){return (b.year||0)-(a.year||0);})
     .forEach(function(d){
       var o=document.createElement("option"); o.value=d.name; o.textContent=d.name+"（"+d.year+"年 ・ "+d.storages.join(" / ")+"）"; sel.appendChild(o);
@@ -736,15 +850,7 @@ function setIphoneSeries(s){
   var man=document.createElement("option"); man.value="__manual__"; man.textContent="リストにない機種（手入力する）"; sel.appendChild(man);
 }
 (function(){
-  var wrap=$("iphoneSeriesChips");
-  IPHONE_SERIES.forEach(function(s){
-    var items=DB.filter(function(d){return d.type==="ios" && iphoneSeriesOf(d)===s;});
-    if(!items.length) return;
-    var b=document.createElement("button"); b.className="chip"; b.setAttribute("data-series",s);
-    b.textContent = s==="X" ? "iPhone X" : s==="SE" ? "iPhone SE" : "iPhone "+s;
-    b.addEventListener("click",function(){ setType("ios"); setIphoneSeries(s); $("iphoneSelect").focus(); });
-    wrap.appendChild(b);
-  });
+  buildIosChips();
   setIphoneSeries(currentIphoneSeries);
   $("iphoneSelect").addEventListener("change",function(){
     var sel=$("iphoneSelect");
@@ -775,10 +881,12 @@ function makerOf(d){
   if(s.indexOf("rakuten")>-1||s.indexOf("楽天")>-1) return "楽天モバイル";
   if(s.indexOf("sharp")>-1) return "シャープ（AQUOS）";
   if(s.indexOf("kyocera")>-1||s.indexOf("京セラ")>-1||s.indexOf("digno")>-1||s.indexOf("torque")>-1||s.indexOf("basio")>-1) return "京セラ";
+  if(s.indexOf("lenovo")>-1) return "Lenovo";
+  if(s.indexOf("lavie")>-1||s.indexOf("nec")>-1) return "NEC（LAVIE）";
   if(s.indexOf("lg")>-1||s.indexOf("isai")>-1) return "LG";
   return "その他";
 }
-var MAKER_ORDER=["Samsung（Galaxy）","Google（Pixel）","ソニー（Xperia）","シャープ（AQUOS）","京セラ","FCNT（arrows）","Xiaomi","OPPO","Motorola","ASUS","REDMAGIC・nubia","HUAWEI","HTC","LG","ZTE","Nothing","楽天モバイル","Android One","その他"];
+var MAKER_ORDER=["Samsung（Galaxy）","Google（Pixel）","ソニー（Xperia）","シャープ（AQUOS）","京セラ","FCNT（arrows）","Xiaomi","OPPO","Motorola","ASUS","REDMAGIC・nubia","HUAWEI","HTC","LG","ZTE","Nothing","Lenovo","NEC（LAVIE）","楽天モバイル","Android One","その他"];
 var currentMaker="";
 function setMaker(m){
   currentMaker = currentMaker===m ? "" : m;
@@ -788,7 +896,7 @@ function setMaker(m){
   if(!currentMaker){ sel.style.display="none"; sel.innerHTML=""; return; }
   sel.innerHTML="";
   var ph=document.createElement("option"); ph.value=""; ph.textContent="— "+currentMaker+" の機種を選んでください —"; sel.appendChild(ph);
-  DB.filter(function(d){return d.type==="android" && makerOf(d)===currentMaker;})
+  DB.filter(function(d){return d.type==="android" && isCurrentCat(d) && makerOf(d)===currentMaker;})
     .sort(function(a,b){return (b.year||0)-(a.year||0) || (a.name<b.name?-1:1);})
     .forEach(function(d){
       var o=document.createElement("option"); o.value=d.name; o.textContent=d.name+"（"+d.year+"年 ・ "+d.storages.join(" / ")+"）"; sel.appendChild(o);
@@ -798,15 +906,7 @@ function setMaker(m){
   sel.focus();
 }
 (function(){
-  var wrap=$("makerChips");
-  MAKER_ORDER.forEach(function(m){
-    var items=DB.filter(function(d){return d.type==="android" && makerOf(d)===m;});
-    if(!items.length) return;
-    var b=document.createElement("button"); b.className="chip"; b.setAttribute("data-maker",m);
-    b.textContent=m+"（"+items.length+"）";
-    b.addEventListener("click",function(){ setType("android"); setMaker(m); });
-    wrap.appendChild(b);
-  });
+  buildMakerChips();
   $("makerSelect").addEventListener("change",function(){
     var sel=$("makerSelect");
     if(sel.value==="__manual__"){ $("searchInput").focus(); return; }
@@ -829,7 +929,7 @@ $("tabAndroid").addEventListener("click",function(){ setType("android"); });
 function renderOsOptions(selected){
   var sel=$("fOsVer");
   var cur = selected!=null && selected!=="" ? String(selected) : sel.value;
-  var vers = state.type==="ios" ? ["27","26","18","17","16","15","14","13","12","11","10","9","8","7","6","5","4"] : ["17","16","15","14","13","12","11","10","9","8.1","8","7.1","7","6","5.1","5","4.4"];
+  var vers = state.type==="ios" ? (state.category==="tablet" ? ["26","18","17","16","15","14","13","12","11","10","9","8"] : ["27","26","18","17","16","15","14","13","12","11","10","9","8","7","6","5","4"]) : ["17","16","15","14","13","12","11","10","9","8.1","8","7.1","7","6","5.1","5","4.4"];
   sel.innerHTML="";
   var ph=document.createElement("option"); ph.value=""; ph.textContent="— 選択 —"; sel.appendChild(ph);
   if(cur && vers.indexOf(cur)===-1){ var ex=document.createElement("option"); ex.value=cur; ex.textContent=cur; sel.appendChild(ex); }
@@ -863,7 +963,7 @@ quickNames.forEach(function(n){
 function normalize(s){ return (s||"").toLowerCase().replace(/[\s　]/g,""); }
 function searchDB(q){
   var nq = normalize(q); if(!nq) return [];
-  return DB.filter(function(d){ return normalize(d.name+" "+d.kw).indexOf(nq)>-1; }).slice(0,12);
+  return DB.filter(function(d){ return isCurrentCat(d) && normalize(d.name+" "+d.kw).indexOf(nq)>-1; }).slice(0,12);
 }
 function renderResults(list){
   var box=$("results"); box.innerHTML="";
@@ -871,8 +971,11 @@ function renderResults(list){
   $("notFound").classList.remove("show");
   list.forEach(function(item){
     var b=document.createElement("button"); b.className="result-item";
-    var spec = item.type==="ios" ? ("iOS "+item.os+" / "+item.cpu) : ("Android "+item.os+" / "+item.cpu+" / "+item.ram);
-    b.innerHTML="<span><strong></strong><small></small></span><span class='badge "+(item.type==="ios"?"ios":"and")+"'>"+(item.type==="ios"?"iPhone":"Android")+"</span>";
+    var isTab = catOf(item)==="tablet";
+    var osTxt = item.type==="ios" ? ((item.osName||(isTab?"iPadOS":"iOS"))+" "+item.os) : ("Android "+item.os);
+    var spec = osTxt+" / "+item.cpu+(item.ram?" / "+item.ram:"")+(isTab&&item.screen?" / "+item.screen+"インチ "+(item.resolution||""):"");
+    var badgeTxt = isTab ? (item.type==="ios"?"iPad":"タブレット") : (item.type==="ios"?"iPhone":"Android");
+    b.innerHTML="<span><strong></strong><small></small></span><span class='badge "+(item.type==="ios"?"ios":"and")+"'>"+badgeTxt+"</span>";
     b.querySelector("strong").textContent=item.name;
     b.querySelector("small").textContent=spec+(item.year ? " ・ "+item.year+"年発売" : "")+" ・ "+item.storages.join(" / ");
     b.addEventListener("click",function(){ selectModel(item); box.classList.remove("open"); });
@@ -892,70 +995,127 @@ function setType(t){
   state.type=t;
   $("segAndroid").classList.toggle("active", t==="android");
   $("segIos").classList.toggle("active", t==="ios");
-  $("ramField").style.display = t==="ios" ? "none":"block";
+  $("segIos").textContent = state.category==="tablet" ? "iPad" : "iPhone (iOS)";
+  $("segAndroid").textContent = state.category==="tablet" ? "Androidタブレット" : "Android";
+  $("ramField").style.display = (t==="ios" && state.category!=="tablet") ? "none":"block";
   $("battWrap").classList.toggle("show", t==="ios");
-  $("osLabel").textContent = t==="ios" ? "iOSバージョン" : "OSバージョン";
+  $("osLabel").textContent = t==="ios" ? (state.category==="tablet" ? "OSバージョン" : "iOSバージョン") : "OSバージョン";
+  var tf=$("tabletFields"); if(tf) tf.style.display = state.category==="tablet" ? "block":"none";
+  var onf=$("osNameField"); if(onf) onf.style.display = (state.category==="tablet" && t==="ios") ? "block":"none";
   setPicker(t);
   renderOsOptions();
   update();
 }
+function setCategory(c){
+  if(state.category===c && (c==="phone" || $("catTablet"))) { /* 初期化時もラベル類を揃えるため処理は続行 */ }
+  state.category=c;
+  var cp=$("catPhone"), ct=$("catTablet");
+  if(cp) cp.classList.toggle("active", c==="phone");
+  if(ct) ct.classList.toggle("active", c==="tablet");
+  $("tabIos").textContent = c==="tablet" ? "iPad（プルダウン）" : "iPhone（プルダウン）";
+  $("tabAndroid").textContent = c==="tablet" ? "Androidタブレット（メーカー／型番）" : "Android（メーカー／型番）";
+  $("searchInput").placeholder = c==="tablet" ? "型番・機種名を入力 例：Galaxy Tab S9 / iPad Pro / Pixel Tablet" : "型番・機種名を入力 例：Galaxy S24 / Pixel 8a / REDMAGIC 10 Pro / KYV32";
+  var qw=$("quickWrap"); if(qw) qw.style.display = c==="tablet" ? "none":"block";
+  currentMaker="";
+  var ms=$("makerSelect"); if(ms){ ms.style.display="none"; ms.innerHTML=""; }
+  currentIphoneSeries = c==="tablet" ? "Pro" : "15";
+  buildIosChips();
+  buildMakerChips();
+  setIphoneSeries(currentIphoneSeries);
+  $("searchInput").value=""; $("clearBtn").style.display="none"; $("results").classList.remove("open"); $("notFound").classList.remove("show");
+  setType(state.type);
+}
 $("segAndroid").addEventListener("click",function(){ setType("android"); });
 $("segIos").addEventListener("click",function(){ setType("ios"); });
+$("catPhone").addEventListener("click",function(){ setCategory("phone"); });
+$("catTablet").addEventListener("click",function(){ setCategory("tablet"); });
 
 function renderStorageChips(list, selected){
   var wrap=$("storageChips"); wrap.innerHTML="";
   var all = list && list.length ? list : ["32GB","64GB","128GB","256GB","512GB","1TB"];
   all.forEach(function(s){
     var b=document.createElement("button"); b.textContent=s; if(s===selected) b.className="active";
-    b.addEventListener("click",function(){ state.storage=s; $("fStorageCustom").value=""; renderStorageChips(all,s); update(); });
+    b.addEventListener("click",function(){ state.storage=s; $("fStorageCustom").value=""; renderStorageChips(all,s); update(); scheduleLiveFetch(false); });
     wrap.appendChild(b);
   });
 }
 function selectModel(item){
+  if(catOf(item)!==state.category) setCategory(catOf(item));
   setType(item.type);
   $("fModel").value=item.name;
   renderOsOptions(item.os);
   $("fYear").value=item.year ? String(item.year) : "";
   $("fCpu").value=item.cpu;
+  if($("fScreen")) $("fScreen").value=item.screen||"";
+  if($("fResolution")) $("fResolution").value=item.resolution||"";
+  if($("fOsName") && item.osName) $("fOsName").value=item.osName;
   $("fModelCode").value=modelCodeOf(item.name);
-  if(item.type==="ios"){ setIphoneSeries(iphoneSeriesOf(item)); $("iphoneSelect").value=item.name; }
-  if(item.ram) $("fRam").value=item.ram;
+  if(item.type==="ios"){ setIphoneSeries(iosGroupOf(item)); $("iphoneSelect").value=item.name; }
+  if(item.ram) $("fRam").value=item.ram; else if(state.category==="tablet") $("fRam").value="";
   state.storage=item.storages[0]||"";
   $("fStorageCustom").value="";
   renderStorageChips(item.storages, state.storage);
   update();
+  scheduleLiveFetch(false);
   toast(item.name+" のスペックをセットしました");
 }
 function setBatt(v){ $("fBatt").value=v; $("fBattRange").value=v; update(); }
 $("fBattRange").addEventListener("input",function(e){ $("fBatt").value=e.target.value; update(); });
 $("fBatt").addEventListener("input",function(e){ var v=Math.max(0,Math.min(100,parseInt(e.target.value)||0)); $("fBattRange").value=v; update(); });
 $("fStorageCustom").addEventListener("input",function(e){ if(e.target.value.trim()){ state.storage=e.target.value.trim(); renderStorageChips(null,""); /* keep custom */ var wrap=$("storageChips"); } update(); });
-["fModel","fCpu","fColor","fMemo","fPrice","fListPrice","fWarranty","fModelCode","fSerial","fProductNo"].forEach(function(id){ $(id).addEventListener("input",update); });
-["fRam","fSim","fOsVer","fYear"].forEach(function(id){ $(id).addEventListener("change",update); });
+$("fStorageCustom").addEventListener("change",function(){ scheduleLiveFetch(false); });
+["fModel","fCpu","fColor","fMemo","fPrice","fListPrice","fWarranty","fModelCode","fSerial","fProductNo","fScreen","fResolution"].forEach(function(id){ var el=$(id); if(el) el.addEventListener("input",update); });
+["fRam","fSim","fOsVer","fYear","fOsName"].forEach(function(id){ var el=$(id); if(el) el.addEventListener("change",update); });
 
 function getStorage(){ return $("fStorageCustom").value.trim() || state.storage || ""; }
 function buildTexts(){
   var model=$("fModel").value.trim(), os=$("fOsVer").value.trim(), cpu=$("fCpu").value.trim(), ram=$("fRam").value, storage=getStorage(), batt=$("fBatt").value.trim(), year=$("fYear").value;
   var sim=$("fSim").value;
-  var parts=[];
-  if(state.type==="ios"){
-    if(os) parts.push("OS：iOS "+os);
-    if(cpu) parts.push("CPU："+cpu);
-    if(storage) parts.push("容量："+storage);
-    if(batt) parts.push("バッテリー最大容量："+batt+"%");
+  var screen=$("fScreen") ? $("fScreen").value.trim() : "";
+  var resolution=$("fResolution") ? $("fResolution").value.trim() : "";
+  var osName=$("fOsName") ? $("fOsName").value : "";
+  var one="", lines=[];
+  if(state.category==="tablet"){
+    // タブレットは2行構成（店のプライスの書き方に合わせる）
+    var l1=[], l2=[];
+    if(cpu) l1.push("CPU:"+cpu);
+    if(ram) l1.push("メモリ:"+ram);
+    if(storage) l1.push("容量:"+storage);
+    if(state.type==="ios" && batt) l1.push("バッテリー最大容量:"+batt+"%");
+    if(os) l2.push("OS:"+(state.type==="ios" ? (osName||"iPadOS")+os : "Android"+os));
+    if(screen) l2.push("画面サイズ:"+screen+"インチ");
+    if(resolution) l2.push("解像度:"+resolution);
+    lines=[l1.join("　"), l2.join("　")].filter(function(s){ return s; });
+    one=lines.join("\n");
   }else{
-    if(os) parts.push("OS：Android "+os);
-    if(cpu) parts.push("CPU："+cpu);
-    if(ram) parts.push("メモリ："+ram);
-    if(storage) parts.push("容量："+storage);
+    var parts=[];
+    if(state.type==="ios"){
+      if(os) parts.push("OS：iOS "+os);
+      if(cpu) parts.push("CPU："+cpu);
+      if(storage) parts.push("容量："+storage);
+      if(batt) parts.push("バッテリー最大容量："+batt+"%");
+    }else{
+      if(os) parts.push("OS：Android "+os);
+      if(cpu) parts.push("CPU："+cpu);
+      if(ram) parts.push("メモリ："+ram);
+      if(storage) parts.push("容量："+storage);
+    }
+    one = parts.join("　");
+    lines=[one];
   }
-  // コピー文はスペック1行のみ。カラー・SIM・備考・機種名はカード表示専用で、コピーには含めない
-  var one = parts.join("　");
-  return {one:one, model:model, os:os, cpu:cpu, ram:ram, storage:storage, batt:batt, sim:sim, year:year};
+  // コピー文はスペックのみ。カラー・SIM・備考・機種名はカード表示専用で、コピーには含めない
+  return {one:one, lines:lines, model:model, os:os, cpu:cpu, ram:ram, storage:storage, batt:batt, sim:sim, year:year, screen:screen, resolution:resolution, osName:osName};
 }
 function update(){
   var t=buildTexts();
   $("outOneLine").value=t.one || "（機種を選ぶか、スペックを入力してください）";
+  var isMulti = t.one.indexOf("\n")>-1;
+  $("outOneLine").style.display = isMulti ? "none" : "block";
+  var om=$("outMulti"); if(om){ om.style.display = isMulti ? "block" : "none"; om.value = t.one || "（機種を選ぶか、スペックを入力してください）"; }
+  var ol=$("outLabel"); if(ol) ol.textContent = isMulti ? "プライス用テキスト（2行）" : "プライス用テキスト（1行）";
+  var cm=$("copyMain"), csp=$("copySplit");
+  if(isMulti && t.lines.length>=2){ if(cm) cm.style.display="none"; if(csp) csp.style.display="flex"; }
+  else { if(cm){ cm.style.display=""; cm.textContent="📋 この1行をコピーする"; } if(csp) csp.style.display="none"; }
   // --- HARD OFF reuse card ---
   $("hoMaker").textContent=cardMaker(t);
   $("hoProduct").textContent=(t.model||"").toUpperCase().replace(/^IPHONE /,"IPHONE");
@@ -972,6 +1132,7 @@ function update(){
   var cs=cardSpec(t);
   $("hoSpecText").textContent=cs || "機種を選ぶと、ここにスペックが表示されます";
   specEl.classList.toggle("empty", !cs);
+  specEl.classList.toggle("two-line", cs.indexOf("\n")>-1);
   $("hoSerial").textContent=$("fSerial").value.trim();
   $("hoProductNo").textContent=$("fProductNo").value.trim();
   drawQr();
@@ -1017,25 +1178,423 @@ function renderLastUpdated(n){
   var el = document.getElementById("pricesUpdated");
   if(el) el.textContent = "価格データ：" + PRICES_SOURCE + (jp ? "・最終更新日 " + jp : "") + (typeof n==="number" ? "（"+n+"件を反映）" : "");
 }
-function loadExternalPrices(){
-  if (!window.fetch) return;
-  fetch("prices.json", {cache:"no-store"}).then(function(r){
+var PRICES_FETCHED_AT = ""; // prices.json を実際に取得できた時刻
+var PRICES_FETCH_STATE = "idle"; // idle|loading|ok|error
+var PRICES_LAST_FETCH_MS = 0;
+function renderPricesFetchStatus(){
+  var el = document.getElementById("pricesFetchStatus");
+  if(!el) return;
+  if(PRICES_FETCH_STATE === "loading"){ el.textContent = "価格データ（prices.json）を取得中…"; return; }
+  if(PRICES_FETCH_STATE === "ok"){ el.textContent = "価格データ取得：" + PRICES_FETCHED_AT + " に最新の prices.json を読み込みました（データ最終更新日：" + (formatUpdatedJP(PRICES_UPDATED_AT) || "―") + "）。機種・容量を選び直すたびに取り直します。"; return; }
+  if(PRICES_FETCH_STATE === "error"){ el.textContent = "価格データ（prices.json）を取得できませんでした。内蔵スナップショット（" + (formatUpdatedJP(PRICES_UPDATED_AT) || "―") + "）を表示しています。"; return; }
+  el.textContent = "";
+}
+var PRICES_FETCH_PROMISE = null;
+function refreshPricesJson(force){
+  if(!window.fetch){ PRICES_FETCH_STATE = "error"; renderPricesFetchStatus(); return Promise.resolve(false); }
+  if(PRICES_FETCH_PROMISE) return PRICES_FETCH_PROMISE;
+  var now = Date.now();
+  if(!force && PRICES_LAST_FETCH_MS && (now - PRICES_LAST_FETCH_MS) < 30000 && PRICES_FETCH_STATE === "ok") return Promise.resolve(true);
+  PRICES_FETCH_STATE = "loading"; renderPricesFetchStatus();
+  PRICES_FETCH_PROMISE = fetch("prices.json?ts=" + now, {cache:"no-store"}).then(function(r){
     if(!r.ok) throw new Error("prices.json " + r.status);
     return r.json();
   }).then(function(data){
-    if(!data || !data.prices) return;
+    if(!data || !data.prices) throw new Error("prices.json format");
     var n = 0;
     Object.keys(data.prices).forEach(function(k){ PRICES[k] = data.prices[k]; n++; });
     if(data.updated_at) PRICES_UPDATED_AT = data.updated_at;
     PRICES_SOURCE = "prices.json（自動更新）";
+    PRICES_FETCHED_AT = timeNowStr();
+    PRICES_LAST_FETCH_MS = Date.now();
+    PRICES_FETCH_STATE = "ok";
     renderLastUpdated(n);
+    renderPricesFetchStatus();
+    PRICES_FETCH_PROMISE = null;
     if(typeof update === "function"){ try{ update(); }catch(e){} }
+    return true;
   }).catch(function(){
-    renderLastUpdated(); // prices.jsonが読めない環境でも内蔵データの最終更新日を表示する
+    PRICES_FETCH_STATE = "error";
+    renderLastUpdated();
+    renderPricesFetchStatus();
+    PRICES_FETCH_PROMISE = null;
+    return false;
   });
+  return PRICES_FETCH_PROMISE;
+}
+function loadExternalPrices(){
+  refreshPricesJson(true).then(function(ok){ if(ok && typeof update === "function"){ try{ update(); }catch(e){} } });
 }
 renderLastUpdated();
 loadExternalPrices();
+
+// ===== ライブ取得（機種を選んだときに中古ショップの販売価格を取りに行く） =====
+// ブラウザから他サイトのページを直接読むことは CORS で禁止されているため、
+// 公開 CORS プロキシを順に試して取得する。全滅した場合は金額を出さず、
+// 下のスナップショット＋各サイトへのリンク表示にフォールバックする
+// （取得できなかった金額を推測で表示することはしない）。
+// 取得元は2つ:
+//  - プライスランク (price-rank.com): 中古ショップ等の掲載価格を横断集計。
+//    商品ページの掲載アイテム（中古・最安順）から、機種・容量が一致する
+//    ものだけを拾い、店舗ごとの最安値を出す。
+//  - ユーズドラボ (used-lab.jp): イオシス・ゲオ・じゃんぱら・にこスマの
+//    販売価格を毎日集計した相場（中央値・最安〜最高・件数）。
+var LIVE_CACHE = {};   // key: model|storage -> {pr, ul, fetchedAt}
+var LIVE_RAW = {};     // key: model -> {prHtml, ulHtml}（生テキストのセッション内キャッシュ）
+var LIVE_STATE = { key: "", status: "idle", pr: null, ul: null, fetchedAt: "", error: "" };
+var LIVE_SEQ = 0;
+var PR_ID_CACHE = {};
+try { PR_ID_CACHE = JSON.parse(localStorage.getItem("hardoff_pr_ids_v1") || "{}") || {}; } catch (e) { PR_ID_CACHE = {}; }
+
+var CORS_PROXY_BUILDERS = [
+  function (u) { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
+  function (u) { return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); },
+  function (u) { return "https://api.allorigins.win/get?url=" + encodeURIComponent(u); },
+  function (u) { return "https://r.jina.ai/" + u; }
+];
+function fetchTextWithTimeout(url, ms) {
+  return new Promise(function (resolve, reject) {
+    var done = false;
+    var timer = null;
+    var ctrl = null;
+    try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+    if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, ms);
+    else timer = setTimeout(function () { if (!done) { done = true; reject(new Error("timeout")); } }, ms);
+    fetch(url, { cache: "no-store", signal: ctrl ? ctrl.signal : undefined }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (txt) {
+      if (done) return; done = true; clearTimeout(timer);
+      // allorigins の /get は JSON で包んで返すので中身を取り出す
+      if (url.indexOf("allorigins.win/get") > -1) {
+        try { var j = JSON.parse(txt); if (j && typeof j.contents === "string") txt = j.contents; } catch (e) {}
+      }
+      resolve(txt);
+    }).catch(function (err) {
+      if (done) return; done = true; clearTimeout(timer); reject(err);
+    });
+  });
+}
+function fetchViaProxies(url, validate) {
+  var attempts = [0, 1, 2, 3, 0]; // 最後に第一候補をもう一度（522等の一次的失敗対策）
+  var chain = Promise.reject(new Error("start"));
+  attempts.forEach(function (idx) {
+    chain = chain.catch(function () {
+      return fetchTextWithTimeout(CORS_PROXY_BUILDERS[idx](url), 15000).then(function (txt) {
+        if (validate && !validate(txt)) throw new Error("invalid content");
+        return txt;
+      });
+    });
+  });
+  return chain;
+}
+function validPrHtml(t) {
+  return !!t && t.length > 2000 && t.indexOf("Access Denied") < 0 && (t.indexOf("pr-sic") > -1 || t.indexOf("最安値") > -1);
+}
+function validUlHtml(t) {
+  return !!t && t.length > 800 && t.indexOf("Access Denied") < 0 && t.indexOf("相場") > -1;
+}
+function stripHtmlText(html) {
+  try {
+    var spaced = String(html || "").replace(/<br\s*\/?>/gi, " ").replace(/<\/(p|div|section|article|li|tr|td|th|h\d|table|ul|ol|dl|dd|dt)>/gi, "$& ");
+    var doc = new DOMParser().parseFromString(spaced, "text/html");
+    if (doc && doc.body) return doc.body.textContent || "";
+  } catch (e) {}
+  return String(html || "").replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ").replace(/<[^>]+>/g, " ");
+}
+function yenNum(s) { var n = parseInt(String(s || "").replace(/[^\d]/g, ""), 10); return isNaN(n) ? null : n; }
+function yenFmt(n) { return "¥" + Number(n).toLocaleString("ja-JP"); }
+function timeNowStr() { var d = new Date(); function p(x) { return ("0" + x).slice(-2); } return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()); }
+function normModelKey(s) { return String(s || "").toLowerCase().replace(/[\s　]+/g, "").replace(/[・･]/g, ""); }
+// タイトルが対象機種に一致するか（Pro Max等の別モデルを混ぜない）
+function titleMatchesModel(title, model) {
+  var tn = normModelKey(title), mn = normModelKey(model);
+  if (!tn || !mn) return false;
+  var idx = tn.indexOf(mn);
+  if (idx < 0) return false;
+  var next = tn.charAt(idx + mn.length);
+  if (next && /[a-z+]/.test(next)) return false; // 後ろに英字が続く＝別モデル（例: iPhone 15 Pro Max / Xperia 1 VI）
+  return true;
+}
+// タブレットは世代・チップ等の区別トークンもタイトルに必要
+function tabletTokensOk(title, model) {
+  var toks = [];
+  var m = String(model || "").match(/(M\d+|A\d+|第\d+世代)/g);
+  if (m) toks = m;
+  if (!toks.length) return true;
+  var tn = normModelKey(title);
+  return toks.some(function (tk) { return tn.indexOf(normModelKey(tk)) > -1 || String(title).indexOf(tk) > -1; });
+}
+function modelMatchesTitle(title, model) {
+  if (!titleMatchesModel(title, model)) return false;
+  if (state && state.category === "tablet" && !tabletTokensOk(title, model)) return false;
+  return true;
+}
+
+// ===== プライスランク（店舗別の中古販売価格） =====
+function prSearchTitle(model) {
+  if (state && state.category === "tablet") {
+    return String(model || "").replace(/（[^）]*）/g, "").replace(/\([^)]*\)/g, "").replace(/インチ/g, "").trim();
+  }
+  return String(model || "");
+}
+function parsePrSearchId(html, model) {
+  var title = prSearchTitle(model);
+  var re = /href="\/p\/(\d+)">\s*\d+位\s*([^<]+)</g, m;
+  while ((m = re.exec(html)) !== null) {
+    if (normModelKey(m[2].trim()) === normModelKey(title)) return m[1];
+  }
+  // 順位表記が無い形式の保険: アンカー本文にタイトルを含むものを探す
+  try {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var links = doc.querySelectorAll('a[href^="/p/"]');
+    for (var i = 0; i < links.length; i++) {
+      var tx = (links[i].textContent || "").replace(/\s+/g, " ");
+      var mm = tx.match(/位\s*(.+?)\s*[\(（]/);
+      if (mm && normModelKey(mm[1].trim()) === normModelKey(title)) {
+        var hm = (links[i].getAttribute("href") || "").match(/\/p\/(\d+)/);
+        if (hm) return hm[1];
+      }
+    }
+  } catch (e) {}
+  return null;
+}
+function parsePriceRankItems(html, model, storage) {
+  var items = [];
+  try {
+    var doc = new DOMParser().parseFromString(html, "text/html");
+    var nodes = doc.querySelectorAll(".pr-sic");
+    for (var i = 0; i < nodes.length; i++) {
+      var nd = nodes[i];
+      var tEl = nd.querySelector(".pr-sic__title-text");
+      var sEl = nd.querySelector(".pr-sic__seller-name");
+      var cEl = nd.querySelector(".pr-sic__condition");
+      var pEl = nd.querySelector(".pr-sic__price");
+      if (!tEl || !sEl || !pEl) continue;
+      if (cEl && cEl.textContent.trim() !== "中古") continue;
+      var price = yenNum(pEl.textContent);
+      if (!(price > 0)) continue;
+      var title = tEl.textContent.trim();
+      if (!modelMatchesTitle(title, model)) continue;
+      if (storage && normModelKey(title).indexOf(normModelKey(storage)) < 0) continue;
+      var aEl = nd.querySelector("a.sell-card-link");
+      var link = aEl ? (aEl.getAttribute("href") || "") : "";
+      if (link && link.charAt(0) === "/") link = "https://price-rank.com" + link;
+      items.push({ title: title, seller: sEl.textContent.trim(), price: price, link: link });
+    }
+  } catch (e) {}
+  if (!items.length) {
+    // テキスト形式（プロキシによってはHTML構造が落ちる）へのフォールバック
+    var text = stripHtmlText(html).replace(/\s+/g, " ");
+    var re = /(.{0,300}?)([^\s　]{1,24})\s*中古\s*¥\s*([\d,]+)/g, m;
+    while ((m = re.exec(text)) !== null) {
+      var head = m[1], seller = m[2], price = yenNum(m[3]);
+      if (!(price > 0)) continue;
+      if (!modelMatchesTitle(head, model)) continue;
+      if (storage && normModelKey(head).indexOf(normModelKey(storage)) < 0) continue;
+      items.push({ title: head.slice(-120), seller: seller, price: price, link: "" });
+    }
+  }
+  return items;
+}
+function parsePriceRank(html, model, storage, pid) {
+  var text = stripHtmlText(html).replace(/\s+/g, " ");
+  var updated = "", total = null;
+  var um = text.match(/([\d,]+)\s*件\s*更新\s*(\d{4}\/\d{1,2}\/\d{1,2}\s*\d{1,2}:\d{2})/);
+  if (um) { total = yenNum(um[1]); updated = um[2]; }
+  var items = parsePriceRankItems(html, model, storage);
+  if (!items.length) return null;
+  var byShop = {};
+  items.forEach(function (it) {
+    var cur = byShop[it.seller];
+    if (!cur) { byShop[it.seller] = { name: it.seller, min: it.price, count: 1, link: it.link }; }
+    else { cur.count++; if (it.price < cur.min) { cur.min = it.price; cur.link = it.link; } }
+  });
+  var shops = Object.keys(byShop).map(function (k) { return byShop[k]; }).sort(function (a, b) { return a.min - b.min; });
+  var prices = items.map(function (i) { return i.price; });
+  return {
+    updated: updated, total: total, shops: shops,
+    min: Math.min.apply(null, prices), max: Math.max.apply(null, prices), count: items.length,
+    url: "https://price-rank.com/p/" + pid + "?condition=used"
+  };
+}
+function fetchPriceRank(model, storage) {
+  var raw = LIVE_RAW[model] && LIVE_RAW[model].prHtml;
+  function parseRaw(html) {
+    var pid = PR_ID_CACHE[model];
+    if (!pid) return null;
+    return parsePriceRank(html, model, storage, pid);
+  }
+  if (raw) { var r0 = parseRaw(raw); return Promise.resolve(r0); }
+  function fetchProduct(pid) {
+    return fetchViaProxies("https://price-rank.com/p/" + pid + "?condition=used", validPrHtml).then(function (html) {
+      LIVE_RAW[model] = LIVE_RAW[model] || {}; LIVE_RAW[model].prHtml = html;
+      return parsePriceRank(html, model, storage, pid);
+    });
+  }
+  if (PR_ID_CACHE[model]) return fetchProduct(PR_ID_CACHE[model]).catch(function () { return null; });
+  return fetchViaProxies("https://price-rank.com/p_search?keyword=" + encodeURIComponent(prSearchTitle(model)), function (t) {
+    return !!t && t.length > 2000 && t.indexOf("/p/") > -1;
+  }).then(function (html) {
+    var pid = parsePrSearchId(html, model);
+    if (!pid) return null;
+    PR_ID_CACHE[model] = pid;
+    try { localStorage.setItem("hardoff_pr_ids_v1", JSON.stringify(PR_ID_CACHE)); } catch (e) {}
+    return fetchProduct(pid);
+  }).catch(function () { return null; });
+}
+// ===== ユーズドラボ（4ショップ集計の中古相場） =====
+function slugifyShop(s) {
+  return String(s || "").toLowerCase().replace(/\+/g, " plus ").replace(/[\s　]+/g, "-").replace(/^-+|-+$/g, "");
+}
+function usedLabSlug(model) {
+  var m = String(model || "");
+  var ip = m.match(/^iPhone\s+(.+)$/);
+  if (ip) {
+    var rest = ip[1].trim();
+    if (rest === "Air") return "iphone/air/";
+    if (rest === "Duo") return "iphone/duo/";
+    var g = rest.match(/^(\d+)\s*(e|Pro Max|Pro|Plus|mini)?$/);
+    if (g) {
+      var v = g[2] ? g[2].replace(/\s+/g, "").toLowerCase() : "normal";
+      return "iphone/" + g[1] + v + "/";
+    }
+    return null;
+  }
+  if (/^Galaxy\b/.test(m)) return "galaxy/galaxy-" + slugifyShop(m.replace(/^Galaxy\s+/, "")) + "/";
+  if (/^Google Pixel\b/.test(m)) return "pixel/" + slugifyShop(m.replace(/^Google\s+/, "")) + "/";
+  if (/^Xperia\b/.test(m)) return "xperia/" + slugifyShop(m) + "/";
+  if (/^AQUOS\b/.test(m)) return "aquos/" + slugifyShop(m) + "/";
+  return null;
+}
+function parseUsedLab(raw, model, storage) {
+  var text = stripHtmlText(raw).replace(/\s+/g, " ");
+  var head = text.match(/(\d{1,2})月(\d{1,2})日\s*の?相場（税込）\s*¥\s*([\d,]+)\s*最安値\s*¥\s*([\d,]+)\s*[〜~]\s*最高値\s*¥\s*([\d,]+)\s*(.+?)\s*[／/]\s*([\d,]+)\s*件から算出/);
+  if (!head) return null;
+  var label = head[6].trim();
+  if (!titleMatchesModel(label, model) && normModelKey(label).indexOf(normModelKey(model)) < 0) return null;
+  var sm = label.match(/(\d+(?:GB|TB))/i);
+  var headStorage = sm ? sm[1].toUpperCase() : "";
+  // 日別データの最新行から年を取る（無ければ今年）
+  var year = new Date().getFullYear();
+  var di = text.indexOf("日別価格データ");
+  if (di > -1) { var ym = text.slice(di, di + 400).match(/(\d{4})\/\d{1,2}\/\d{1,2}/); if (ym) year = parseInt(ym[1], 10); }
+  // 月別平均（容量別の見出しがある場合は容量ごと、無い場合は見出し無し=ヘッドライン容量）
+  var monthly = {};
+  var secRe = /(?:(\d+(?:GB|TB))の)?月別平均価格/g, smatch;
+  var sections = [];
+  while ((smatch = secRe.exec(text)) !== null) sections.push({ storage: smatch[1] ? smatch[1].toUpperCase() : headStorage, start: smatch.index });
+  sections.forEach(function (sec, i) {
+    var end = (i + 1 < sections.length) ? sections[i + 1].start : Math.min(text.length, sec.start + 1500);
+    var seg = text.slice(sec.start, end);
+    var rm = seg.match(/(\d{4})年(\d{1,2})月\s*¥\s*([\d,]+)\s*¥\s*([\d,]+)\s*[〜~]\s*¥\s*([\d,]+)/);
+    if (rm && sec.storage) monthly[sec.storage] = { ym: rm[1] + "年" + (+rm[2]) + "月", avg: yenNum(rm[3]), low: yenNum(rm[4]), high: yenNum(rm[5]) };
+  });
+  // 集計元ショップへの実リンク（ページ内のアフィリエイト転送先から復元）
+  var shops = [], seenShop = {};
+  var shopNameByHost = [["iosys.co.jp", "イオシス"], ["ec.geo-online.co.jp", "ゲオ"], ["nicosuma.com", "にこスマ"], ["janpara.co.jp", "じゃんぱら"]];
+  var lr = /a8ejpredirect=([^"&\s\\]+)/g, lm;
+  while ((lm = lr.exec(raw)) !== null) {
+    var u = "";
+    try { u = decodeURIComponent(lm[1]); } catch (e) { continue; }
+    for (var k = 0; k < shopNameByHost.length; k++) {
+      if (u.indexOf(shopNameByHost[k][0]) > -1 && !seenShop[shopNameByHost[k][1]]) {
+        seenShop[shopNameByHost[k][1]] = 1;
+        shops.push({ name: shopNameByHost[k][1], url: u });
+      }
+    }
+  }
+  return {
+    median: yenNum(head[3]), low: yenNum(head[4]), high: yenNum(head[5]),
+    count: yenNum(head[7]), dateLabel: year + "年" + (+head[1]) + "月" + (+head[2]) + "日",
+    headStorage: headStorage, monthly: monthly, shops: shops,
+    url: "https://used-lab.jp/" + usedLabSlug(model)
+  };
+}
+function fetchUsedLab(model, storage) {
+  var slug = usedLabSlug(model);
+  if (!slug) return Promise.resolve(null);
+  var raw = LIVE_RAW[model] && LIVE_RAW[model].ulHtml;
+  if (raw) return Promise.resolve(parseUsedLab(raw, model, storage));
+  return fetchViaProxies("https://used-lab.jp/" + slug, validUlHtml).then(function (html) {
+    LIVE_RAW[model] = LIVE_RAW[model] || {}; LIVE_RAW[model].ulHtml = html;
+    return parseUsedLab(html, model, storage);
+  }).catch(function () { return null; });
+}
+
+// ===== ライブ取得の実行と表示 =====
+function scheduleLiveFetch(force) {
+  var t = buildTexts();
+  if (!t.model) return;
+  var key = t.model + "|" + t.storage;
+  if (force) { delete LIVE_CACHE[key]; delete LIVE_RAW[t.model]; }
+  if (!force && LIVE_CACHE[key]) {
+    LIVE_STATE = { key: key, status: "done", pr: LIVE_CACHE[key].pr, ul: LIVE_CACHE[key].ul, fetchedAt: LIVE_CACHE[key].fetchedAt, error: "" };
+    renderLiveBox();
+    return;
+  }
+  if (LIVE_STATE.key === key && LIVE_STATE.status === "loading") { renderLiveBox(); return; }
+  var seq = ++LIVE_SEQ;
+  var model = t.model, storage = t.storage;
+  LIVE_STATE = { key: key, status: "loading", pr: null, ul: null, fetchedAt: "", error: "" };
+  renderLiveBox();
+  if (typeof refreshPricesJson === "function") { try { refreshPricesJson(true); } catch (e) {} }
+  Promise.all([fetchPriceRank(model, storage), fetchUsedLab(model, storage)]).then(function (res) {
+    if (seq !== LIVE_SEQ) return; // 別の機種・容量に切り替わっていたら破棄
+    var pr = res[0], ul = res[1];
+    var at = timeNowStr();
+    if (pr || ul) {
+      LIVE_CACHE[key] = { pr: pr, ul: ul, fetchedAt: at };
+      LIVE_STATE = { key: key, status: "done", pr: pr, ul: ul, fetchedAt: at, error: "" };
+    } else {
+      LIVE_STATE = { key: key, status: "error", pr: null, ul: null, fetchedAt: at, error: "all-failed" };
+    }
+    renderLiveBox();
+  });
+}
+function renderLiveBox() {
+  var box = $("livePriceBox");
+  if (!box) return;
+  var t = buildTexts();
+  if (!t.model) { box.innerHTML = ""; return; }
+  var key = t.model + "|" + t.storage;
+  var st = LIVE_STATE;
+  if (st.key !== key || st.status === "idle") { box.innerHTML = ""; return; }
+  if (st.status === "loading") {
+    box.innerHTML = '<div class="live-box"><div class="live-head">📡 中古ショップ販売価格（ライブ取得）</div><p class="live-loading">取得中… ' + escapeHtml(t.model) + " " + escapeHtml(t.storage || "") + ' の掲載価格を取りに行っています</p></div>';
+    return;
+  }
+  if (st.status === "error") {
+    box.innerHTML = '<div class="live-box"><div class="live-head">📡 中古ショップ販売価格（ライブ取得）</div><p class="live-err">ライブ取得できませんでした（通信環境・取得先の制限など）。金額は下のスナップショットと各サイトへのリンクで確認してください。</p><button type="button" class="live-retry" id="liveRetry">🔄 再取得する</button></div>';
+    var rb = $("liveRetry"); if (rb) rb.addEventListener("click", function () { scheduleLiveFetch(true); });
+    return;
+  }
+  // done
+  var h = '<div class="live-box"><div class="live-head">📡 中古ショップ販売価格（ライブ取得・' + escapeHtml(st.fetchedAt) + ' 取得）</div><div class="snap-grid">';
+  var ul = st.ul, pr = st.pr;
+  if (ul) {
+    if (ul.headStorage && t.storage && ul.headStorage === String(t.storage).toUpperCase()) {
+      h += '<div class="snap market-main"><small>中古相場（中央値）— ユーズドラボ（イオシス・ゲオ・じゃんぱら・にこスマ集計）</small><strong>' + yenFmt(ul.median) + '</strong><span>最安 ' + yenFmt(ul.low) + " 〜 最高 " + yenFmt(ul.high) + "・" + ul.count + "件・" + escapeHtml(ul.dateLabel) + "時点</span></div>";
+    } else if (t.storage && ul.monthly && ul.monthly[String(t.storage).toUpperCase()]) {
+      var mo = ul.monthly[String(t.storage).toUpperCase()];
+      h += '<div class="snap market-main"><small>中古相場（月別平均）— ユーズドラボ（イオシス・ゲオ・じゃんぱら・にこスマ集計）</small><strong>' + yenFmt(mo.avg) + '</strong><span>' + escapeHtml(mo.ym) + "の平均・範囲 " + yenFmt(mo.low) + " 〜 " + yenFmt(mo.high) + "（容量 " + escapeHtml(t.storage) + "）</span></div>";
+    }
+  }
+  if (pr) {
+    h += '<div class="snap market-main"><small>中古 最安値（掲載分）— プライスランク' + (pr.updated ? "・更新 " + escapeHtml(pr.updated) : "") + '</small><strong>' + yenFmt(pr.min) + '</strong><span>表示ページ内の該当 ' + pr.count + "件・最高 " + yenFmt(pr.max) + "（最安順ページから集計）</span></div>";
+    pr.shops.forEach(function (s) {
+      h += '<div class="snap"><small>中古販売 — ' + escapeHtml(s.name) + '（プライスランク掲載）</small><strong>' + yenFmt(s.min) + '〜</strong><span>掲載 ' + s.count + '件（表示ページ内）' + (s.link ? '　<a class="live-shop-link" href="' + escapeHtml(s.link) + '" target="_blank" rel="noopener">商品を見る ↗</a>' : "") + "</span></div>";
+    });
+  }
+  if (ul && ul.shops && ul.shops.length && !pr) {
+    ul.shops.forEach(function (s) {
+      h += '<div class="snap"><small>中古販売 — ' + escapeHtml(s.name) + '</small><strong>リンク先で確認</strong><span><a class="live-shop-link" href="' + escapeHtml(s.url) + '" target="_blank" rel="noopener">' + escapeHtml(t.model) + " の販売ページを見る ↗</a></span></div>";
+    });
+  }
+  h += '</div><p class="live-meta">※ ライブ金額は取得時点の掲載価格（税込）です。在庫・状態・ランクで変わります。出典：<a class="live-shop-link" href="https://price-rank.com/" target="_blank" rel="noopener">プライスランク</a>' + (ul ? '／<a class="live-shop-link" href="' + escapeHtml(ul.url) + '" target="_blank" rel="noopener">ユーズドラボ</a>' : "") + '（公開プロキシ経由で取得）。取得できない日は金額を出さず、スナップショット表示に戻ります。</p><button type="button" class="live-retry" id="liveRetry">🔄 最新を取り直す</button></div>';
+  box.innerHTML = h;
+  var rb2 = $("liveRetry"); if (rb2) rb2.addEventListener("click", function () { scheduleLiveFetch(true); });
+}
 function yenLinks(q){
   var e=encodeURIComponent(q);
   return {
@@ -1076,6 +1635,7 @@ function updateMarket(t){
   function fill(id, arr){ var w=$(id); w.innerHTML=""; arr.forEach(function(p){ var a=document.createElement("a"); a.href=p[1]; a.target="_blank"; a.rel="noopener"; a.textContent=p[0]+" ↗"; w.appendChild(a); }); }
   fill("marketLinksSale", links.sale);
   fill("marketLinksBuy", links.buy);
+  renderLiveBox();
 }
 function cardMaker(t){
   var mk=plainMaker(t.model);
@@ -1084,6 +1644,17 @@ function cardMaker(t){
   return mk;
 }
 function cardSpec(t){
+  if(state.category==="tablet"){
+    var l1=[], l2=[];
+    if(t.cpu) l1.push("CPU:"+t.cpu);
+    if(t.ram) l1.push("メモリ:"+t.ram);
+    if(t.storage) l1.push("容量:"+t.storage);
+    if(state.type==="ios" && t.batt) l1.push("バッテリー最大容量:"+t.batt+"%");
+    if(t.os) l2.push("OS:"+(state.type==="ios" ? (t.osName||"iPadOS")+t.os : "Android"+t.os));
+    if(t.screen) l2.push("画面サイズ:"+t.screen+"インチ");
+    if(t.resolution) l2.push("解像度:"+t.resolution);
+    return [l1.join(" "), l2.join(" ")].filter(function(s){ return s; }).join("\n");
+  }
   var parts=[];
   if(state.type==="ios"){
     if(t.os) parts.push("OS：iOS"+t.os);
@@ -1165,54 +1736,34 @@ function renderHistory(){
   });
 }
 $("copyMain").addEventListener("click",function(){ copyText(buildTexts().one); });
+var copyL1=$("copyLine1"), copyL2=$("copyLine2");
+if(copyL1) copyL1.addEventListener("click",function(){ var ls=buildTexts().lines; copyText(ls[0]||"","（1行目）"); });
+if(copyL2) copyL2.addEventListener("click",function(){ var ls=buildTexts().lines; copyText(ls[1]||"","（2行目）"); });
 
 var toastTimer=null;
 function toast(msg){ var el=$("toast"); el.textContent=msg; el.classList.add("show"); clearTimeout(toastTimer); toastTimer=setTimeout(function(){ el.classList.remove("show"); },2200); }
 
 // ===== 機種追加フォーム（コード不要） =====
 function refreshPickersAfterAdd(){
-  // iPhoneシリーズのボタンを作り直す
-  var wrap = $("iphoneSeriesChips"); wrap.innerHTML = "";
-  // 内蔵リストに無い新しいシリーズ（例：将来の iPhone 19）も、DBにあればボタンを自動で出す
-  var seriesList = IPHONE_SERIES.slice();
-  var extras = [];
-  DB.forEach(function(d){ if(d.type!=="ios") return; var s = iphoneSeriesOf(d); if(seriesList.indexOf(s)===-1 && extras.indexOf(s)===-1) extras.push(s); });
-  extras.sort(function(a,b){ return (parseInt(b,10)||0) - (parseInt(a,10)||0); });
-  seriesList = extras.concat(seriesList);
-  seriesList.forEach(function(s){
-    var items = DB.filter(function(d){ return d.type==="ios" && iphoneSeriesOf(d)===s; });
-    if(!items.length) return;
-    var b = document.createElement("button"); b.className = "chip"; b.setAttribute("data-series", s);
-    b.textContent = s==="X" ? "iPhone X" : s==="SE" ? "iPhone SE" : "iPhone " + s;
-    b.addEventListener("click", function(){ setType("ios"); setIphoneSeries(s); $("iphoneSelect").focus(); });
-    wrap.appendChild(b);
-  });
+  buildIosChips();
   setIphoneSeries(currentIphoneSeries);
-  // Androidメーカーのボタンを作り直す
-  var mwrap = $("makerChips"); mwrap.innerHTML = "";
-  MAKER_ORDER.forEach(function(m){
-    var items = DB.filter(function(d){ return d.type==="android" && makerOf(d)===m; });
-    if(!items.length) return;
-    var b = document.createElement("button"); b.className = "chip"; b.setAttribute("data-maker", m);
-    b.textContent = m + "（" + items.length + "）";
-    b.addEventListener("click", function(){ setType("android"); setMaker(m); });
-    mwrap.appendChild(b);
-  });
+  buildMakerChips();
   if(currentMaker){
     var keep = currentMaker; currentMaker = "";
     var sel = $("makerSelect"); sel.style.display = "none"; sel.innerHTML = "";
     setMaker(keep);
   }
-  // よく使う機種チップも作り直す（端末リストの読み込み後に必要）
   var qwrap = $("quickChips");
   if(qwrap){ qwrap.innerHTML = "";
-    quickNames.forEach(function(n){
-      var item = DB.find(function(d){ return d.name===n; });
-      if(!item) return;
-      var qb = document.createElement("button"); qb.className = "chip"; qb.textContent = n;
-      qb.addEventListener("click", function(){ selectModel(item); $("searchInput").value = n; });
-      qwrap.appendChild(qb);
-    });
+    if(state.category!=="tablet"){
+      quickNames.forEach(function(n){
+        var item = DB.find(function(d){ return d.name===n; });
+        if(!item) return;
+        var qb = document.createElement("button"); qb.className = "chip"; qb.textContent = n;
+        qb.addEventListener("click", function(){ selectModel(item); $("searchInput").value = n; });
+        qwrap.appendChild(qb);
+      });
+    }
   }
   $("dbCount").textContent = "収録 " + DB.length + "機種";
 }
@@ -1228,7 +1779,8 @@ function renderCustomList(){
     var info = document.createElement("span");
     var b = document.createElement("b"); b.textContent = item.name; info.appendChild(b);
     var sm = document.createElement("small");
-    sm.textContent = (item.type==="ios" ? "iPhone / iOS " : "Android ") + (item.os||"―") + " ・ " + (item.cpu||"CPU未入力") + (item.ram ? " ・ " + item.ram : "") + " ・ " + item.storages.join(" / ") + (item.year ? " ・ " + item.year + "年" : "");
+    var kindTxt = catOf(item)==="tablet" ? (item.type==="ios" ? "iPad / " + (item.osName||"iPadOS") + " " : "Androidタブレット ") : (item.type==="ios" ? "iPhone / iOS " : "Android ");
+    sm.textContent = kindTxt + (item.os||"―") + " ・ " + (item.cpu||"CPU未入力") + (item.ram ? " ・ " + item.ram : "") + " ・ " + item.storages.join(" / ") + (item.year ? " ・ " + item.year + "年" : "") + (catOf(item)==="tablet" && item.screen ? " ・ " + item.screen + "インチ" : "") + (catOf(item)==="tablet" && item.resolution ? " ・ " + item.resolution : "");
     info.appendChild(sm);
     var del = document.createElement("button"); del.type = "button"; del.textContent = "削除";
     del.addEventListener("click", function(){ removeCustomModel(item.name); });
@@ -1472,8 +2024,18 @@ function ghTestConnection(){
   modal.addEventListener("click", function(e){ if(e.target===modal) closeAddModel(); });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape" && !modal.hidden) closeAddModel(); });
   var typeSel = $("aType");
-  function syncRam(){ $("aRamWrap").style.display = typeSel.value==="ios" ? "none" : "block"; }
-  typeSel.addEventListener("change", syncRam); syncRam();
+  function syncAddFields(){
+    var isTab = $("aCategory").value==="tablet";
+    var isIos = typeSel.value==="ios";
+    $("aRamWrap").style.display = (isIos && !isTab) ? "none" : "block";
+    $("aTabletFields").style.display = isTab ? "block" : "none";
+    $("aOsNameWrap").style.display = (isTab && isIos) ? "block" : "none";
+    typeSel.options[0].textContent = isTab ? "Androidタブレット" : "Androidスマホ";
+    typeSel.options[1].textContent = isTab ? "iPad (iPadOS / iOS)" : "iPhone (iOS)";
+  }
+  typeSel.addEventListener("change", syncAddFields);
+  $("aCategory").addEventListener("change", syncAddFields);
+  syncAddFields();
   $("aAddBtn").addEventListener("click", function(){
     var err = $("aError"); err.classList.remove("show"); err.textContent = "";
     var storages = [];
@@ -1483,7 +2045,10 @@ function ghTestConnection(){
     var item = normalizeModel({
       name: $("aName").value, type: typeSel.value, year: $("aYear").value,
       os: $("aOs").value, cpu: $("aCpu").value, ram: $("aRam").value,
-      storages: storages, kw: $("aKw").value
+      storages: storages, kw: $("aKw").value,
+      category: $("aCategory").value,
+      screen: $("aScreen").value, resolution: $("aResolution").value,
+      osName: ($("aCategory").value==="tablet" && typeSel.value==="ios") ? $("aOsName").value : ""
     });
     if(!$("aName").value.trim()){
       err.textContent = "機種名を入力してください。"; err.classList.add("show"); $("aName").focus(); return;
