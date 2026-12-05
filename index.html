@@ -1230,7 +1230,11 @@ loadExternalPrices();
 
 // ===== ライブ取得（機種を選んだときに中古ショップの販売価格を取りに行く） =====
 // ブラウザから他サイトのページを直接読むことは CORS で禁止されているため、
-// 公開 CORS プロキシを順に試して取得する。全滅した場合は金額を出さず、
+// 公開 CORS プロキシ経由で取得する。高速化のため、プロキシは順番に試さず
+// 全てへ同時に投げて「最初に正しい内容を返したもの」を採用する（並列レース）。
+// また取得結果は端末内（localStorage）にも保存し、次に同じ機種・容量を
+// 選んだときは前回分を即表示する（30分以上古ければ、表示したまま裏側で
+// 最新を取り直す）。全滅した場合は金額を出さず、
 // 下のスナップショット＋各サイトへのリンク表示にフォールバックする
 // （取得できなかった金額を推測で表示することはしない）。
 // 取得元は2つ:
@@ -1240,6 +1244,25 @@ loadExternalPrices();
 //  - ユーズドラボ (used-lab.jp): イオシス・ゲオ・じゃんぱら・にこスマの
 //    販売価格を毎日集計した相場（中央値・最安〜最高・件数）。
 var LIVE_CACHE = {};   // key: model|storage -> {pr, ul, fetchedAt}
+// 端末内に残すライブ取得キャッシュ（ページを開き直しても前回分を即表示するため）
+var LIVE_PERSIST_KEY = "hardoff_live_cache_v2";
+var LIVE_PERSIST_TTL_MS = 30 * 60 * 1000; // 30分以内なら再取得せずそのまま表示
+var LIVE_PERSIST_MAX = 40; // 保存する機種・容量の上限（古いものから捨てる）
+function livePersistLoad() { try { return JSON.parse(localStorage.getItem(LIVE_PERSIST_KEY) || "{}") || {}; } catch (e) { return {}; } }
+function livePersistGet(key) { var all = livePersistLoad(); var e = all[key]; if (!e || !e.ts || (!e.pr && !e.ul)) return null; return e; }
+function livePersistSet(key, entry) {
+  try {
+    var all = livePersistLoad();
+    all[key] = entry;
+    var keys = Object.keys(all);
+    if (keys.length > LIVE_PERSIST_MAX) {
+      keys.sort(function (a, b) { return (all[a].ts || 0) - (all[b].ts || 0); });
+      keys.slice(0, keys.length - LIVE_PERSIST_MAX).forEach(function (k) { delete all[k]; });
+    }
+    localStorage.setItem(LIVE_PERSIST_KEY, JSON.stringify(all));
+  } catch (e) {}
+}
+function livePersistDelete(key) { try { var all = livePersistLoad(); if (all[key]) { delete all[key]; localStorage.setItem(LIVE_PERSIST_KEY, JSON.stringify(all)); } } catch (e) {} }
 var LIVE_RAW = {};     // key: model -> {prHtml, ulHtml}（生テキストのセッション内キャッシュ）
 var LIVE_STATE = { key: "", status: "idle", pr: null, ul: null, fetchedAt: "", error: "" };
 var LIVE_SEQ = 0;
@@ -1276,17 +1299,31 @@ function fetchTextWithTimeout(url, ms) {
   });
 }
 function fetchViaProxies(url, validate) {
-  var attempts = [0, 1, 2, 3, 0]; // 最後に第一候補をもう一度（522等の一次的失敗対策）
-  var chain = Promise.reject(new Error("start"));
-  attempts.forEach(function (idx) {
-    chain = chain.catch(function () {
-      return fetchTextWithTimeout(CORS_PROXY_BUILDERS[idx](url), 15000).then(function (txt) {
-        if (validate && !validate(txt)) throw new Error("invalid content");
-        return txt;
+  // 高速化: 順番に試すと遅いプロキシ1つで最大15秒待たされるため、
+  // 全プロキシへ同時に投げて、最初に正しい内容を返したものを採用する。
+  function attempt(idx) {
+    return fetchTextWithTimeout(CORS_PROXY_BUILDERS[idx](url), 8000).then(function (txt) {
+      if (validate && !validate(txt)) throw new Error("invalid content");
+      return txt;
+    });
+  }
+  return new Promise(function (resolve, reject) {
+    var total = CORS_PROXY_BUILDERS.length;
+    if (!total) { reject(new Error("no proxy")); return; }
+    var pending = total, settled = false;
+    CORS_PROXY_BUILDERS.forEach(function (_, idx) {
+      attempt(idx).then(function (txt) {
+        if (settled) return; settled = true; resolve(txt);
+      }).catch(function () {
+        pending--;
+        if (!settled && pending <= 0) {
+          // 全滅したときだけ第一候補をもう一度（522等の一時的な失敗対策）
+          attempt(0).then(function (txt2) { if (!settled) { settled = true; resolve(txt2); } })
+            .catch(function (e2) { if (!settled) { settled = true; reject(e2); } });
+        }
       });
     });
   });
-  return chain;
 }
 function validPrHtml(t) {
   return !!t && t.length > 2000 && t.indexOf("Access Denied") < 0 && (t.indexOf("pr-sic") > -1 || t.indexOf("最安値") > -1);
@@ -1523,15 +1560,65 @@ function fetchUsedLab(model, storage) {
 }
 
 // ===== ライブ取得の実行と表示 =====
+function runLiveFetch(model, storage, key, seq, silent) {
+  // 逐次表示: 2つの取得元を両方待たず、取れた方から先に表示する
+  // （遅い方に引きずられて金額が出ない、を防ぐ）。
+  var got = { pr: undefined, ul: undefined };
+  var settled = 0;
+  function onSettle() {
+    settled++;
+    var both = settled >= 2;
+    var anyNew = !!(got.pr || got.ul); // 今回新しく取れた金額があるか
+    var prev = LIVE_CACHE[key] || {};
+    var pr = got.pr !== undefined ? got.pr : (prev.pr || null);
+    var ul = got.ul !== undefined ? got.ul : (prev.ul || null);
+    if (anyNew) {
+      var at = timeNowStr();
+      LIVE_CACHE[key] = { pr: pr, ul: ul, fetchedAt: at };
+      livePersistSet(key, { pr: pr, ul: ul, fetchedAt: at, ts: Date.now() });
+      if (seq === LIVE_SEQ) {
+        LIVE_STATE = { key: key, status: "done", pr: pr, ul: ul, fetchedAt: at, error: "", refreshing: silent && !both, partial: !both };
+        renderLiveBox();
+      }
+    } else if (both) {
+      if (!silent) {
+        if (seq === LIVE_SEQ) { LIVE_STATE = { key: key, status: "error", pr: null, ul: null, fetchedAt: timeNowStr(), error: "all-failed" }; renderLiveBox(); }
+      } else {
+        // 裏側の更新が取れなかったときは、表示中の前回金額をそのまま残す
+        if (seq === LIVE_SEQ && LIVE_STATE.key === key) { LIVE_STATE.refreshing = false; renderLiveBox(); }
+      }
+    } else if (seq === LIVE_SEQ) {
+      // まだ新しい金額が届いていない: 前回分（または取得中表示）をそのまま出す
+      renderLiveBox();
+    }
+  }
+  fetchPriceRank(model, storage).then(function (r) { got.pr = r; onSettle(); }, function () { got.pr = null; onSettle(); });
+  fetchUsedLab(model, storage).then(function (r) { got.ul = r; onSettle(); }, function () { got.ul = null; onSettle(); });
+}
 function scheduleLiveFetch(force) {
   var t = buildTexts();
   if (!t.model) return;
   var key = t.model + "|" + t.storage;
-  if (force) { delete LIVE_CACHE[key]; delete LIVE_RAW[t.model]; }
+  if (force) { delete LIVE_CACHE[key]; delete LIVE_RAW[t.model]; livePersistDelete(key); }
   if (!force && LIVE_CACHE[key]) {
     LIVE_STATE = { key: key, status: "done", pr: LIVE_CACHE[key].pr, ul: LIVE_CACHE[key].ul, fetchedAt: LIVE_CACHE[key].fetchedAt, error: "" };
     renderLiveBox();
     return;
+  }
+  if (!force) {
+    var pe = livePersistGet(key);
+    if (pe) {
+      // 前回取得分が端末内に残っていれば、まずそれを即表示する（待ち時間ほぼゼロ）
+      LIVE_CACHE[key] = { pr: pe.pr, ul: pe.ul, fetchedAt: pe.fetchedAt };
+      var fresh = (Date.now() - pe.ts) < LIVE_PERSIST_TTL_MS;
+      LIVE_STATE = { key: key, status: "done", pr: pe.pr, ul: pe.ul, fetchedAt: pe.fetchedAt, error: "", refreshing: !fresh };
+      renderLiveBox();
+      if (fresh) return;
+      // 古い場合は、表示したまま裏側で最新を取り直す
+      var seqP = ++LIVE_SEQ;
+      runLiveFetch(t.model, t.storage, key, seqP, true);
+      return;
+    }
   }
   if (LIVE_STATE.key === key && LIVE_STATE.status === "loading") { renderLiveBox(); return; }
   var seq = ++LIVE_SEQ;
@@ -1539,18 +1626,7 @@ function scheduleLiveFetch(force) {
   LIVE_STATE = { key: key, status: "loading", pr: null, ul: null, fetchedAt: "", error: "" };
   renderLiveBox();
   if (typeof refreshPricesJson === "function") { try { refreshPricesJson(true); } catch (e) {} }
-  Promise.all([fetchPriceRank(model, storage), fetchUsedLab(model, storage)]).then(function (res) {
-    if (seq !== LIVE_SEQ) return; // 別の機種・容量に切り替わっていたら破棄
-    var pr = res[0], ul = res[1];
-    var at = timeNowStr();
-    if (pr || ul) {
-      LIVE_CACHE[key] = { pr: pr, ul: ul, fetchedAt: at };
-      LIVE_STATE = { key: key, status: "done", pr: pr, ul: ul, fetchedAt: at, error: "" };
-    } else {
-      LIVE_STATE = { key: key, status: "error", pr: null, ul: null, fetchedAt: at, error: "all-failed" };
-    }
-    renderLiveBox();
-  });
+  runLiveFetch(model, storage, key, seq, false);
 }
 function renderLiveBox() {
   var box = $("livePriceBox");
@@ -1561,7 +1637,7 @@ function renderLiveBox() {
   var st = LIVE_STATE;
   if (st.key !== key || st.status === "idle") { box.innerHTML = ""; return; }
   if (st.status === "loading") {
-    box.innerHTML = '<div class="live-box"><div class="live-head">📡 中古ショップ販売価格（ライブ取得）</div><p class="live-loading">取得中… ' + escapeHtml(t.model) + " " + escapeHtml(t.storage || "") + ' の掲載価格を取りに行っています</p></div>';
+    box.innerHTML = '<div class="live-box"><div class="live-head">📡 中古ショップ販売価格（ライブ取得）</div><p class="live-loading">取得中… ' + escapeHtml(t.model) + " " + escapeHtml(t.storage || "") + ' の掲載価格を取りに行っています（複数の経路で同時取得中・一番早い結果を表示します）</p></div>';
     return;
   }
   if (st.status === "error") {
@@ -1570,7 +1646,10 @@ function renderLiveBox() {
     return;
   }
   // done
-  var h = '<div class="live-box"><div class="live-head">📡 中古ショップ販売価格（ライブ取得・' + escapeHtml(st.fetchedAt) + ' 取得）</div><div class="snap-grid">';
+  var headNote = '📡 中古ショップ販売価格（ライブ取得・' + escapeHtml(st.fetchedAt) + ' 取得）';
+  if (st.refreshing) headNote = '📡 中古ショップ販売価格（前回 ' + escapeHtml(st.fetchedAt) + ' 取得分を表示中・最新を確認中…）';
+  else if (st.partial) headNote = '📡 中古ショップ販売価格（ライブ取得・' + escapeHtml(st.fetchedAt) + ' 取得・残りを取得中…）';
+  var h = '<div class="live-box"><div class="live-head">' + headNote + '</div><div class="snap-grid">';
   var ul = st.ul, pr = st.pr;
   if (ul) {
     if (ul.headStorage && t.storage && ul.headStorage === String(t.storage).toUpperCase()) {
