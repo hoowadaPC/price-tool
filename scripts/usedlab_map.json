@@ -1,0 +1,1235 @@
+{
+ "comment": "ユーズドラボ (used-lab.jp) に相場ページが実在する機種の対応表。fetch_prices.py がこの表のページを1機種1回だけ取得し、全容量分の相場を prices.json に反映する。ページが無い機種は載せない（推測でURLを作らない）。対応表は used-lab.jp のサイトマップで実在確認したもの（2026-12-05）。機種追加時はサイトマップでページの有無を確認してから1行足すこと。",
+ "targets": [
+  {
+   "model": "iPhone 18 Pro Max",
+   "slug": "iphone/18promax",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB",
+    "2TB"
+   ]
+  },
+  {
+   "model": "iPhone 18 Pro",
+   "slug": "iphone/18pro",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB",
+    "2TB"
+   ]
+  },
+  {
+   "model": "iPhone Duo",
+   "slug": "iphone/duo",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB",
+    "2TB"
+   ]
+  },
+  {
+   "model": "iPhone 17 Pro Max",
+   "slug": "iphone/17promax",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB",
+    "2TB"
+   ]
+  },
+  {
+   "model": "iPhone 17 Pro",
+   "slug": "iphone/17pro",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "iPhone Air",
+   "slug": "iphone/air",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "iPhone 17",
+   "slug": "iphone/17normal",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 16e",
+   "slug": "iphone/16e",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 16 Pro Max",
+   "slug": "iphone/16promax",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "iPhone 16 Pro",
+   "slug": "iphone/16pro",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "iPhone 16 Plus",
+   "slug": "iphone/16plus",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 16",
+   "slug": "iphone/16normal",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 15 Pro Max",
+   "slug": "iphone/15promax",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "iPhone 15 Pro",
+   "slug": "iphone/15pro",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "iPhone 15 Plus",
+   "slug": "iphone/15plus",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 15",
+   "slug": "iphone/15normal",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 14 Pro Max",
+   "slug": "iphone/14promax",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "iPhone 14 Pro",
+   "slug": "iphone/14pro",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "iPhone 14 Plus",
+   "slug": "iphone/14plus",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 14",
+   "slug": "iphone/14normal",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 13 Pro Max",
+   "slug": "iphone/13promax",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "iPhone 13 Pro",
+   "slug": "iphone/13pro",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "iPhone 13",
+   "slug": "iphone/13normal",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 13 mini",
+   "slug": "iphone/13mini",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 12 Pro Max",
+   "slug": "iphone/12promax",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 12 Pro",
+   "slug": "iphone/12pro",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 12",
+   "slug": "iphone/12normal",
+   "storages": [
+    "64GB",
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "iPhone 12 mini",
+   "slug": "iphone/12mini",
+   "storages": [
+    "64GB",
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "iPhone 11 Pro Max",
+   "slug": "iphone/11promax",
+   "storages": [
+    "64GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 11 Pro",
+   "slug": "iphone/11pro",
+   "storages": [
+    "64GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "iPhone 11",
+   "slug": "iphone/11normal",
+   "storages": [
+    "64GB",
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "iPhone SE (第3世代)",
+   "slug": "iphone/se3",
+   "storages": [
+    "64GB",
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "iPhone SE (第2世代)",
+   "slug": "iphone/se2",
+   "storages": [
+    "64GB",
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Galaxy S24 Ultra",
+   "slug": "galaxy/galaxy-s24-ultra",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Galaxy S24",
+   "slug": "galaxy/galaxy-s24",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy S23 Ultra",
+   "slug": "galaxy/galaxy-s23-ultra",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Galaxy S23",
+   "slug": "galaxy/galaxy-s23",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy S22 Ultra",
+   "slug": "galaxy/galaxy-s22-ultra",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy S22",
+   "slug": "galaxy/galaxy-s22",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Fold6",
+   "slug": "galaxy/galaxy-z-fold6",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Flip6",
+   "slug": "galaxy/galaxy-z-flip6",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Fold5",
+   "slug": "galaxy/galaxy-z-fold5",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Flip5",
+   "slug": "galaxy/galaxy-z-flip5",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy A55 5G",
+   "slug": "galaxy/galaxy-a55-5g",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Galaxy A54 5G",
+   "slug": "galaxy/galaxy-a54-5g",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Galaxy A25 5G",
+   "slug": "galaxy/galaxy-a25-5g",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Galaxy S25 Ultra",
+   "slug": "galaxy/galaxy-s25-ultra",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Galaxy S25",
+   "slug": "galaxy/galaxy-s25",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Fold7",
+   "slug": "galaxy/galaxy-z-fold7",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Flip7",
+   "slug": "galaxy/galaxy-z-flip7",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Fold4",
+   "slug": "galaxy/galaxy-z-fold4",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Flip4",
+   "slug": "galaxy/galaxy-z-flip4",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Fold3",
+   "slug": "galaxy/galaxy-z-fold3",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Flip3",
+   "slug": "galaxy/galaxy-z-flip3",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Galaxy S21 Ultra",
+   "slug": "galaxy/galaxy-s21-ultra",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy S21",
+   "slug": "galaxy/galaxy-s21",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Galaxy A53 5G",
+   "slug": "galaxy/galaxy-a53-5g",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Galaxy A23 5G",
+   "slug": "galaxy/galaxy-a23-5g",
+   "storages": [
+    "64GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 9 Pro XL",
+   "slug": "pixel/pixel-9-pro-xl",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Google Pixel 9 Pro",
+   "slug": "pixel/pixel-9-pro",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 9",
+   "slug": "pixel/pixel-9",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 8 Pro",
+   "slug": "pixel/pixel-8-pro",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 8",
+   "slug": "pixel/pixel-8",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 8a",
+   "slug": "pixel/pixel-8a",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 7 Pro",
+   "slug": "pixel/pixel-7-pro",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 7",
+   "slug": "pixel/pixel-7",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 7a",
+   "slug": "pixel/pixel-7a",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 6a",
+   "slug": "pixel/pixel-6a",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 10 Pro XL",
+   "slug": "pixel/pixel-10-pro-xl",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Google Pixel 10 Pro",
+   "slug": "pixel/pixel-10-pro",
+   "storages": [
+    "128GB",
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Google Pixel 10",
+   "slug": "pixel/pixel-10",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 9a",
+   "slug": "pixel/pixel-9a",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 6 Pro",
+   "slug": "pixel/pixel-6-pro",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 6",
+   "slug": "pixel/pixel-6",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Xperia 1 VI",
+   "slug": "xperia/xperia-1-vi",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Xperia 1 V",
+   "slug": "xperia/xperia-1-v",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Xperia 5 V",
+   "slug": "xperia/xperia-5-v",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Xperia 10 VI",
+   "slug": "xperia/xperia-10-vi",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Xperia 10 V",
+   "slug": "xperia/xperia-10-v",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Xperia 1 VII",
+   "slug": "xperia/xperia-1-vii",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Xperia 10 VII",
+   "slug": "xperia/xperia-10-vii",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Xperia 1 IV",
+   "slug": "xperia/xperia-1-iv",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Xperia 5 IV",
+   "slug": "xperia/xperia-5-iv",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Xperia 10 IV",
+   "slug": "xperia/xperia-10-iv",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "AQUOS R9",
+   "slug": "aquos/aquos-r9",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "AQUOS R8 pro",
+   "slug": "aquos/aquos-r8-pro",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "AQUOS R8",
+   "slug": "aquos/aquos-r8",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "AQUOS sense9",
+   "slug": "aquos/aquos-sense9",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "AQUOS sense8",
+   "slug": "aquos/aquos-sense8",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "AQUOS sense7",
+   "slug": "aquos/aquos-sense7",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "AQUOS wish4",
+   "slug": "aquos/aquos-wish4",
+   "storages": [
+    "64GB"
+   ]
+  },
+  {
+   "model": "AQUOS wish3",
+   "slug": "aquos/aquos-wish3",
+   "storages": [
+    "64GB"
+   ]
+  },
+  {
+   "model": "AQUOS R10",
+   "slug": "aquos/aquos-r10",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "AQUOS R9 pro",
+   "slug": "aquos/aquos-r9-pro",
+   "storages": [
+    "512GB"
+   ]
+  },
+  {
+   "model": "AQUOS R7",
+   "slug": "aquos/aquos-r7",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "AQUOS sense7 plus",
+   "slug": "aquos/aquos-sense7-plus",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "AQUOS wish5",
+   "slug": "aquos/aquos-wish5",
+   "storages": [
+    "64GB",
+    "128GB"
+   ]
+  },
+  {
+   "model": "AQUOS wish2",
+   "slug": "aquos/aquos-wish2",
+   "storages": [
+    "64GB"
+   ]
+  },
+  {
+   "model": "AQUOS wish",
+   "slug": "aquos/aquos-wish",
+   "storages": [
+    "64GB"
+   ]
+  },
+  {
+   "model": "OPPO Reno11 A",
+   "slug": "oppo/reno11-a",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "OPPO Reno10 Pro 5G",
+   "slug": "oppo/reno10-pro-5g",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "OPPO A3 5G",
+   "slug": "oppo/a3-5g",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Redmi Note 13 Pro 5G",
+   "slug": "xiaomi/redmi-note-13-pro-5g",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "Redmi 12 5G",
+   "slug": "xiaomi/redmi-12-5g",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Xiaomi 14 Ultra",
+   "slug": "xiaomi/xiaomi-14-ultra",
+   "storages": [
+    "512GB"
+   ]
+  },
+  {
+   "model": "OPPO Reno13 A",
+   "slug": "oppo/reno13-a",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "OPPO Reno9 A",
+   "slug": "oppo/reno9-a",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "OPPO Reno7 A",
+   "slug": "oppo/reno7-a",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "OPPO A79 5G",
+   "slug": "oppo/a79-5g",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "OPPO A77",
+   "slug": "oppo/a77",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Xiaomi 15 Ultra",
+   "slug": "xiaomi/xiaomi-15-ultra",
+   "storages": [
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Xiaomi 15",
+   "slug": "xiaomi/xiaomi-15",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Xiaomi 13T Pro",
+   "slug": "xiaomi/xiaomi-13t-pro",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Xiaomi 13T",
+   "slug": "xiaomi/xiaomi-13t",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "Xiaomi 12T Pro",
+   "slug": "xiaomi/xiaomi-12t-pro",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Redmi Note 14 Pro 5G",
+   "slug": "xiaomi/redmi-note-14-pro-5g",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "Redmi Note 13 Pro+ 5G",
+   "slug": "xiaomi/redmi-note-13-pro-plus-5g",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "Redmi Note 11 Pro 5G",
+   "slug": "xiaomi/redmi-note-11-pro-5g",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Redmi 12C",
+   "slug": "xiaomi/redmi-12c",
+   "storages": [
+    "64GB",
+    "128GB"
+   ]
+  },
+  {
+   "model": "Galaxy A36 5G",
+   "slug": "galaxy/galaxy-a36-5g",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "AQUOS sense10（6GBモデル）",
+   "slug": "aquos/aquos-sense10",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "AQUOS sense10（8GBモデル）",
+   "slug": "aquos/aquos-sense10",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "AQUOS sense6s SHG07",
+   "slug": "aquos/aquos-sense6s",
+   "storages": [
+    "64GB"
+   ]
+  },
+  {
+   "model": "Xiaomi 14T",
+   "slug": "xiaomi/xiaomi-14t",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "Xiaomi 14T Pro",
+   "slug": "xiaomi/xiaomi-14t-pro",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Xiaomi 15T Pro",
+   "slug": "xiaomi/xiaomi-15t-pro",
+   "storages": [
+    "256GB",
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Redmi Note 10T",
+   "slug": "xiaomi/redmi-note-10t",
+   "storages": [
+    "64GB"
+   ]
+  },
+  {
+   "model": "Redmi Note 11",
+   "slug": "xiaomi/redmi-note-11",
+   "storages": [
+    "64GB"
+   ]
+  },
+  {
+   "model": "Redmi 14C（4GBモデル）",
+   "slug": "xiaomi/redmi-14c",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Redmi 14C（8GBモデル）",
+   "slug": "xiaomi/redmi-14c",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "OPPO Find X8",
+   "slug": "oppo/find-x8",
+   "storages": [
+    "512GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 10 Pro Fold",
+   "slug": "pixel/pixel-10-pro-fold",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy S26 Ultra（16GBモデル）",
+   "slug": "galaxy/galaxy-s26-ultra",
+   "storages": [
+    "1TB"
+   ]
+  },
+  {
+   "model": "Galaxy S26 Ultra",
+   "slug": "galaxy/galaxy-s26-ultra",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy S26+",
+   "slug": "galaxy/galaxy-s26-plus",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy S26",
+   "slug": "galaxy/galaxy-s26",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Fold8 Ultra（16GBモデル）",
+   "slug": "galaxy/galaxy-z-fold8-ultra",
+   "storages": [
+    "1TB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Fold8 Ultra",
+   "slug": "galaxy/galaxy-z-fold8-ultra",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Fold8（16GBモデル）",
+   "slug": "galaxy/galaxy-z-fold8",
+   "storages": [
+    "1TB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Fold8",
+   "slug": "galaxy/galaxy-z-fold8",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Galaxy Z Flip8",
+   "slug": "galaxy/galaxy-z-flip8",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 11 Pro XL（16GBモデル）",
+   "slug": "pixel/pixel-11-pro-xl",
+   "storages": [
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Google Pixel 11 Pro XL",
+   "slug": "pixel/pixel-11-pro-xl",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 11 Pro（16GBモデル）",
+   "slug": "pixel/pixel-11-pro",
+   "storages": [
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "Google Pixel 11 Pro",
+   "slug": "pixel/pixel-11-pro",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 11",
+   "slug": "pixel/pixel-11",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "Google Pixel 10a",
+   "slug": "pixel/pixel-10a",
+   "storages": [
+    "128GB",
+    "256GB"
+   ]
+  },
+  {
+   "model": "Xperia 1 VIII",
+   "slug": "xperia/xperia-1-viii",
+   "storages": [
+    "512GB"
+   ]
+  },
+  {
+   "model": "AQUOS R11",
+   "slug": "aquos/aquos-r11",
+   "storages": [
+    "256GB",
+    "512GB"
+   ]
+  },
+  {
+   "model": "AQUOS sense11（12GBモデル）",
+   "slug": "aquos/aquos-sense11",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "AQUOS sense11",
+   "slug": "aquos/aquos-sense11",
+   "storages": [
+    "128GB"
+   ]
+  },
+  {
+   "model": "Xiaomi 17 Ultra",
+   "slug": "xiaomi/xiaomi-17-ultra",
+   "storages": [
+    "512GB",
+    "1TB"
+   ]
+  },
+  {
+   "model": "OPPO Reno15 A（12GBモデル）",
+   "slug": "oppo/reno15-a",
+   "storages": [
+    "256GB"
+   ]
+  },
+  {
+   "model": "OPPO Reno15 A",
+   "slug": "oppo/reno15-a",
+   "storages": [
+    "128GB"
+   ]
+  }
+ ]
+}

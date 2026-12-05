@@ -6,6 +6,11 @@
 やること:
   scripts/targets.json の対象機種について、買取サイトの価格表ページを
   サーバー側から取得し、取れた金額だけを prices.json に反映する。
+  あわせて scripts/usedlab_map.json の対応表にある機種は、ユーズドラボ
+  （イオシス・ゲオ・じゃんぱら・にこスマの販売価格を毎日集計する相場サイト）
+  の機種ページを1機種1回だけ取得し、全容量分の中古販売相場を反映する。
+  ブラウザ側のライブ取得（公開プロキシ経由）は不安定なため、金額表示の
+  本命はこのサーバー側収集であり、ライブ取得は補助という位置づけ。
 
 設計方針（重要）:
   - 取れた分だけ更新する。取得に失敗した機種・サイトは、前回の金額と
@@ -19,6 +24,7 @@
   python3 scripts/fetch_prices.py            # 取得して prices.json を更新
   python3 scripts/fetch_prices.py --dry-run  # 取得だけして、書き込まず差分表示
   python3 scripts/fetch_prices.py --only iosys   # 取得元を限定
+  python3 scripts/fetch_prices.py --only usedlab # ユーズドラボのみ
 
 依存: Python 3.9+ の標準ライブラリのみ（pip install 不要）。
 """
@@ -38,6 +44,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PRICES_PATH = ROOT / "prices.json"
 TARGETS_PATH = ROOT / "scripts" / "targets.json"
+USEDLAB_MAP_PATH = ROOT / "scripts" / "usedlab_map.json"
 
 JST = timezone(timedelta(hours=9))
 USER_AGENT = (
@@ -51,9 +58,11 @@ TIMEOUT_SEC = 25
 # 取得元の有効/無効。サイト構造が変わって壊れたらここで止められる。
 SOURCES_ENABLED = {
     "iosys": True,     # イオシス買取価格表（サーバー描画の表。第一候補）
+    "usedlab": True,   # ユーズドラボ相場（販売価格集計。対応表の機種のみ）
     "janpara": False,  # じゃんぱら買取検索は JavaScript 描画のため既定OFF（下記参照）
     "geo": False,      # ゲオ買取一覧は検索式＋ページ数が膨大なため既定OFF（下記参照）
 }
+USEDLAB_INTERVAL_SEC = 1.2  # ユーズドラボ取得時のリクエスト間隔
 
 
 def today_jst() -> str:
@@ -170,6 +179,189 @@ def fetch_iosys_price(model: str, storage: str, slug: str, family: str) -> dict 
 # 既存スナップショットが保持される。
 # ---------------------------------------------------------------------------
 
+
+# ---------------------------------------------------------------------------
+# ユーズドラボ（https://used-lab.jp/）— 中古販売相場の自動取得
+# イオシス・ゲオ・じゃんぱら・にこスマの販売価格を毎日集計した相場ページが
+# 機種ごとにあり、本文テキストに
+#   「12月5日の相場（税込） ¥59,180 最安値¥44,980〜最高値¥66,980
+#     Galaxy S23 256GB／128件から算出」
+# のような見出し（代表容量の中央値）と、容量ごとの「月別平均価格」がある。
+# ページが実在する機種だけを scripts/usedlab_map.json に対応表として持ち、
+# 1ページを1回だけ取得して全容量分を prices.json の market に反映する。
+# ページが無い機種・容量が無い容量については金額を作らない。
+# ---------------------------------------------------------------------------
+
+USEDLAB_SOURCE_LABEL = "ユーズドラボ（イオシス・ゲオ・じゃんぱら・にこスマ販売価格集計）"
+
+
+def _norm_label(s: str) -> str:
+    s = s.lower()
+    s = re.sub(r"[\s　]+", "", s)
+    for ch in "（）()・･":
+        s = s.replace(ch, "")
+    return s
+
+
+def _model_variants(model: str) -> list:
+    base = re.sub(r"（[^）]*）\s*$", "", model).strip()
+    variants = [base]
+    if base.startswith("Google "):
+        variants.append(base[len("Google "):])
+    v = re.sub(r"[()（）]", "", base)
+    if v not in variants:
+        variants.append(v)
+    # キャリア型番つきの機種名（例: AQUOS sense6s SHG07）は、型番を落とした
+    # 表記でも照合する（相場ページの見出しには型番が付かないため）
+    toks = base.split(" ")
+    if len(toks) > 1 and re.match(r"^([A-Z]{1,4}-?[A-Z0-9]{1,3}\d[A-Z0-9]*|\d{3}[A-Z]{2})$", toks[-1]):
+        v2 = " ".join(toks[:-1])
+        if v2 not in variants:
+            variants.append(v2)
+    return variants
+
+
+def _label_matches(label: str, model: str) -> bool:
+    ln = _norm_label(label)
+    for v in _model_variants(model):
+        vn = _norm_label(v)
+        if not vn:
+            continue
+        i = ln.find(vn)
+        if i < 0:
+            continue
+        nxt = ln[i + len(vn): i + len(vn) + 1]
+        if nxt and re.match(r"[a-z+]", nxt):
+            continue  # 後ろに英字が続く = 別モデル（Pro Max / Ultra 等）
+        return True
+    return False
+
+
+def parse_usedlab_page(html_text: str, model: str) -> dict | None:
+    """ユーズドラボの機種ページHTMLから相場データを抽出する。取れなければ None。"""
+    text = re.sub(r"\s+", " ", strip_tags(html_text))
+    head = re.search(
+        r"(\d{1,2})月(\d{1,2})日\s*の?相場（税込）\s*¥\s*([\d,]+)\s*"
+        r"最安値\s*¥\s*([\d,]+)\s*[〜~]\s*最高値\s*¥\s*([\d,]+)\s*"
+        r"(.+?)\s*[／/]\s*([\d,]+)\s*件から算出",
+        text,
+    )
+    if not head:
+        return None
+    label = head.group(6).strip()
+    if not _label_matches(label, model):
+        log(f"  WARN ユーズドラボ: 見出しの機種名が一致しません（{label}）")
+        return None
+    sm = re.search(r"(\d+(?:GB|TB))", label, flags=re.I)
+    head_storage = sm.group(1).upper() if sm else ""
+    year = datetime.now(JST).year
+    di = text.find("日別価格データ")
+    if di > -1:
+        ym = re.search(r"(\d{4})/\d{1,2}/\d{1,2}", text[di:di + 400])
+        if ym:
+            year = int(ym.group(1))
+    monthly: dict = {}
+    sections = []
+    # 実ページでは「128GBの 月別平均価格」のように間に空白が入ることがある
+    for smatch in re.finditer(r"(?:(\d+(?:GB|TB))の\s*)?月別平均価格", text, flags=re.I):
+        sections.append(((smatch.group(1) or head_storage).upper(), smatch.start()))
+    for i, (stg, start) in enumerate(sections):
+        if not stg or stg in monthly:
+            continue  # 最初に見つかった（容量明記ありの）セクションを優先
+        end = sections[i + 1][1] if i + 1 < len(sections) else len(text)
+        seg = text[start:min(end, start + 200)]  # 見出し直後の行だけを見る
+        rm = re.search(
+            r"(\d{4})年(\d{1,2})月\s*¥\s*([\d,]+)\s*¥\s*([\d,]+)\s*[〜~]\s*¥\s*([\d,]+)",
+            seg,
+        )
+        if rm:
+            monthly[stg] = {
+                "ym": f"{rm.group(1)}年{int(rm.group(2))}月",
+                "avg": int(rm.group(3).replace(",", "")),
+                "low": int(rm.group(4).replace(",", "")),
+                "high": int(rm.group(5).replace(",", "")),
+            }
+
+    def num(s: str) -> int:
+        return int(s.replace(",", ""))
+
+    return {
+        "median": num(head.group(3)),
+        "low": num(head.group(4)),
+        "high": num(head.group(5)),
+        "count": num(head.group(7)),
+        "date_label": f"{year}年{int(head.group(1))}月{int(head.group(2))}日",
+        "head_storage": head_storage,
+        "monthly": monthly,
+    }
+
+
+def usedlab_market_item(parsed: dict, storage: str) -> dict | None:
+    """容量に対応する market エントリを作る。データが無い容量は None。"""
+    st = storage.upper()
+    if parsed["head_storage"] and st == parsed["head_storage"]:
+        return {
+            "label": "中古販売相場（中央値）",
+            "price": yen(parsed["median"]),
+            "note": f"{parsed['date_label']}時点・{parsed['count']}件集計",
+            "source": USEDLAB_SOURCE_LABEL,
+        }
+    mo = parsed["monthly"].get(st)
+    if mo:
+        return {
+            "label": "中古販売相場（月別平均）",
+            "price": yen(mo["avg"]),
+            "note": f"{mo['ym']}の平均・範囲 {yen(mo['low'])}〜{yen(mo['high'])}",
+            "source": USEDLAB_SOURCE_LABEL,
+        }
+    return None
+
+
+def run_usedlab(prices: dict, updated_keys: list, skipped: list) -> None:
+    """usedlab_map.json の全機種について相場を取得し prices に反映する。"""
+    if not USEDLAB_MAP_PATH.exists():
+        log("ユーズドラボ: scripts/usedlab_map.json が無いためスキップします。")
+        return
+    doc = json.loads(USEDLAB_MAP_PATH.read_text(encoding="utf-8"))
+    targets = doc.get("targets", [])
+    by_slug: dict = {}
+    for t in targets:
+        by_slug.setdefault(t["slug"], []).append(t)
+    log(f"ユーズドラボ対象: {len(targets)} 機種 / {len(by_slug)} ページ")
+    for slug, group in by_slug.items():
+        url = f"https://used-lab.jp/{slug}"
+        log(f"- ユーズドラボ: {url}（{len(group)} 機種分）")
+        page = fetch_text(url)
+        if page is None:
+            for t in group:
+                skipped.append(t["model"] + " (usedlab)")
+            time.sleep(USEDLAB_INTERVAL_SEC)
+            continue
+        parsed = parse_usedlab_page(page, group[0]["model"])
+        if parsed is None:
+            log("  WARN ユーズドラボ: 相場データが抽出できませんでした（構造変更の可能性）")
+            for t in group:
+                skipped.append(t["model"] + " (usedlab)")
+            time.sleep(USEDLAB_INTERVAL_SEC)
+            continue
+        for t in group:
+            for storage in t.get("storages", []):
+                item = usedlab_market_item(parsed, storage)
+                if item is None:
+                    continue
+                key = f"{t['model']}|{storage}"
+                entry = prices.get(key)
+                if entry is None:
+                    entry = {"date": f"{today_jst()} 自動取得"}
+                    prices[key] = entry
+                if entry.get("market") != item:
+                    entry["market"] = item
+                    if key not in updated_keys:
+                        updated_keys.append(key)
+                    log(f"  OK {key} -> {item['price']}（{item['label']}）")
+        time.sleep(USEDLAB_INTERVAL_SEC)
+
+
 def upsert_buy(entry: dict, new_item: dict) -> bool:
     """entry['buy'] 内の同サイト行を置き換える。変化があれば True。"""
     buy = entry.setdefault("buy", [])
@@ -186,7 +378,7 @@ def upsert_buy(entry: dict, new_item: dict) -> bool:
 def main() -> int:
     ap = argparse.ArgumentParser(description="買取価格を自動取得して prices.json を更新する")
     ap.add_argument("--dry-run", action="store_true", help="書き込まず、差分だけ表示する")
-    ap.add_argument("--only", choices=["iosys"], default=None, help="取得元を限定する")
+    ap.add_argument("--only", choices=["iosys", "usedlab"], default=None, help="取得元を限定する")
     args = ap.parse_args()
 
     if not PRICES_PATH.exists():
@@ -206,6 +398,9 @@ def main() -> int:
     skipped: list[str] = []
 
     use_iosys = SOURCES_ENABLED["iosys"] and (args.only in (None, "iosys"))
+    use_usedlab = SOURCES_ENABLED["usedlab"] and (args.only in (None, "usedlab"))
+    if use_usedlab:
+        run_usedlab(prices, updated_keys, skipped)
 
     for t in targets:
         key = t["key"]

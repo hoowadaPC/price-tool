@@ -1240,9 +1240,17 @@ loadExternalPrices();
 // 取得元は2つ:
 //  - プライスランク (price-rank.com): 中古ショップ等の掲載価格を横断集計。
 //    商品ページの掲載アイテム（中古・最安順）から、機種・容量が一致する
-//    ものだけを拾い、店舗ごとの最安値を出す。
+//    ものだけを拾い、店舗ごとの最安値を出す。検索が単一ヒットだと商品
+//    ページへ直接リダイレクトされるため、その場合は canonical の ID で
+//    そのまま商品ページとして解析する。
 //  - ユーズドラボ (used-lab.jp): イオシス・ゲオ・じゃんぱら・にこスマの
 //    販売価格を毎日集計した相場（中央値・最安〜最高・件数）。
+//    ページが実在する機種は UL_SLUG_MAP（サイトマップで実在確認した
+//    対応表）で引き、無い機種は取りに行かない。
+// なお金額表示の本命はサーバー側収集（GitHub Actions が used-lab.jp 等から
+// 集めて prices.json に入れたスナップショット）で、ライブ取得は補助。
+// ライブ取得の失敗要因は、集計サイト側にページが無いこと、公開プロキシの
+// 不調（522・タイムアウト・レート制限）が大半を占める。
 var LIVE_CACHE = {};   // key: model|storage -> {pr, ul, fetchedAt}
 // 端末内に残すライブ取得キャッシュ（ページを開き直しても前回分を即表示するため）
 var LIVE_PERSIST_KEY = "hardoff_live_cache_v2";
@@ -1272,6 +1280,7 @@ try { PR_ID_CACHE = JSON.parse(localStorage.getItem("hardoff_pr_ids_v1") || "{}"
 var CORS_PROXY_BUILDERS = [
   function (u) { return "https://api.allorigins.win/raw?url=" + encodeURIComponent(u); },
   function (u) { return "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u); },
+  function (u) { return "https://api.cors.lol/?url=" + encodeURIComponent(u); },
   function (u) { return "https://api.allorigins.win/get?url=" + encodeURIComponent(u); },
   function (u) { return "https://r.jina.ai/" + u; }
 ];
@@ -1302,7 +1311,7 @@ function fetchViaProxies(url, validate) {
   // 高速化: 順番に試すと遅いプロキシ1つで最大15秒待たされるため、
   // 全プロキシへ同時に投げて、最初に正しい内容を返したものを採用する。
   function attempt(idx) {
-    return fetchTextWithTimeout(CORS_PROXY_BUILDERS[idx](url), 8000).then(function (txt) {
+    return fetchTextWithTimeout(CORS_PROXY_BUILDERS[idx](url), 15000).then(function (txt) {
       if (validate && !validate(txt)) throw new Error("invalid content");
       return txt;
     });
@@ -1326,10 +1335,14 @@ function fetchViaProxies(url, validate) {
   });
 }
 function validPrHtml(t) {
-  return !!t && t.length > 2000 && t.indexOf("Access Denied") < 0 && (t.indexOf("pr-sic") > -1 || t.indexOf("最安値") > -1);
+  // 商品ページの掲載アイテム構造（pr-sic）が無い応答は採用しない。
+  // テキスト化プロキシ（Jina等）は構造が落ちて解析できないため、これで弾く。
+  return !!t && t.length > 2000 && t.indexOf("Access Denied") < 0 && t.indexOf("pr-sic") > -1;
 }
 function validUlHtml(t) {
-  return !!t && t.length > 800 && t.indexOf("Access Denied") < 0 && t.indexOf("相場") > -1;
+  // 見出しの定型（相場（税込）…件から算出）がある応答だけ採用する。
+  // HTMLでもJinaのテキストでも、定型が残っていれば解析できる。
+  return !!t && t.length > 800 && t.indexOf("Access Denied") < 0 && t.indexOf("相場（税込）") > -1 && t.indexOf("件から算出") > -1;
 }
 function stripHtmlText(html) {
   try {
@@ -1342,7 +1355,7 @@ function stripHtmlText(html) {
 function yenNum(s) { var n = parseInt(String(s || "").replace(/[^\d]/g, ""), 10); return isNaN(n) ? null : n; }
 function yenFmt(n) { return "¥" + Number(n).toLocaleString("ja-JP"); }
 function timeNowStr() { var d = new Date(); function p(x) { return ("0" + x).slice(-2); } return p(d.getHours()) + ":" + p(d.getMinutes()) + ":" + p(d.getSeconds()); }
-function normModelKey(s) { return String(s || "").toLowerCase().replace(/[\s　]+/g, "").replace(/[・･]/g, ""); }
+function normModelKey(s) { return String(s || "").toLowerCase().replace(/[\s　]+/g, "").replace(/[・･]/g, "").replace(/[（）()]/g, ""); }
 // タイトルが対象機種に一致するか（Pro Max等の別モデルを混ぜない）
 function titleMatchesModel(title, model) {
   var tn = normModelKey(title), mn = normModelKey(model);
@@ -1377,6 +1390,20 @@ function prSearchTitle(model) {
 }
 function parsePrSearchId(html, model) {
   var title = prSearchTitle(model);
+  // 実ページ形式: <a class="pr-item" href="/p/ID"> 内の .pr-item__title を先に見る
+  try {
+    var doc0 = new DOMParser().parseFromString(html, "text/html");
+    var anchors = doc0.querySelectorAll("a.pr-item");
+    for (var ai = 0; ai < anchors.length; ai++) {
+      var tEl0 = anchors[ai].querySelector(".pr-item__title");
+      if (!tEl0) continue;
+      var tx0 = (tEl0.textContent || "").replace(/\s+/g, " ").trim().replace(/\s*[\(（][^)）]*[\)）]\s*$/, "");
+      if (tx0 && normModelKey(tx0) === normModelKey(title)) {
+        var hm0 = (anchors[ai].getAttribute("href") || "").match(/\/p\/(\d+)/);
+        if (hm0) return hm0[1];
+      }
+    }
+  } catch (e) {}
   var re = /href="\/p\/(\d+)">\s*\d+位\s*([^<]+)</g, m;
   while ((m = re.exec(html)) !== null) {
     if (normModelKey(m[2].trim()) === normModelKey(title)) return m[1];
@@ -1473,6 +1500,15 @@ function fetchPriceRank(model, storage) {
   return fetchViaProxies("https://price-rank.com/p_search?keyword=" + encodeURIComponent(prSearchTitle(model)), function (t) {
     return !!t && t.length > 2000 && t.indexOf("/p/") > -1;
   }).then(function (html) {
+    // 検索が単一ヒットだと商品ページへ直接リダイレクトされる（AQUOS sense8等）。
+    // その場合は canonical / og:url の /p/ID を取り、受け取ったHTML自体を商品ページとして解析する。
+    var cm = html.match(/rel="canonical" href="[^"]*\/p\/(\d+)/) || html.match(/property="og:url" content="[^"]*\/p\/(\d+)/);
+    if (cm && html.indexOf("pr-sic") > -1) {
+      PR_ID_CACHE[model] = cm[1];
+      try { localStorage.setItem("hardoff_pr_ids_v1", JSON.stringify(PR_ID_CACHE)); } catch (e) {}
+      LIVE_RAW[model] = LIVE_RAW[model] || {}; LIVE_RAW[model].prHtml = html;
+      return parsePriceRank(html, model, storage, cm[1]);
+    }
     var pid = parsePrSearchId(html, model);
     if (!pid) return null;
     PR_ID_CACHE[model] = pid;
@@ -1484,8 +1520,14 @@ function fetchPriceRank(model, storage) {
 function slugifyShop(s) {
   return String(s || "").toLowerCase().replace(/\+/g, " plus ").replace(/[\s　]+/g, "-").replace(/^-+|-+$/g, "");
 }
+// ユーズドラボに相場ページが実在する機種の対応表（サイトマップで実在確認・2026-12-05）。
+// サーバー側収集（scripts/usedlab_map.json）と内容を一致させてある。
+var UL_SLUG_MAP = {"iPhone 18 Pro Max": "iphone/18promax", "iPhone 18 Pro": "iphone/18pro", "iPhone Duo": "iphone/duo", "iPhone 17 Pro Max": "iphone/17promax", "iPhone 17 Pro": "iphone/17pro", "iPhone Air": "iphone/air", "iPhone 17": "iphone/17normal", "iPhone 16e": "iphone/16e", "iPhone 16 Pro Max": "iphone/16promax", "iPhone 16 Pro": "iphone/16pro", "iPhone 16 Plus": "iphone/16plus", "iPhone 16": "iphone/16normal", "iPhone 15 Pro Max": "iphone/15promax", "iPhone 15 Pro": "iphone/15pro", "iPhone 15 Plus": "iphone/15plus", "iPhone 15": "iphone/15normal", "iPhone 14 Pro Max": "iphone/14promax", "iPhone 14 Pro": "iphone/14pro", "iPhone 14 Plus": "iphone/14plus", "iPhone 14": "iphone/14normal", "iPhone 13 Pro Max": "iphone/13promax", "iPhone 13 Pro": "iphone/13pro", "iPhone 13": "iphone/13normal", "iPhone 13 mini": "iphone/13mini", "iPhone 12 Pro Max": "iphone/12promax", "iPhone 12 Pro": "iphone/12pro", "iPhone 12": "iphone/12normal", "iPhone 12 mini": "iphone/12mini", "iPhone 11 Pro Max": "iphone/11promax", "iPhone 11 Pro": "iphone/11pro", "iPhone 11": "iphone/11normal", "iPhone SE (第3世代)": "iphone/se3", "iPhone SE (第2世代)": "iphone/se2", "Galaxy S24 Ultra": "galaxy/galaxy-s24-ultra", "Galaxy S24": "galaxy/galaxy-s24", "Galaxy S23 Ultra": "galaxy/galaxy-s23-ultra", "Galaxy S23": "galaxy/galaxy-s23", "Galaxy S22 Ultra": "galaxy/galaxy-s22-ultra", "Galaxy S22": "galaxy/galaxy-s22", "Galaxy Z Fold6": "galaxy/galaxy-z-fold6", "Galaxy Z Flip6": "galaxy/galaxy-z-flip6", "Galaxy Z Fold5": "galaxy/galaxy-z-fold5", "Galaxy Z Flip5": "galaxy/galaxy-z-flip5", "Galaxy A55 5G": "galaxy/galaxy-a55-5g", "Galaxy A54 5G": "galaxy/galaxy-a54-5g", "Galaxy A25 5G": "galaxy/galaxy-a25-5g", "Galaxy S25 Ultra": "galaxy/galaxy-s25-ultra", "Galaxy S25": "galaxy/galaxy-s25", "Galaxy Z Fold7": "galaxy/galaxy-z-fold7", "Galaxy Z Flip7": "galaxy/galaxy-z-flip7", "Galaxy Z Fold4": "galaxy/galaxy-z-fold4", "Galaxy Z Flip4": "galaxy/galaxy-z-flip4", "Galaxy Z Fold3": "galaxy/galaxy-z-fold3", "Galaxy Z Flip3": "galaxy/galaxy-z-flip3", "Galaxy S21 Ultra": "galaxy/galaxy-s21-ultra", "Galaxy S21": "galaxy/galaxy-s21", "Galaxy A53 5G": "galaxy/galaxy-a53-5g", "Galaxy A23 5G": "galaxy/galaxy-a23-5g", "Google Pixel 9 Pro XL": "pixel/pixel-9-pro-xl", "Google Pixel 9 Pro": "pixel/pixel-9-pro", "Google Pixel 9": "pixel/pixel-9", "Google Pixel 8 Pro": "pixel/pixel-8-pro", "Google Pixel 8": "pixel/pixel-8", "Google Pixel 8a": "pixel/pixel-8a", "Google Pixel 7 Pro": "pixel/pixel-7-pro", "Google Pixel 7": "pixel/pixel-7", "Google Pixel 7a": "pixel/pixel-7a", "Google Pixel 6a": "pixel/pixel-6a", "Google Pixel 10 Pro XL": "pixel/pixel-10-pro-xl", "Google Pixel 10 Pro": "pixel/pixel-10-pro", "Google Pixel 10": "pixel/pixel-10", "Google Pixel 9a": "pixel/pixel-9a", "Google Pixel 6 Pro": "pixel/pixel-6-pro", "Google Pixel 6": "pixel/pixel-6", "Xperia 1 VI": "xperia/xperia-1-vi", "Xperia 1 V": "xperia/xperia-1-v", "Xperia 5 V": "xperia/xperia-5-v", "Xperia 10 VI": "xperia/xperia-10-vi", "Xperia 10 V": "xperia/xperia-10-v", "Xperia 1 VII": "xperia/xperia-1-vii", "Xperia 10 VII": "xperia/xperia-10-vii", "Xperia 1 IV": "xperia/xperia-1-iv", "Xperia 5 IV": "xperia/xperia-5-iv", "Xperia 10 IV": "xperia/xperia-10-iv", "AQUOS R9": "aquos/aquos-r9", "AQUOS R8 pro": "aquos/aquos-r8-pro", "AQUOS R8": "aquos/aquos-r8", "AQUOS sense9": "aquos/aquos-sense9", "AQUOS sense8": "aquos/aquos-sense8", "AQUOS sense7": "aquos/aquos-sense7", "AQUOS wish4": "aquos/aquos-wish4", "AQUOS wish3": "aquos/aquos-wish3", "AQUOS R10": "aquos/aquos-r10", "AQUOS R9 pro": "aquos/aquos-r9-pro", "AQUOS R7": "aquos/aquos-r7", "AQUOS sense7 plus": "aquos/aquos-sense7-plus", "AQUOS wish5": "aquos/aquos-wish5", "AQUOS wish2": "aquos/aquos-wish2", "AQUOS wish": "aquos/aquos-wish", "OPPO Reno11 A": "oppo/reno11-a", "OPPO Reno10 Pro 5G": "oppo/reno10-pro-5g", "OPPO A3 5G": "oppo/a3-5g", "Redmi Note 13 Pro 5G": "xiaomi/redmi-note-13-pro-5g", "Redmi 12 5G": "xiaomi/redmi-12-5g", "Xiaomi 14 Ultra": "xiaomi/xiaomi-14-ultra", "OPPO Reno13 A": "oppo/reno13-a", "OPPO Reno9 A": "oppo/reno9-a", "OPPO Reno7 A": "oppo/reno7-a", "OPPO A79 5G": "oppo/a79-5g", "OPPO A77": "oppo/a77", "Xiaomi 15 Ultra": "xiaomi/xiaomi-15-ultra", "Xiaomi 15": "xiaomi/xiaomi-15", "Xiaomi 13T Pro": "xiaomi/xiaomi-13t-pro", "Xiaomi 13T": "xiaomi/xiaomi-13t", "Xiaomi 12T Pro": "xiaomi/xiaomi-12t-pro", "Redmi Note 14 Pro 5G": "xiaomi/redmi-note-14-pro-5g", "Redmi Note 13 Pro+ 5G": "xiaomi/redmi-note-13-pro-plus-5g", "Redmi Note 11 Pro 5G": "xiaomi/redmi-note-11-pro-5g", "Redmi 12C": "xiaomi/redmi-12c", "Galaxy A36 5G": "galaxy/galaxy-a36-5g", "AQUOS sense10（6GBモデル）": "aquos/aquos-sense10", "AQUOS sense10（8GBモデル）": "aquos/aquos-sense10", "AQUOS sense6s SHG07": "aquos/aquos-sense6s", "Xiaomi 14T": "xiaomi/xiaomi-14t", "Xiaomi 14T Pro": "xiaomi/xiaomi-14t-pro", "Xiaomi 15T Pro": "xiaomi/xiaomi-15t-pro", "Redmi Note 10T": "xiaomi/redmi-note-10t", "Redmi Note 11": "xiaomi/redmi-note-11", "Redmi 14C（4GBモデル）": "xiaomi/redmi-14c", "Redmi 14C（8GBモデル）": "xiaomi/redmi-14c", "OPPO Find X8": "oppo/find-x8", "Google Pixel 10 Pro Fold": "pixel/pixel-10-pro-fold", "Galaxy S26 Ultra（16GBモデル）": "galaxy/galaxy-s26-ultra", "Galaxy S26 Ultra": "galaxy/galaxy-s26-ultra", "Galaxy S26+": "galaxy/galaxy-s26-plus", "Galaxy S26": "galaxy/galaxy-s26", "Galaxy Z Fold8 Ultra（16GBモデル）": "galaxy/galaxy-z-fold8-ultra", "Galaxy Z Fold8 Ultra": "galaxy/galaxy-z-fold8-ultra", "Galaxy Z Fold8（16GBモデル）": "galaxy/galaxy-z-fold8", "Galaxy Z Fold8": "galaxy/galaxy-z-fold8", "Galaxy Z Flip8": "galaxy/galaxy-z-flip8", "Google Pixel 11 Pro XL（16GBモデル）": "pixel/pixel-11-pro-xl", "Google Pixel 11 Pro XL": "pixel/pixel-11-pro-xl", "Google Pixel 11 Pro（16GBモデル）": "pixel/pixel-11-pro", "Google Pixel 11 Pro": "pixel/pixel-11-pro", "Google Pixel 11": "pixel/pixel-11", "Google Pixel 10a": "pixel/pixel-10a", "Xperia 1 VIII": "xperia/xperia-1-viii", "AQUOS R11": "aquos/aquos-r11", "AQUOS sense11（12GBモデル）": "aquos/aquos-sense11", "AQUOS sense11": "aquos/aquos-sense11", "Xiaomi 17 Ultra": "xiaomi/xiaomi-17-ultra", "OPPO Reno15 A（12GBモデル）": "oppo/reno15-a", "OPPO Reno15 A": "oppo/reno15-a"};
 function usedLabSlug(model) {
   var m = String(model || "");
+  if (Object.prototype.hasOwnProperty.call(UL_SLUG_MAP, m)) return UL_SLUG_MAP[m];
+  var baseName = m.replace(/（[^）]*）\s*$/, "").trim();
+  if (baseName !== m && Object.prototype.hasOwnProperty.call(UL_SLUG_MAP, baseName)) return UL_SLUG_MAP[baseName];
   var ip = m.match(/^iPhone\s+(.+)$/);
   if (ip) {
     var rest = ip[1].trim();
@@ -1498,18 +1540,49 @@ function usedLabSlug(model) {
     }
     return null;
   }
+  var seM = m.match(/^iPhone SE \(第(\d)世代\)/);
+  if (seM) return "iphone/se" + seM[1] + "/";
   if (/^Galaxy\b/.test(m)) return "galaxy/galaxy-" + slugifyShop(m.replace(/^Galaxy\s+/, "")) + "/";
   if (/^Google Pixel\b/.test(m)) return "pixel/" + slugifyShop(m.replace(/^Google\s+/, "")) + "/";
   if (/^Xperia\b/.test(m)) return "xperia/" + slugifyShop(m) + "/";
   if (/^AQUOS\b/.test(m)) return "aquos/" + slugifyShop(m) + "/";
+  if (/^(Xiaomi|Redmi|Mi)\b/.test(m)) return "xiaomi/" + slugifyShop(m) + "/";
+  if (/^OPPO\b/.test(m)) return "oppo/" + slugifyShop(m.replace(/^OPPO\s+/, "")) + "/";
   return null;
+}
+// 見出しラベルと機種名の照合。サイト側の表記ゆれを許容する:
+//  - Pixel はページ側が「Pixel 8」のように Google を付けない
+//  - SE はページ側が「iPhone SE 第3世代」のように括弧を付けない
+//  - RAM違いモデル名の末尾「（○GBモデル）」は落として照合する
+function ulLabelOk(label, model) {
+  var variants = [];
+  function add(v) { v = String(v || "").trim(); if (v && variants.indexOf(v) < 0) variants.push(v); }
+  add(model);
+  add(String(model || "").replace(/（[^）]*）\s*$/, ""));
+  var b = variants.length > 1 ? variants[1] : variants[0];
+  if (b && b.indexOf("Google ") === 0) add(b.slice(7));
+  // キャリア型番つき機種名（例: AQUOS sense6s SHG07）は型番なしでも照合する
+  if (b) {
+    var toks = b.split(" ");
+    if (toks.length > 1 && /^([A-Z]{1,4}-?[A-Z0-9]{1,3}\d[A-Z0-9]*|\d{3}[A-Z]{2})$/.test(toks[toks.length - 1])) add(toks.slice(0, -1).join(" "));
+  }
+  var ln = normModelKey(label);
+  return variants.some(function (v) {
+    if (titleMatchesModel(label, v)) return true;
+    var vn = normModelKey(v);
+    if (!vn) return false;
+    var i = ln.indexOf(vn);
+    if (i < 0) return false;
+    var nxt = ln.charAt(i + vn.length);
+    return !(nxt && /[a-z+]/.test(nxt));
+  });
 }
 function parseUsedLab(raw, model, storage) {
   var text = stripHtmlText(raw).replace(/\s+/g, " ");
   var head = text.match(/(\d{1,2})月(\d{1,2})日\s*の?相場（税込）\s*¥\s*([\d,]+)\s*最安値\s*¥\s*([\d,]+)\s*[〜~]\s*最高値\s*¥\s*([\d,]+)\s*(.+?)\s*[／/]\s*([\d,]+)\s*件から算出/);
   if (!head) return null;
   var label = head[6].trim();
-  if (!titleMatchesModel(label, model) && normModelKey(label).indexOf(normModelKey(model)) < 0) return null;
+  if (!ulLabelOk(label, model)) return null;
   var sm = label.match(/(\d+(?:GB|TB))/i);
   var headStorage = sm ? sm[1].toUpperCase() : "";
   // 日別データの最新行から年を取る（無ければ今年）
@@ -1518,14 +1591,14 @@ function parseUsedLab(raw, model, storage) {
   if (di > -1) { var ym = text.slice(di, di + 400).match(/(\d{4})\/\d{1,2}\/\d{1,2}/); if (ym) year = parseInt(ym[1], 10); }
   // 月別平均（容量別の見出しがある場合は容量ごと、無い場合は見出し無し=ヘッドライン容量）
   var monthly = {};
-  var secRe = /(?:(\d+(?:GB|TB))の)?月別平均価格/g, smatch;
+  var secRe = /(?:(\d+(?:GB|TB))の\s*)?月別平均価格/g, smatch;
   var sections = [];
   while ((smatch = secRe.exec(text)) !== null) sections.push({ storage: smatch[1] ? smatch[1].toUpperCase() : headStorage, start: smatch.index });
   sections.forEach(function (sec, i) {
     var end = (i + 1 < sections.length) ? sections[i + 1].start : Math.min(text.length, sec.start + 1500);
     var seg = text.slice(sec.start, end);
     var rm = seg.match(/(\d{4})年(\d{1,2})月\s*¥\s*([\d,]+)\s*¥\s*([\d,]+)\s*[〜~]\s*¥\s*([\d,]+)/);
-    if (rm && sec.storage) monthly[sec.storage] = { ym: rm[1] + "年" + (+rm[2]) + "月", avg: yenNum(rm[3]), low: yenNum(rm[4]), high: yenNum(rm[5]) };
+    if (rm && sec.storage && !monthly[sec.storage]) monthly[sec.storage] = { ym: rm[1] + "年" + (+rm[2]) + "月", avg: yenNum(rm[3]), low: yenNum(rm[4]), high: yenNum(rm[5]) };
   });
   // 集計元ショップへの実リンク（ページ内のアフィリエイト転送先から復元）
   var shops = [], seenShop = {};
@@ -1641,7 +1714,7 @@ function renderLiveBox() {
     return;
   }
   if (st.status === "error") {
-    box.innerHTML = '<div class="live-box"><div class="live-head">📡 中古ショップ販売価格（ライブ取得）</div><p class="live-err">ライブ取得できませんでした（通信環境・取得先の制限など）。金額は下のスナップショットと各サイトへのリンクで確認してください。</p><button type="button" class="live-retry" id="liveRetry">🔄 再取得する</button></div>';
+    box.innerHTML = '<div class="live-box"><div class="live-head">📡 中古ショップ販売価格（ライブ取得）</div><p class="live-err">ライブ取得できませんでした（集計サイトにこの機種のページが無い・通信環境・取得先の制限など）。金額は下のスナップショットと各サイトへのリンクで確認してください。</p><button type="button" class="live-retry" id="liveRetry">🔄 再取得する</button></div>';
     var rb = $("liveRetry"); if (rb) rb.addEventListener("click", function () { scheduleLiveFetch(true); });
     return;
   }
@@ -1657,6 +1730,10 @@ function renderLiveBox() {
     } else if (t.storage && ul.monthly && ul.monthly[String(t.storage).toUpperCase()]) {
       var mo = ul.monthly[String(t.storage).toUpperCase()];
       h += '<div class="snap market-main"><small>中古相場（月別平均）— ユーズドラボ（イオシス・ゲオ・じゃんぱら・にこスマ集計）</small><strong>' + yenFmt(mo.avg) + '</strong><span>' + escapeHtml(mo.ym) + "の平均・範囲 " + yenFmt(mo.low) + " 〜 " + yenFmt(mo.high) + "（容量 " + escapeHtml(t.storage) + "）</span></div>";
+    } else if (ul.headStorage && ul.median) {
+      // 選択中の容量の集計が無い機種では、代表容量の相場を「参考」として明示して出す
+      // （以前は取得できていても何も表示されず、失敗に見えていた）
+      h += '<div class="snap market-main"><small>中古相場（中央値・代表容量 ' + escapeHtml(ul.headStorage) + '）— ユーズドラボ（イオシス・ゲオ・じゃんぱら・にこスマ集計）</small><strong>' + yenFmt(ul.median) + '</strong><span>最安 ' + yenFmt(ul.low) + " 〜 最高 " + yenFmt(ul.high) + "・" + ul.count + "件・" + escapeHtml(ul.dateLabel) + "時点（選択中の容量 " + escapeHtml(t.storage || "") + " の集計がないため代表容量を表示）</span></div>";
     }
   }
   if (pr) {
