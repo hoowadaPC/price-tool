@@ -1,936 +1,959 @@
 {
-  "updated_at": "2026-12-08",
-  "matrix_updated_at": "2026-12-08",
-  "note": "メモリ・SSDの相場表です。上のマトリクス表（容量×種類）の販売価格は、AKIBA PC Hotline! の相場調査（メモリ／SSD／HDD、月2回）の最新記事から自動計算して、毎日（スマホ価格と同じ 12:17／17:45）に自動更新します。計算式: メモリ＝調査の平均値（1枚あたり）×0.6、SSD＝容量ごとのモデル平均値の中央値×0.6（最安モデルの2倍を超える高額モデルは除外）、HDD＝同中央値×0.4。100円単位（1,000円未満は50円単位）に丸めます。買取価格は店の掛率（元Excel表から算出した parts.json の buy_rates）で、販売価格から自動計算します（買取＝販売×掛率）。調査に対象が無いセル（DDR3、M.2 SATA、2.5 HDD、メモリ4GB、SSD/HDDの一部容量など）は前回の販売価格を保持します。斜線セルは自動で埋めません。安全装置として、計算値が前回値の±50%を超えるセルは自動反映せず保持し、parts.json の sale_auto.held に記録します（今回: 4TB M.2 NVMe は計算値¥102,600が前回¥55,000の+87%のため保持）。係数や掛率を変えたいときは parts.json の sale_auto.rule／buy_rates を編集してください（スクリプト側の正本は scripts/fetch_parts.py の SALE_RULE／BUY_RATES）。下の「自動取得の相場（参考）」は、パソコン工房買取の公開価格表から自動取得できた分だけを入れます（取得できない項目は空欄のまま＝金額を作りません）。",
-  "matrices": {
-    "storage": {
-      "title": "SSD/HDD",
-      "columns": [
-        "M.2 NVMe",
-        "M.2 SATA",
-        "2.5 SSD",
-        "2.5 HDD",
-        "3.5 HDD"
-      ],
-      "rows": [
-        {
-          "capacity": "64GB",
-          "sale": [
-            1500,
-            1000,
-            1000,
-            null,
-            null
-          ],
-          "buy": [
-            500,
-            400,
-            300,
-            null,
-            null
-          ]
-        },
-        {
-          "capacity": "120GB〜128GB",
-          "sale": [
-            3000,
-            2000,
-            3300,
-            300,
-            500
-          ],
-          "buy": [
-            950,
-            1100,
-            1200,
-            50,
-            100
-          ]
-        },
-        {
-          "capacity": "240GB〜256GB",
-          "sale": [
-            5900,
-            5000,
-            4800,
-            500,
-            1000
-          ],
-          "buy": [
-            2400,
-            1700,
-            1600,
-            100,
-            250
-          ]
-        },
-        {
-          "capacity": "257GB〜499GB",
-          "sale": [
-            null,
-            null,
-            8800,
-            1000,
-            1500
-          ],
-          "buy": [
-            null,
-            null,
-            3500,
-            250,
-            450
-          ]
-        },
-        {
-          "capacity": "500GB〜512GB",
-          "sale": [
-            10200,
-            9000,
-            8400,
-            1500,
-            2000
-          ],
-          "buy": [
-            4200,
-            3400,
-            3400,
-            450,
-            550
-          ]
-        },
-        {
-          "capacity": "513GB〜959GB",
-          "sale": [
-            null,
-            null,
-            null,
-            2000,
-            3000
-          ],
-          "buy": [
-            null,
-            null,
-            null,
-            650,
-            900
-          ]
-        },
-        {
-          "capacity": "960GB〜1TB",
-          "sale": [
-            18900,
-            16000,
-            14000,
-            3000,
-            4000
-          ],
-          "buy": [
-            8100,
-            5800,
-            5300,
-            1200,
-            1600
-          ]
-        },
-        {
-          "capacity": "2TB",
-          "sale": [
-            45000,
-            26000,
-            30400,
-            5000,
-            9000
-          ],
-          "buy": [
-            19400,
-            8600,
-            11600,
-            2500,
-            3900
-          ]
-        },
-        {
-          "capacity": "3TB",
-          "sale": [
-            40000,
-            33000,
-            33000,
-            6000,
-            10000
-          ],
-          "buy": [
-            20000,
-            10900,
-            13200,
-            2600,
-            4700
-          ]
-        },
-        {
-          "capacity": "4TB",
-          "sale": [
-            55000,
-            38000,
-            63100,
-            7500,
-            12700
-          ],
-          "buy": [
-            30800,
-            16300,
-            27100,
-            3000,
-            5800
-          ]
-        }
-      ]
+ "updated_at": "2026-12-08",
+ "matrix_updated_at": "2026-12-08",
+ "note": "金額表の本体はこのファイルです。メモリ・SSDの金額表（matrices／buy_rates／notes／items／sale_auto）は、プログラム（index.html）とは別のファイルである、この parts.json にだけ入っています。index.html には金額データを入れていません。プログラムを更新するときは index.html だけを差し替えてください。このファイルを新しいセットの同名ファイルで上書きすると、自動更新された金額や掛率の編集が初期値に戻ってしまいます（上書き禁止。models.json／prices.json と同じ扱い）。このファイルを更新するのは GitHub Actions の自動更新（scripts/fetch_parts.py）と、掛率・係数を変えるときの手編集だけです。 メモリ・SSDの相場表です。上のマトリクス表（容量×種類）の販売価格は、AKIBA PC Hotline! の相場調査（メモリ／SSD／HDD、月2回）の最新記事から自動計算して、毎日（スマホ価格と同じ 12:17／17:45）に自動更新します。計算式: メモリ＝調査の平均値（1枚あたり）×0.6、SSD＝容量ごとのモデル平均値の中央値×0.6（最安モデルの2倍を超える高額モデルは除外）、HDD＝同中央値×0.4。100円単位（1,000円未満は50円単位）に丸めます。買取価格は店の掛率（元Excel表から算出した parts.json の buy_rates）で、販売価格から自動計算します（買取＝販売×掛率）。調査に対象が無いセル（DDR3、M.2 SATA、2.5 HDD、メモリ4GB、SSD/HDDの一部容量など）は前回の販売価格を保持します。斜線セルは自動で埋めません。安全装置として、計算値が前回値の±50%を超えるセルは自動反映せず保持し、parts.json の sale_auto.held に記録します（今回: 4TB M.2 NVMe は計算値¥102,600が前回¥55,000の+87%のため保持）。係数や掛率を変えたいときは parts.json の sale_auto.rule／buy_rates を編集してください（スクリプト側の正本は scripts/fetch_parts.py の SALE_RULE／BUY_RATES）。下の「自動取得の相場（参考）」は、パソコン工房買取の公開価格表から自動取得できた分だけを入れます（取得できない項目は空欄のまま＝金額を作りません）。 【2026-12-08 手動見直し】manual_revision に記録の通り、AKIBA調査対象外セルの販売価格を中古ショップの現行価格で見直し、買取は全セル再計算した。この見直しを反映するには parts.json 自体の差し替えが必要（今回は例外的に parts.json もアップロード対象）。",
+ "matrices": {
+  "storage": {
+   "title": "SSD/HDD",
+   "columns": [
+    "M.2 NVMe",
+    "M.2 SATA",
+    "2.5 SSD",
+    "2.5 HDD",
+    "3.5 HDD"
+   ],
+   "rows": [
+    {
+     "capacity": "64GB",
+     "sale": [
+      1500,
+      1000,
+      1500,
+      null,
+      null
+     ],
+     "buy": [
+      500,
+      400,
+      450,
+      null,
+      null
+     ]
     },
-    "memory": {
-      "title": "メモリ",
-      "columns": [
-        "DDR3 DSP",
-        "DDR3 Note",
-        "DDR4 DSP",
-        "DDR4 Note",
-        "DDR5 DSP",
-        "DDR5 Note"
-      ],
-      "rows": [
-        {
-          "capacity": "4GB",
-          "sale": [
-            500,
-            800,
-            2500,
-            2500,
-            null,
-            null
-          ],
-          "buy": [
-            100,
-            100,
-            1000,
-            1000,
-            null,
-            null
-          ]
-        },
-        {
-          "capacity": "8GB",
-          "sale": [
-            1500,
-            1800,
-            5100,
-            7600,
-            12300,
-            11000
-          ],
-          "buy": [
-            300,
-            300,
-            2300,
-            3300,
-            5700,
-            5500
-          ]
-        },
-        {
-          "capacity": "16GB",
-          "sale": [
-            3000,
-            3000,
-            10000,
-            10600,
-            22600,
-            26800
-          ],
-          "buy": [
-            500,
-            500,
-            5000,
-            4800,
-            9700,
-            13400
-          ]
-        },
-        {
-          "capacity": "32GB",
-          "sale": [
-            5000,
-            5000,
-            34200,
-            26400,
-            44900,
-            49100
-          ],
-          "buy": [
-            800,
-            800,
-            17100,
-            13200,
-            19800,
-            22100
-          ]
-        },
-        {
-          "capacity": "64GB",
-          "sale": [
-            null,
-            null,
-            45000,
-            40000,
-            139500,
-            120900
-          ],
-          "buy": [
-            null,
-            null,
-            23000,
-            21200,
-            78100,
-            64100
-          ]
-        }
-      ]
+    {
+     "capacity": "120GB〜128GB",
+     "sale": [
+      3000,
+      2000,
+      3300,
+      500,
+      1000
+     ],
+     "buy": [
+      950,
+      1100,
+      1200,
+      100,
+      200
+     ]
+    },
+    {
+     "capacity": "240GB〜256GB",
+     "sale": [
+      5900,
+      5000,
+      4800,
+      800,
+      1000
+     ],
+     "buy": [
+      2400,
+      1700,
+      1600,
+      150,
+      250
+     ]
+    },
+    {
+     "capacity": "257GB〜499GB",
+     "sale": [
+      null,
+      null,
+      8800,
+      1000,
+      1500
+     ],
+     "buy": [
+      null,
+      null,
+      3500,
+      250,
+      450
+     ]
+    },
+    {
+     "capacity": "500GB〜512GB",
+     "sale": [
+      10200,
+      9000,
+      8400,
+      1500,
+      2000
+     ],
+     "buy": [
+      4200,
+      3400,
+      3400,
+      450,
+      550
+     ]
+    },
+    {
+     "capacity": "513GB〜959GB",
+     "sale": [
+      null,
+      null,
+      null,
+      2000,
+      3000
+     ],
+     "buy": [
+      null,
+      null,
+      null,
+      650,
+      900
+     ]
+    },
+    {
+     "capacity": "960GB〜1TB",
+     "sale": [
+      18900,
+      16000,
+      14000,
+      3000,
+      4000
+     ],
+     "buy": [
+      8100,
+      5800,
+      5300,
+      1200,
+      1600
+     ]
+    },
+    {
+     "capacity": "2TB",
+     "sale": [
+      45000,
+      26000,
+      30400,
+      5000,
+      9000
+     ],
+     "buy": [
+      19400,
+      8600,
+      11600,
+      2500,
+      3900
+     ]
+    },
+    {
+     "capacity": "3TB",
+     "sale": [
+      40000,
+      33000,
+      33000,
+      6000,
+      10000
+     ],
+     "buy": [
+      20000,
+      10900,
+      13200,
+      2600,
+      4700
+     ]
+    },
+    {
+     "capacity": "4TB",
+     "sale": [
+      55000,
+      38000,
+      63100,
+      7500,
+      12700
+     ],
+     "buy": [
+      30800,
+      16300,
+      27100,
+      3000,
+      5800
+     ]
     }
+   ]
   },
-  "buy_rates": {
-    "note": "買取価格 = 販売価格 × この掛率（元Excel表の買取÷販売から算出）。100円単位に四捨五入（1,000円未満は50円単位）。null は元表で斜線＝買取も斜線。",
-    "storage": {
-      "columns": [
-        "M.2 NVMe",
-        "M.2 SATA",
-        "2.5 SSD",
-        "2.5 HDD",
-        "3.5 HDD"
-      ],
-      "rates": [
-        [
-          0.33,
-          0.4,
-          0.3,
-          null,
-          null
-        ],
-        [
-          0.32,
-          0.53,
-          0.36,
-          0.17,
-          0.2
-        ],
-        [
-          0.4,
-          0.33,
-          0.33,
-          0.2,
-          0.25
-        ],
-        [
-          null,
-          null,
-          0.4,
-          0.25,
-          0.3
-        ],
-        [
-          0.41,
-          0.38,
-          0.4,
-          0.3,
-          0.27
-        ],
-        [
-          null,
-          null,
-          null,
-          0.33,
-          0.3
-        ],
-        [
-          0.43,
-          0.36,
-          0.38,
-          0.4,
-          0.4
-        ],
-        [
-          0.43,
-          0.33,
-          0.38,
-          0.5,
-          0.43
-        ],
-        [
-          0.5,
-          0.33,
-          0.4,
-          0.43,
-          0.47
-        ],
-        [
-          0.56,
-          0.43,
-          0.43,
-          0.4,
-          0.46
-        ]
-      ]
+  "memory": {
+   "title": "メモリ",
+   "columns": [
+    "DDR3 DSP",
+    "DDR3 Note",
+    "DDR4 DSP",
+    "DDR4 Note",
+    "DDR5 DSP",
+    "DDR5 Note"
+   ],
+   "rows": [
+    {
+     "capacity": "4GB",
+     "sale": [
+      500,
+      500,
+      2500,
+      2500,
+      null,
+      null
+     ],
+     "buy": [
+      100,
+      50,
+      1000,
+      1000,
+      null,
+      null
+     ]
     },
-    "memory": {
-      "columns": [
-        "DDR3 DSP",
-        "DDR3 Note",
-        "DDR4 DSP",
-        "DDR4 Note",
-        "DDR5 DSP",
-        "DDR5 Note"
-      ],
-      "rates": [
-        [
-          0.2,
-          0.13,
-          0.4,
-          0.4,
-          null,
-          null
-        ],
-        [
-          0.2,
-          0.17,
-          0.45,
-          0.44,
-          0.46,
-          0.5
-        ],
-        [
-          0.17,
-          0.17,
-          0.5,
-          0.45,
-          0.43,
-          0.5
-        ],
-        [
-          0.16,
-          0.16,
-          0.5,
-          0.5,
-          0.44,
-          0.45
-        ],
-        [
-          null,
-          null,
-          0.51,
-          0.53,
-          0.56,
-          0.53
-        ]
-      ]
+    {
+     "capacity": "8GB",
+     "sale": [
+      2000,
+      2200,
+      5100,
+      7600,
+      12300,
+      11000
+     ],
+     "buy": [
+      400,
+      350,
+      2300,
+      3300,
+      5700,
+      5500
+     ]
+    },
+    {
+     "capacity": "16GB",
+     "sale": [
+      3000,
+      3800,
+      10000,
+      10600,
+      22600,
+      26800
+     ],
+     "buy": [
+      500,
+      650,
+      5000,
+      4800,
+      9700,
+      13400
+     ]
+    },
+    {
+     "capacity": "32GB",
+     "sale": [
+      5000,
+      5000,
+      34200,
+      26400,
+      44900,
+      49100
+     ],
+     "buy": [
+      800,
+      800,
+      17100,
+      13200,
+      19800,
+      22100
+     ]
+    },
+    {
+     "capacity": "64GB",
+     "sale": [
+      null,
+      null,
+      45000,
+      40000,
+      139500,
+      120900
+     ],
+     "buy": [
+      null,
+      null,
+      23000,
+      21200,
+      78100,
+      64100
+     ]
     }
-  },
-  "notes": [
-    "M.2 NVMe → 切り欠きが1つのタイプ／M.2 SATA → 切り欠きが2つのタイプ",
-    "2GB以下はすべてジャンク。DDR1、DDR2はおまとめで買取り",
-    "DDR4、DDR5共にヒートシンク付き、RGB LED付きは高い場合があるので別途検索推奨",
-    "メモリが2個で1セットの場合、例8GB×2の16GBの場合は8GBを2枚の値段で買取",
-    "金額は自動更新です。販売＝AKIBA PC Hotline! 相場調査（最新は2026年11月14日〜21日の調査）の平均価格から自動計算（メモリ・SSDは×0.6、HDDは×0.4）。買取は店の掛率（元表から算出）＝販売価格 × 元表の同セルの買取÷販売で自動計算し、100円単位（小額は50円単位）に丸めています（DDR3 16〜20%、HDD小容量 17〜25%、DDR4/DDR5・大容量SSD 43〜56%）。調査に対象が無いセルは前回の金額のままです。計算値が前回の±50%を超えるセルは自動反映されません（例: 4TB M.2 NVMe）。相場の変動が大きい時期なので、高額なものは型番で再確認してください"
-  ],
-  "items": [
-    {
-      "id": "mem-d5-5600-16-d",
-      "category": "memory",
-      "name": "メモリ デスクトップPC用 DDR5-5600 16GB",
-      "spec": "DDR5 / DIMM / 5600 / SPD（標準）・1枚",
-      "capacity": "16GB",
-      "search": "DDR5 5600 16GB",
-      "pck": {
-        "form": "デスクトップPC用",
-        "ddr": "DDR5",
-        "speed": 5600,
-        "capacity": "16GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥16,000",
-        "note": "買取上限・SPD品で確認",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "mem-d5-4800-16-d",
-      "category": "memory",
-      "name": "メモリ デスクトップPC用 DDR5-4800 16GB",
-      "spec": "DDR5 / DIMM / 4800 / SPD（標準）・1枚",
-      "capacity": "16GB",
-      "search": "DDR5 4800 16GB",
-      "pck": {
-        "form": "デスクトップPC用",
-        "ddr": "DDR5",
-        "speed": 4800,
-        "capacity": "16GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥16,000",
-        "note": "買取上限・SPD品で確認",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "mem-d5-32-d",
-      "category": "memory",
-      "name": "メモリ デスクトップPC用 DDR5 32GB",
-      "spec": "DDR5 / DIMM / 1枚",
-      "capacity": "32GB",
-      "search": "DDR5 32GB",
-      "pck": {
-        "form": "デスクトップPC用",
-        "ddr": "DDR5",
-        "speed": null,
-        "capacity": "32GB",
-        "profile": "SPD"
-      },
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "mem-d5-8000-64-d",
-      "category": "memory",
-      "name": "メモリ デスクトップPC用 DDR5-8000 64GB",
-      "spec": "DDR5 / DIMM / 8000 / SPD・1枚",
-      "capacity": "64GB",
-      "search": "DDR5 8000 64GB",
-      "pck": {
-        "form": "デスクトップPC用",
-        "ddr": "DDR5",
-        "speed": 8000,
-        "capacity": "64GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥40,000",
-        "note": "買取上限・SPD品で確認（中古の日適用価格は含まない）",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "mem-d4-3200-16-d",
-      "category": "memory",
-      "name": "メモリ デスクトップPC用 DDR4-3200 16GB",
-      "spec": "DDR4 / DIMM / 3200 / 1枚",
-      "capacity": "16GB",
-      "search": "DDR4 3200 16GB",
-      "pck": {
-        "form": "デスクトップPC用",
-        "ddr": "DDR4",
-        "speed": 3200,
-        "capacity": "16GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥6,000",
-        "note": "買取上限",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "mem-d4-32-d",
-      "category": "memory",
-      "name": "メモリ デスクトップPC用 DDR4 32GB",
-      "spec": "DDR4 / DIMM / 1枚",
-      "capacity": "32GB",
-      "search": "DDR4 32GB",
-      "pck": {
-        "form": "デスクトップPC用",
-        "ddr": "DDR4",
-        "speed": null,
-        "capacity": "32GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥16,000",
-        "note": "買取上限・速度違いでも同額で確認",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "mem-d4-8-d",
-      "category": "memory",
-      "name": "メモリ デスクトップPC用 DDR4 8GB",
-      "spec": "DDR4 / DIMM / 1枚",
-      "capacity": "8GB",
-      "search": "DDR4 8GB",
-      "pck": {
-        "form": "デスクトップPC用",
-        "ddr": "DDR4",
-        "speed": null,
-        "capacity": "8GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥1,000",
-        "note": "買取上限・速度違いでも同額で確認",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "mem-d4-4-d",
-      "category": "memory",
-      "name": "メモリ デスクトップPC用 DDR4 4GB",
-      "spec": "DDR4 / DIMM / 1枚",
-      "capacity": "4GB",
-      "search": "DDR4 4GB",
-      "pck": {
-        "form": "デスクトップPC用",
-        "ddr": "DDR4",
-        "speed": null,
-        "capacity": "4GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥100",
-        "note": "買取上限・速度違いでも同額で確認",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "mem-d3-8-d",
-      "category": "memory",
-      "name": "メモリ デスクトップPC用 DDR3 8GB",
-      "spec": "DDR3 / DIMM / 1枚",
-      "capacity": "8GB",
-      "search": "DDR3 8GB",
-      "pck": {
-        "form": "デスクトップPC用",
-        "ddr": "DDR3",
-        "speed": null,
-        "capacity": "8GB",
-        "profile": "SPD"
-      },
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "mem-d5-5600-16-n",
-      "category": "memory",
-      "name": "メモリ ノートPC用 DDR5-5600 16GB",
-      "spec": "DDR5 / SO-DIMM / 5600 / SPD（標準）・1枚",
-      "capacity": "16GB",
-      "search": "DDR5 5600 16GB",
-      "pck": {
-        "form": "ノートPC用",
-        "ddr": "DDR5",
-        "speed": 5600,
-        "capacity": "16GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥15,000",
-        "note": "買取上限・SPD品で確認",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "mem-d5-4800-16-n",
-      "category": "memory",
-      "name": "メモリ ノートPC用 DDR5-4800 16GB",
-      "spec": "DDR5 / SO-DIMM / 4800 / SPD（標準）・1枚",
-      "capacity": "16GB",
-      "search": "DDR5 4800 16GB",
-      "pck": {
-        "form": "ノートPC用",
-        "ddr": "DDR5",
-        "speed": 4800,
-        "capacity": "16GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥15,000",
-        "note": "買取上限・SPD品で確認",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "mem-d4-3200-16-n",
-      "category": "memory",
-      "name": "メモリ ノートPC用 DDR4-3200 16GB",
-      "spec": "DDR4 / SO-DIMM / 3200 / 1枚",
-      "capacity": "16GB",
-      "search": "DDR4 3200 16GB",
-      "pck": {
-        "form": "ノートPC用",
-        "ddr": "DDR4",
-        "speed": 3200,
-        "capacity": "16GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥4,000",
-        "note": "買取上限",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "mem-d4-32-n",
-      "category": "memory",
-      "name": "メモリ ノートPC用 DDR4 32GB",
-      "spec": "DDR4 / SO-DIMM / 1枚",
-      "capacity": "32GB",
-      "search": "DDR4 32GB",
-      "pck": {
-        "form": "ノートPC用",
-        "ddr": "DDR4",
-        "speed": null,
-        "capacity": "32GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥9,000",
-        "note": "買取上限・DDR4-2133で確認",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "mem-d4-16-n",
-      "category": "memory",
-      "name": "メモリ ノートPC用 DDR4 16GB（2666等）",
-      "spec": "DDR4 / SO-DIMM / 1枚",
-      "capacity": "16GB",
-      "search": "DDR4 16GB",
-      "pck": {
-        "form": "ノートPC用",
-        "ddr": "DDR4",
-        "speed": 2666,
-        "capacity": "16GB",
-        "profile": "SPD"
-      },
-      "buy": {
-        "site": "パソコン工房 買取",
-        "price": "¥4,000",
-        "note": "買取上限・2133のみ¥3,500で確認",
-        "date": "2026-12-08"
-      },
-      "market": null
-    },
-    {
-      "id": "ssd-nvme4-2t",
-      "category": "ssd",
-      "name": "SSD NVMe Gen4 2TB",
-      "spec": "M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）",
-      "capacity": "2TB",
-      "search": "NVMe SSD 2TB Gen4",
-      "pck": null,
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "ssd-nvme4-1t",
-      "category": "ssd",
-      "name": "SSD NVMe Gen4 1TB",
-      "spec": "M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）",
-      "capacity": "1TB",
-      "search": "NVMe SSD 1TB Gen4",
-      "pck": null,
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "ssd-nvme4-500",
-      "category": "ssd",
-      "name": "SSD NVMe Gen4 500GB",
-      "spec": "M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）",
-      "capacity": "500GB",
-      "search": "NVMe SSD 500GB Gen4",
-      "pck": null,
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "ssd-nvme3-1t",
-      "category": "ssd",
-      "name": "SSD NVMe Gen3 1TB",
-      "spec": "M.2 2280 / PCIe Gen3 x4 NVMe（メーカー不問の目安）",
-      "capacity": "1TB",
-      "search": "NVMe SSD 1TB Gen3",
-      "pck": null,
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "ssd-nvme3-500",
-      "category": "ssd",
-      "name": "SSD NVMe Gen3 500GB",
-      "spec": "M.2 2280 / PCIe Gen3 x4 NVMe（メーカー不問の目安）",
-      "capacity": "500GB",
-      "search": "NVMe SSD 500GB",
-      "pck": null,
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "ssd-sata-1t",
-      "category": "ssd",
-      "name": "SSD SATA 2.5インチ 1TB",
-      "spec": "2.5インチ / SATA（メーカー不問の目安）",
-      "capacity": "1TB",
-      "search": "SSD 1TB 2.5インチ SATA",
-      "pck": null,
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "ssd-sata-500",
-      "category": "ssd",
-      "name": "SSD SATA 2.5インチ 500GB",
-      "spec": "2.5インチ / SATA（メーカー不問の目安）",
-      "capacity": "500GB",
-      "search": "SSD 500GB 2.5インチ SATA",
-      "pck": null,
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "ssd-sata-250",
-      "category": "ssd",
-      "name": "SSD SATA 2.5インチ 250GB",
-      "spec": "2.5インチ / SATA（メーカー不問の目安）",
-      "capacity": "250GB",
-      "search": "SSD 250GB 2.5インチ SATA",
-      "pck": null,
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "ssd-sn770-1t",
-      "category": "ssd",
-      "name": "WD Black SN770 1TB",
-      "spec": "M.2 2280 / PCIe Gen4 x4 NVMe / 型番で確認",
-      "capacity": "1TB",
-      "search": "WD Black SN770 1TB",
-      "pck": null,
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "ssd-990pro-1t",
-      "category": "ssd",
-      "name": "Samsung 990 PRO 1TB",
-      "spec": "M.2 2280 / PCIe Gen4 x4 NVMe / 型番で確認",
-      "capacity": "1TB",
-      "search": "Samsung 990 PRO 1TB",
-      "pck": null,
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "ssd-mx500-1t",
-      "category": "ssd",
-      "name": "Crucial MX500 1TB",
-      "spec": "2.5インチ / SATA / 型番で確認",
-      "capacity": "1TB",
-      "search": "Crucial MX500 1TB",
-      "pck": null,
-      "buy": null,
-      "market": null
-    },
-    {
-      "id": "ssd-mx500-500",
-      "category": "ssd",
-      "name": "Crucial MX500 500GB",
-      "spec": "2.5インチ / SATA / 型番で確認",
-      "capacity": "500GB",
-      "search": "Crucial MX500 500GB",
-      "pck": null,
-      "buy": null,
-      "market": null
-    }
-  ],
-  "sale_auto": {
-    "source": "AKIBA PC Hotline! 相場調査（メモリ／SSD／HDD）",
-    "articles": {
-      "memory": {
-        "title": "DDR5メモリは引き続き上昇傾向、DDR4メモリは32GB×2枚組が59,980円で特売 [11月後半のメモリ価格]",
-        "date": "2026/11/26",
-        "url": "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2158920.html"
-      },
-      "hdd": {
-        "title": "「WD Blue」12TB HDDが72,980円など特売、東芝のNAS向けHDD「N300」のキャッシュ1GBモデルが増加 [11月後半のHDD価格]",
-        "date": "2026/11/25",
-        "url": "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2158917.html"
-      },
-      "ssd": {
-        "title": "PCIe 4.0対応SSDの特価・下落が多数、キオクシア製2TB SSDが50,980円など [11月後半のSSD価格]",
-        "date": "2026/11/25",
-        "url": "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2158918.html"
-      }
-    },
-    "survey_periods": {
-      "hdd": "2026年11月14日(土)～2026年11月21日(土)",
-      "memory": "2026年11月14日(土)～2026年11月21日(土)",
-      "ssd": "2026年11月14日(土)～2026年11月21日(土)"
-    },
-    "updated_at": "2026-12-08",
-    "rule": {
-      "memory_factor": 0.6,
-      "ssd_factor": 0.6,
-      "hdd_factor": 0.4,
-      "outlier_ratio": 2.0,
-      "guard_ratio": 0.5
-    },
-    "changed_cells": [
-      "storage 2TB 列0: 販売 ¥32,000 -> ¥45,000",
-      "storage 2TB 列2: 販売 ¥27,000 -> ¥30,400",
-      "storage 2TB 列4: 販売 ¥8,000 -> ¥9,000",
-      "storage 960GB〜1TB 列0: 販売 ¥20,000 -> ¥18,900",
-      "storage 960GB〜1TB 列2: 販売 ¥15,000 -> ¥14,000",
-      "storage 500GB〜512GB 列0: 販売 ¥11,000 -> ¥10,200",
-      "storage 500GB〜512GB 列2: 販売 ¥9,000 -> ¥8,400",
-      "storage 240GB〜256GB 列0: 販売 ¥5,000 -> ¥5,900",
-      "storage 240GB〜256GB 列2: 販売 ¥5,000 -> ¥4,800",
-      "storage 257GB〜499GB 列2: 販売 ¥6,000 -> ¥8,800",
-      "storage 4TB 列2: 販売 ¥48,000 -> ¥63,100",
-      "storage 4TB 列4: 販売 ¥12,000 -> ¥12,700",
-      "storage 120GB〜128GB 列2: 販売 ¥3,000 -> ¥3,300",
-      "memory 16GB 列4: 販売 ¥25,000 -> ¥22,600",
-      "memory 16GB 列2: 販売 ¥12,000 -> ¥10,000",
-      "memory 16GB 列5: 販売 ¥27,000 -> ¥26,800",
-      "memory 16GB 列3: 販売 ¥11,000 -> ¥10,600",
-      "memory 32GB 列4: 販売 ¥50,000 -> ¥44,900",
-      "memory 32GB 列2: 販売 ¥35,000 -> ¥34,200",
-      "memory 32GB 列5: 販売 ¥58,000 -> ¥49,100",
-      "memory 32GB 列3: 販売 ¥30,000 -> ¥26,400",
-      "memory 8GB 列4: 販売 ¥13,000 -> ¥12,300",
-      "memory 8GB 列2: 販売 ¥5,000 -> ¥5,100",
-      "memory 8GB 列3: 販売 ¥6,000 -> ¥7,600",
-      "memory 64GB 列4: 販売 ¥110,000 -> ¥139,500",
-      "memory 64GB 列5: 販売 ¥130,000 -> ¥120,900"
-    ],
-    "held": [
-      "storage 4TB 列0: 計算値 ¥102,600 が前回 ¥55,000 の±50%超のため保持（AKIBA調査 M.2 NVMe 容量帯のモデル平均値の中央値 ¥170,980）"
-    ]
+   ]
   }
+ },
+ "buy_rates": {
+  "note": "買取価格 = 販売価格 × この掛率（元Excel表の買取÷販売から算出）。100円単位に四捨五入（1,000円未満は50円単位）。null は元表で斜線＝買取も斜線。",
+  "storage": {
+   "columns": [
+    "M.2 NVMe",
+    "M.2 SATA",
+    "2.5 SSD",
+    "2.5 HDD",
+    "3.5 HDD"
+   ],
+   "rates": [
+    [
+     0.33,
+     0.4,
+     0.3,
+     null,
+     null
+    ],
+    [
+     0.32,
+     0.53,
+     0.36,
+     0.17,
+     0.2
+    ],
+    [
+     0.4,
+     0.33,
+     0.33,
+     0.2,
+     0.25
+    ],
+    [
+     null,
+     null,
+     0.4,
+     0.25,
+     0.3
+    ],
+    [
+     0.41,
+     0.38,
+     0.4,
+     0.3,
+     0.27
+    ],
+    [
+     null,
+     null,
+     null,
+     0.33,
+     0.3
+    ],
+    [
+     0.43,
+     0.36,
+     0.38,
+     0.4,
+     0.4
+    ],
+    [
+     0.43,
+     0.33,
+     0.38,
+     0.5,
+     0.43
+    ],
+    [
+     0.5,
+     0.33,
+     0.4,
+     0.43,
+     0.47
+    ],
+    [
+     0.56,
+     0.43,
+     0.43,
+     0.4,
+     0.46
+    ]
+   ]
+  },
+  "memory": {
+   "columns": [
+    "DDR3 DSP",
+    "DDR3 Note",
+    "DDR4 DSP",
+    "DDR4 Note",
+    "DDR5 DSP",
+    "DDR5 Note"
+   ],
+   "rates": [
+    [
+     0.2,
+     0.13,
+     0.4,
+     0.4,
+     null,
+     null
+    ],
+    [
+     0.2,
+     0.17,
+     0.45,
+     0.44,
+     0.46,
+     0.5
+    ],
+    [
+     0.17,
+     0.17,
+     0.5,
+     0.45,
+     0.43,
+     0.5
+    ],
+    [
+     0.16,
+     0.16,
+     0.5,
+     0.5,
+     0.44,
+     0.45
+    ],
+    [
+     null,
+     null,
+     0.51,
+     0.53,
+     0.56,
+     0.53
+    ]
+   ]
+  }
+ },
+ "notes": [
+  "M.2 NVMe → 切り欠きが1つのタイプ／M.2 SATA → 切り欠きが2つのタイプ",
+  "2GB以下はすべてジャンク。DDR1、DDR2はおまとめで買取り",
+  "DDR4、DDR5共にヒートシンク付き、RGB LED付きは高い場合があるので別途検索推奨",
+  "メモリが2個で1セットの場合、例8GB×2の16GBの場合は8GBを2枚の値段で買取",
+  "金額は自動更新です。販売＝AKIBA PC Hotline! 相場調査（最新は2026年11月14日〜21日の調査）の平均価格から自動計算（メモリ・SSDは×0.6、HDDは×0.4）。買取は店の掛率（元表から算出）＝販売価格 × 元表の同セルの買取÷販売で自動計算し、100円単位（小額は50円単位）に丸めています（DDR3 16〜20%、HDD小容量 17〜25%、DDR4/DDR5・大容量SSD 43〜56%）。調査に対象が無いセルは前回の金額のままです。計算値が前回の±50%を超えるセルは自動反映されません（例: 4TB M.2 NVMe）。相場の変動が大きい時期なので、高額なものは型番で再確認してください",
+  "買取価格は元表（2026/04/24）の金額をそのまま使っていません。2026-12-08に全セルの販売価格を現行相場で再確認し（AKIBA調査の対象外だったDDR3・64GB SSD・小容量HDDは中古ショップの販売価格で見直し）、買取は全セル「現在の販売価格 × 元表の掛率」で計算し直しました。販売価格を再確認した結果、買取が元表と同額になったセル（DDR3 4GBなど）もあります。"
+ ],
+ "items": [
+  {
+   "id": "mem-d5-5600-16-d",
+   "category": "memory",
+   "name": "メモリ デスクトップPC用 DDR5-5600 16GB",
+   "spec": "DDR5 / DIMM / 5600 / SPD（標準）・1枚",
+   "capacity": "16GB",
+   "search": "DDR5 5600 16GB",
+   "pck": {
+    "form": "デスクトップPC用",
+    "ddr": "DDR5",
+    "speed": 5600,
+    "capacity": "16GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥16,000",
+    "note": "買取上限・SPD品で確認",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "mem-d5-4800-16-d",
+   "category": "memory",
+   "name": "メモリ デスクトップPC用 DDR5-4800 16GB",
+   "spec": "DDR5 / DIMM / 4800 / SPD（標準）・1枚",
+   "capacity": "16GB",
+   "search": "DDR5 4800 16GB",
+   "pck": {
+    "form": "デスクトップPC用",
+    "ddr": "DDR5",
+    "speed": 4800,
+    "capacity": "16GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥16,000",
+    "note": "買取上限・SPD品で確認",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "mem-d5-32-d",
+   "category": "memory",
+   "name": "メモリ デスクトップPC用 DDR5 32GB",
+   "spec": "DDR5 / DIMM / 1枚",
+   "capacity": "32GB",
+   "search": "DDR5 32GB",
+   "pck": {
+    "form": "デスクトップPC用",
+    "ddr": "DDR5",
+    "speed": null,
+    "capacity": "32GB",
+    "profile": "SPD"
+   },
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "mem-d5-8000-64-d",
+   "category": "memory",
+   "name": "メモリ デスクトップPC用 DDR5-8000 64GB",
+   "spec": "DDR5 / DIMM / 8000 / SPD・1枚",
+   "capacity": "64GB",
+   "search": "DDR5 8000 64GB",
+   "pck": {
+    "form": "デスクトップPC用",
+    "ddr": "DDR5",
+    "speed": 8000,
+    "capacity": "64GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥40,000",
+    "note": "買取上限・SPD品で確認（中古の日適用価格は含まない）",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "mem-d4-3200-16-d",
+   "category": "memory",
+   "name": "メモリ デスクトップPC用 DDR4-3200 16GB",
+   "spec": "DDR4 / DIMM / 3200 / 1枚",
+   "capacity": "16GB",
+   "search": "DDR4 3200 16GB",
+   "pck": {
+    "form": "デスクトップPC用",
+    "ddr": "DDR4",
+    "speed": 3200,
+    "capacity": "16GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥6,000",
+    "note": "買取上限",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "mem-d4-32-d",
+   "category": "memory",
+   "name": "メモリ デスクトップPC用 DDR4 32GB",
+   "spec": "DDR4 / DIMM / 1枚",
+   "capacity": "32GB",
+   "search": "DDR4 32GB",
+   "pck": {
+    "form": "デスクトップPC用",
+    "ddr": "DDR4",
+    "speed": null,
+    "capacity": "32GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥16,000",
+    "note": "買取上限・速度違いでも同額で確認",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "mem-d4-8-d",
+   "category": "memory",
+   "name": "メモリ デスクトップPC用 DDR4 8GB",
+   "spec": "DDR4 / DIMM / 1枚",
+   "capacity": "8GB",
+   "search": "DDR4 8GB",
+   "pck": {
+    "form": "デスクトップPC用",
+    "ddr": "DDR4",
+    "speed": null,
+    "capacity": "8GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥1,000",
+    "note": "買取上限・速度違いでも同額で確認",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "mem-d4-4-d",
+   "category": "memory",
+   "name": "メモリ デスクトップPC用 DDR4 4GB",
+   "spec": "DDR4 / DIMM / 1枚",
+   "capacity": "4GB",
+   "search": "DDR4 4GB",
+   "pck": {
+    "form": "デスクトップPC用",
+    "ddr": "DDR4",
+    "speed": null,
+    "capacity": "4GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥100",
+    "note": "買取上限・速度違いでも同額で確認",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "mem-d3-8-d",
+   "category": "memory",
+   "name": "メモリ デスクトップPC用 DDR3 8GB",
+   "spec": "DDR3 / DIMM / 1枚",
+   "capacity": "8GB",
+   "search": "DDR3 8GB",
+   "pck": {
+    "form": "デスクトップPC用",
+    "ddr": "DDR3",
+    "speed": null,
+    "capacity": "8GB",
+    "profile": "SPD"
+   },
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "mem-d5-5600-16-n",
+   "category": "memory",
+   "name": "メモリ ノートPC用 DDR5-5600 16GB",
+   "spec": "DDR5 / SO-DIMM / 5600 / SPD（標準）・1枚",
+   "capacity": "16GB",
+   "search": "DDR5 5600 16GB",
+   "pck": {
+    "form": "ノートPC用",
+    "ddr": "DDR5",
+    "speed": 5600,
+    "capacity": "16GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥15,000",
+    "note": "買取上限・SPD品で確認",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "mem-d5-4800-16-n",
+   "category": "memory",
+   "name": "メモリ ノートPC用 DDR5-4800 16GB",
+   "spec": "DDR5 / SO-DIMM / 4800 / SPD（標準）・1枚",
+   "capacity": "16GB",
+   "search": "DDR5 4800 16GB",
+   "pck": {
+    "form": "ノートPC用",
+    "ddr": "DDR5",
+    "speed": 4800,
+    "capacity": "16GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥15,000",
+    "note": "買取上限・SPD品で確認",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "mem-d4-3200-16-n",
+   "category": "memory",
+   "name": "メモリ ノートPC用 DDR4-3200 16GB",
+   "spec": "DDR4 / SO-DIMM / 3200 / 1枚",
+   "capacity": "16GB",
+   "search": "DDR4 3200 16GB",
+   "pck": {
+    "form": "ノートPC用",
+    "ddr": "DDR4",
+    "speed": 3200,
+    "capacity": "16GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥4,000",
+    "note": "買取上限",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "mem-d4-32-n",
+   "category": "memory",
+   "name": "メモリ ノートPC用 DDR4 32GB",
+   "spec": "DDR4 / SO-DIMM / 1枚",
+   "capacity": "32GB",
+   "search": "DDR4 32GB",
+   "pck": {
+    "form": "ノートPC用",
+    "ddr": "DDR4",
+    "speed": null,
+    "capacity": "32GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥9,000",
+    "note": "買取上限・DDR4-2133で確認",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "mem-d4-16-n",
+   "category": "memory",
+   "name": "メモリ ノートPC用 DDR4 16GB（2666等）",
+   "spec": "DDR4 / SO-DIMM / 1枚",
+   "capacity": "16GB",
+   "search": "DDR4 16GB",
+   "pck": {
+    "form": "ノートPC用",
+    "ddr": "DDR4",
+    "speed": 2666,
+    "capacity": "16GB",
+    "profile": "SPD"
+   },
+   "buy": {
+    "site": "パソコン工房 買取",
+    "price": "¥4,000",
+    "note": "買取上限・2133のみ¥3,500で確認",
+    "date": "2026-12-08"
+   },
+   "market": null
+  },
+  {
+   "id": "ssd-nvme4-2t",
+   "category": "ssd",
+   "name": "SSD NVMe Gen4 2TB",
+   "spec": "M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）",
+   "capacity": "2TB",
+   "search": "NVMe SSD 2TB Gen4",
+   "pck": null,
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "ssd-nvme4-1t",
+   "category": "ssd",
+   "name": "SSD NVMe Gen4 1TB",
+   "spec": "M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）",
+   "capacity": "1TB",
+   "search": "NVMe SSD 1TB Gen4",
+   "pck": null,
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "ssd-nvme4-500",
+   "category": "ssd",
+   "name": "SSD NVMe Gen4 500GB",
+   "spec": "M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）",
+   "capacity": "500GB",
+   "search": "NVMe SSD 500GB Gen4",
+   "pck": null,
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "ssd-nvme3-1t",
+   "category": "ssd",
+   "name": "SSD NVMe Gen3 1TB",
+   "spec": "M.2 2280 / PCIe Gen3 x4 NVMe（メーカー不問の目安）",
+   "capacity": "1TB",
+   "search": "NVMe SSD 1TB Gen3",
+   "pck": null,
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "ssd-nvme3-500",
+   "category": "ssd",
+   "name": "SSD NVMe Gen3 500GB",
+   "spec": "M.2 2280 / PCIe Gen3 x4 NVMe（メーカー不問の目安）",
+   "capacity": "500GB",
+   "search": "NVMe SSD 500GB",
+   "pck": null,
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "ssd-sata-1t",
+   "category": "ssd",
+   "name": "SSD SATA 2.5インチ 1TB",
+   "spec": "2.5インチ / SATA（メーカー不問の目安）",
+   "capacity": "1TB",
+   "search": "SSD 1TB 2.5インチ SATA",
+   "pck": null,
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "ssd-sata-500",
+   "category": "ssd",
+   "name": "SSD SATA 2.5インチ 500GB",
+   "spec": "2.5インチ / SATA（メーカー不問の目安）",
+   "capacity": "500GB",
+   "search": "SSD 500GB 2.5インチ SATA",
+   "pck": null,
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "ssd-sata-250",
+   "category": "ssd",
+   "name": "SSD SATA 2.5インチ 250GB",
+   "spec": "2.5インチ / SATA（メーカー不問の目安）",
+   "capacity": "250GB",
+   "search": "SSD 250GB 2.5インチ SATA",
+   "pck": null,
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "ssd-sn770-1t",
+   "category": "ssd",
+   "name": "WD Black SN770 1TB",
+   "spec": "M.2 2280 / PCIe Gen4 x4 NVMe / 型番で確認",
+   "capacity": "1TB",
+   "search": "WD Black SN770 1TB",
+   "pck": null,
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "ssd-990pro-1t",
+   "category": "ssd",
+   "name": "Samsung 990 PRO 1TB",
+   "spec": "M.2 2280 / PCIe Gen4 x4 NVMe / 型番で確認",
+   "capacity": "1TB",
+   "search": "Samsung 990 PRO 1TB",
+   "pck": null,
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "ssd-mx500-1t",
+   "category": "ssd",
+   "name": "Crucial MX500 1TB",
+   "spec": "2.5インチ / SATA / 型番で確認",
+   "capacity": "1TB",
+   "search": "Crucial MX500 1TB",
+   "pck": null,
+   "buy": null,
+   "market": null
+  },
+  {
+   "id": "ssd-mx500-500",
+   "category": "ssd",
+   "name": "Crucial MX500 500GB",
+   "spec": "2.5インチ / SATA / 型番で確認",
+   "capacity": "500GB",
+   "search": "Crucial MX500 500GB",
+   "pck": null,
+   "buy": null,
+   "market": null
+  }
+ ],
+ "sale_auto": {
+  "source": "AKIBA PC Hotline! 相場調査（メモリ／SSD／HDD）",
+  "articles": {
+   "memory": {
+    "title": "DDR5メモリは引き続き上昇傾向、DDR4メモリは32GB×2枚組が59,980円で特売 [11月後半のメモリ価格]",
+    "date": "2026/11/26",
+    "url": "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2158920.html"
+   },
+   "hdd": {
+    "title": "「WD Blue」12TB HDDが72,980円など特売、東芝のNAS向けHDD「N300」のキャッシュ1GBモデルが増加 [11月後半のHDD価格]",
+    "date": "2026/11/25",
+    "url": "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2158917.html"
+   },
+   "ssd": {
+    "title": "PCIe 4.0対応SSDの特価・下落が多数、キオクシア製2TB SSDが50,980円など [11月後半のSSD価格]",
+    "date": "2026/11/25",
+    "url": "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2158918.html"
+   }
+  },
+  "survey_periods": {
+   "hdd": "2026年11月14日(土)～2026年11月21日(土)",
+   "memory": "2026年11月14日(土)～2026年11月21日(土)",
+   "ssd": "2026年11月14日(土)～2026年11月21日(土)"
+  },
+  "updated_at": "2026-12-08",
+  "rule": {
+   "memory_factor": 0.6,
+   "ssd_factor": 0.6,
+   "hdd_factor": 0.4,
+   "outlier_ratio": 2.0,
+   "guard_ratio": 0.5
+  },
+  "changed_cells": [
+   "storage 2TB 列0: 販売 ¥32,000 -> ¥45,000",
+   "storage 2TB 列2: 販売 ¥27,000 -> ¥30,400",
+   "storage 2TB 列4: 販売 ¥8,000 -> ¥9,000",
+   "storage 960GB〜1TB 列0: 販売 ¥20,000 -> ¥18,900",
+   "storage 960GB〜1TB 列2: 販売 ¥15,000 -> ¥14,000",
+   "storage 500GB〜512GB 列0: 販売 ¥11,000 -> ¥10,200",
+   "storage 500GB〜512GB 列2: 販売 ¥9,000 -> ¥8,400",
+   "storage 240GB〜256GB 列0: 販売 ¥5,000 -> ¥5,900",
+   "storage 240GB〜256GB 列2: 販売 ¥5,000 -> ¥4,800",
+   "storage 257GB〜499GB 列2: 販売 ¥6,000 -> ¥8,800",
+   "storage 4TB 列2: 販売 ¥48,000 -> ¥63,100",
+   "storage 4TB 列4: 販売 ¥12,000 -> ¥12,700",
+   "storage 120GB〜128GB 列2: 販売 ¥3,000 -> ¥3,300",
+   "memory 16GB 列4: 販売 ¥25,000 -> ¥22,600",
+   "memory 16GB 列2: 販売 ¥12,000 -> ¥10,000",
+   "memory 16GB 列5: 販売 ¥27,000 -> ¥26,800",
+   "memory 16GB 列3: 販売 ¥11,000 -> ¥10,600",
+   "memory 32GB 列4: 販売 ¥50,000 -> ¥44,900",
+   "memory 32GB 列2: 販売 ¥35,000 -> ¥34,200",
+   "memory 32GB 列5: 販売 ¥58,000 -> ¥49,100",
+   "memory 32GB 列3: 販売 ¥30,000 -> ¥26,400",
+   "memory 8GB 列4: 販売 ¥13,000 -> ¥12,300",
+   "memory 8GB 列2: 販売 ¥5,000 -> ¥5,100",
+   "memory 8GB 列3: 販売 ¥6,000 -> ¥7,600",
+   "memory 64GB 列4: 販売 ¥110,000 -> ¥139,500",
+   "memory 64GB 列5: 販売 ¥130,000 -> ¥120,900"
+  ],
+  "held": [
+   "storage 4TB 列0: 計算値 ¥102,600 が前回 ¥55,000 の±50%超のため保持（AKIBA調査 M.2 NVMe 容量帯のモデル平均値の中央値 ¥170,980）"
+  ]
+ },
+ "storage_policy": "separate_file: 金額表は parts.json が本体。プログラム更新では index.html のみ差し替え、parts.json は上書き禁止",
+ "manual_revision": {
+  "date": "2026-12-08",
+  "reason": "ユーザー指摘「買取価格が送った画像（元Excel表）の金額に戻っている」への対応。実際は、AKIBA相場調査の対象外だったセル（DDR3全般・64GB SSD・小容量HDD）は販売価格が旧表のまま残っていたため、買取も旧表と同額になっていた。",
+  "method": "対象セルの販売価格を中古ショップの現行販売価格で見直し、買取は全セル「現在の販売価格 × 元表の掛率（buy_rates）」で再計算した。元表の買取金額をそのまま残したセルはない（販売価格を再確認した結果、計算結果が元表と同額になったセルはある）。",
+  "changed_cells": [
+   "memory 8GB DDR3 DSP: 販売 ¥1,500 -> ¥2,000（じゃんぱら中古 DDR3 8GB デスクトップ用 ¥1,980（2026年2月掲載））",
+   "memory 8GB DDR3 Note: 販売 ¥1,800 -> ¥2,200（じゃんぱら中古 DDR3L 8GB SO-DIMM ¥2,200）",
+   "memory 4GB DDR3 Note: 販売 ¥800 -> ¥500（じゃんぱら中古 DDR3L 4GB SO-DIMM ¥530）",
+   "memory 16GB DDR3 Note: 販売 ¥3,000 -> ¥3,800（CFD Panram DDR3 8GB×2枚 SO-DIMM 中古 ¥3,790（2026年12月掲載））",
+   "storage 64GB 2.5 SSD: 販売 ¥1,000 -> ¥1,500（中古 2.5インチ SSD 64GB の販売価格帯 ¥1,400〜2,180（ヤフオク／中古ショップ））",
+   "storage 120GB〜128GB 3.5 HDD: 販売 ¥500 -> ¥1,000（じゃんぱら小容量3.5インチHDD（160GB／250GB）¥1,100 の価格帯）",
+   "storage 120GB〜128GB 2.5 HDD: 販売 ¥300 -> ¥500（中古ショップの小容量2.5インチHDD価格帯（500GB ¥2,200・1TB ¥3,300）からの目安）",
+   "storage 240GB〜256GB 2.5 HDD: 販売 ¥500 -> ¥800（中古ショップの小容量2.5インチHDD価格帯（500GB ¥2,200・1TB ¥3,300）からの目安）"
+  ],
+  "kept_cells": [
+   "memory 4GB DDR3 DSP ¥500: じゃんぱら中古 ¥530〜600 で再確認し据え置き（買取 ¥100 は 500×20% の計算結果）",
+   "memory 16GB DDR3 DSP ¥3,000: 8GB×2キット中古 ¥2,100〜3,011 で再確認し据え置き（買取 ¥500 は 3,000×17% の計算結果）",
+   "memory 32GB DDR3 DSP／Note ¥5,000: 現行の販売データが確認できず据え置き",
+   "storage 64GB M.2 NVMe ¥1,500／M.2 SATA ¥1,000: 流通がほぼなく現行データが確認できず据え置き"
+  ]
+ }
 }

@@ -3,6 +3,8 @@
 """
 メモリ・SSD相場（parts.json）の自動取得スクリプト（GitHub Actions / ローカル兼用）
 
+金額表の本体は parts.json（このスクリプトが更新する別ファイル）です。index.html には金額データを入れていないので、プログラムをコピペで更新しても金額表は消えません。このスクリプトが触るのは parts.json だけです。
+
 やること:
   parts.json の各項目について、買取サイトの公開価格表を取得し、
   取れた金額だけを parts.json に反映する。スマホ価格の fetch_prices.py と

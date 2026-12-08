@@ -774,6 +774,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
     <div class="panel parts-panel">
       <h2><i>💾</i>メモリ・SSD 相場表</h2>
       <p class="mq" id="partsAutoUpdated" style="font-weight:700"></p>
+      <div class="notfound" id="partsError" role="alert"><strong>金額表（parts.json）が読み込めませんでした。</strong><br>メモリ・SSDの金額表は、プログラム（index.html）とは別のファイル <code>parts.json</code> に入っています。プログラムをコピペで更新しても、<code>parts.json</code> を上書きしなければ金額表は消えません。GitHub Pagesの公開URLから開くか、下のボタンで同じ場所にある <code>parts.json</code> を選んでください。（前に読み込めた金額表がこの端末に保存されていれば、その分を下に表示します）<br><label class="dl-btn" for="partsFile" style="display:inline-flex;margin-top:8px;cursor:pointer">⬆ parts.json を選択して読み込む</label><input id="partsFile" type="file" accept=".json,application/json" style="display:none"></div>
       <div id="partsMatrix"></div>
       <div class="mx-notes" id="partsNotes"></div>
       <div class="mx-notes" id="partsExplain">
@@ -782,6 +783,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
         <p>・買取価格は、店の掛率（元のExcel表の「買取÷販売」から算出。DDR3は16〜20%、HDD小容量は17〜25%、DDR4/DDR5・大容量SSDは43〜56%）で、販売価格から自動計算します（買取＝販売×掛率）。掛率表は parts.json の buy_rates が正本です。</p>
         <p>・調査に対象が無いセル（DDR3、M.2 SATA、2.5 HDD、メモリ4GB、SSD/HDDの一部容量など）は、前回の販売価格のまま保持されます。斜線セルが自動で埋まることはありません。また安全装置として、計算値が前回値の±50%を超えるセルは自動反映せず保持し、parts.json の sale_auto.held に記録します。</p>
         <p>・係数や掛率を変えたいときは parts.json の sale_auto.rule／buy_rates を編集してください（自動取得スクリプト scripts/fetch_parts.py の SALE_RULE／BUY_RATES も同じ値に揃えてください）。</p>
+        <p>・金額表の本体は別ファイル <code>parts.json</code> です。このページ（index.html）には金額データを入れていないので、プログラムをコピペで更新（index.html だけ差し替え）しても、parts.json を上書きしない限り金額表は消えません。parts.json が読み込めないときは金額を初期値でごまかさず、案内バナーとファイル選択を表示します。</p>
       </div>
       <h3 class="parts-ref-head">📡 自動取得の相場（参考）— パソコン工房 買取の公開価格から毎日自動取得</h3>
       <p class="mq" id="partsUpdated" style="font-weight:700"></p>
@@ -798,7 +800,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
     </div>
   </section>
 
-  <footer><span id="footerUpdated" style="font-weight:700">価格データ最終更新日：2026年12月5日（内蔵スナップショット）</span><br>収録機種はすべて日本国内で販売されたモデルです。スペックは価格.com・メーカー公式・キャリア公式・Wikipedia等で確認した内容のみを登録し、確認できない機種は収録していません（海外専売モデルは削除済み）。載っていない機種は、画面右上の「⚙ 設定」から管理者コードを入力した人だけが追加でき、追加分はこのブラウザに保存されて次回も選べます。端末リストはプログラム（index.html）とは別のファイル models.json で管理しているので、プログラムを更新しても、models.json を上書きしない限り追加した機種は消えません（書き出した models.json をGitHubに上げれば全店舗でも使えます）。手入力だけでもプライスは作成でき、プレビュー下のリンクから価格.comで相場・スペックも確認できます。</footer>
+  <footer><span id="footerUpdated" style="font-weight:700">価格データ最終更新日：2026年12月5日（内蔵スナップショット）</span><br>収録機種はすべて日本国内で販売されたモデルです。スペックは価格.com・メーカー公式・キャリア公式・Wikipedia等で確認した内容のみを登録し、確認できない機種は収録していません（海外専売モデルは削除済み）。載っていない機種は、画面右上の「⚙ 設定」から管理者コードを入力した人だけが追加でき、追加分はこのブラウザに保存されて次回も選べます。端末リストはプログラム（index.html）とは別のファイル models.json で管理しているので、プログラムを更新しても、models.json を上書きしない限り追加した機種は消えません（書き出した models.json をGitHubに上げれば全店舗でも使えます）。メモリ・SSDの金額表も、プログラムとは別のファイル parts.json で管理しているので、同じくプログラム更新で上書きしない限り消えません。手入力だけでもプライスは作成でき、プレビュー下のリンクから価格.comで相場・スペックも確認できます。</footer>
 </div>
 <div class="toast" id="toast">コピーしました ✓</div>
 
@@ -2408,21 +2410,37 @@ initDefaultSelection();
 <script>
 // ===== メモリ・SSD相場タブ =====
 // 主表示は「容量×種類」のマトリクス表（土台はユーザーのExcel価格表 2026/04/24）。
-// データ本体は別ファイル parts.json（スマホの prices.json と同じ考え方）。
+// 【金額表は別ファイル parts.json が本体】
+// 端末リスト（models.json）と同じ考え方で、プログラム（この index.html）には
+// 金額データを一切入れない。マトリクスの金額・掛率（buy_rates）・注意書き
+// （notes）・自動更新の記録（sale_auto）・参考リスト（items）は、すべて
+// 別ファイル parts.json にだけ入っている。
+// そのため、プログラムを更新するときに index.html をコピペで差し替えても、
+// parts.json を上書きしない限り、金額表は消えない・初期値に戻らない。
 // マトリクスの販売価格は GitHub Actions が scripts/fetch_parts.py で毎日
-// 自動更新する（AKIBA PC Hotline! 相場調査の平均価格から自動計算。
-// 計算式と係数は parts.json の sale_auto.rule を参照）。買取価格は
-// 店の掛率（parts.json の buy_rates）で販売価格から自動計算する。
+// parts.json だけを自動更新する（AKIBA PC Hotline! 相場調査の平均価格から
+// 自動計算。計算式と係数は parts.json の sale_auto.rule を参照）。
+// 買取価格は店の掛率（parts.json の buy_rates）で販売価格から自動計算する。
 // 調査に対象が無いセルは前回値を保持し、計算値が前回値の±50%を超える
 // セルは自動反映しない（保持したセルは sale_auto.held に記録）。
-// 下部の参考リスト（items）も同じスクリプトが毎日自動更新する。
-// parts.json が読めない環境（index.html だけ差し替えた直後など）では、
-// 内蔵の初期データ（マトリクス＝2026-12-08の自動更新分、参考リスト＝
-// 2026-12-08にパソコン工房買取の実ページで確認した分）を表示する。
-var PARTS_FALLBACK = {"updated_at":"2026-12-08","matrix_updated_at":"2026-12-08","matrices":{"storage":{"title":"SSD/HDD","columns":["M.2 NVMe","M.2 SATA","2.5 SSD","2.5 HDD","3.5 HDD"],"rows":[{"capacity":"64GB","sale":[1500,1000,1000,null,null],"buy":[500,400,300,null,null]},{"capacity":"120GB〜128GB","sale":[3000,2000,3300,300,500],"buy":[950,1100,1200,50,100]},{"capacity":"240GB〜256GB","sale":[5900,5000,4800,500,1000],"buy":[2400,1700,1600,100,250]},{"capacity":"257GB〜499GB","sale":[null,null,8800,1000,1500],"buy":[null,null,3500,250,450]},{"capacity":"500GB〜512GB","sale":[10200,9000,8400,1500,2000],"buy":[4200,3400,3400,450,550]},{"capacity":"513GB〜959GB","sale":[null,null,null,2000,3000],"buy":[null,null,null,650,900]},{"capacity":"960GB〜1TB","sale":[18900,16000,14000,3000,4000],"buy":[8100,5800,5300,1200,1600]},{"capacity":"2TB","sale":[45000,26000,30400,5000,9000],"buy":[19400,8600,11600,2500,3900]},{"capacity":"3TB","sale":[40000,33000,33000,6000,10000],"buy":[20000,10900,13200,2600,4700]},{"capacity":"4TB","sale":[55000,38000,63100,7500,12700],"buy":[30800,16300,27100,3000,5800]}]},"memory":{"title":"メモリ","columns":["DDR3 DSP","DDR3 Note","DDR4 DSP","DDR4 Note","DDR5 DSP","DDR5 Note"],"rows":[{"capacity":"4GB","sale":[500,800,2500,2500,null,null],"buy":[100,100,1000,1000,null,null]},{"capacity":"8GB","sale":[1500,1800,5100,7600,12300,11000],"buy":[300,300,2300,3300,5700,5500]},{"capacity":"16GB","sale":[3000,3000,10000,10600,22600,26800],"buy":[500,500,5000,4800,9700,13400]},{"capacity":"32GB","sale":[5000,5000,34200,26400,44900,49100],"buy":[800,800,17100,13200,19800,22100]},{"capacity":"64GB","sale":[null,null,45000,40000,139500,120900],"buy":[null,null,23000,21200,78100,64100]}]}},"buy_rates":{"note":"買取価格 = 販売価格 × この掛率（元Excel表の買取÷販売から算出）。100円単位に四捨五入（1,000円未満は50円単位）。null は元表で斜線＝買取も斜線。","storage":{"columns":["M.2 NVMe","M.2 SATA","2.5 SSD","2.5 HDD","3.5 HDD"],"rates":[[0.33,0.4,0.3,null,null],[0.32,0.53,0.36,0.17,0.2],[0.4,0.33,0.33,0.2,0.25],[null,null,0.4,0.25,0.3],[0.41,0.38,0.4,0.3,0.27],[null,null,null,0.33,0.3],[0.43,0.36,0.38,0.4,0.4],[0.43,0.33,0.38,0.5,0.43],[0.5,0.33,0.4,0.43,0.47],[0.56,0.43,0.43,0.4,0.46]]},"memory":{"columns":["DDR3 DSP","DDR3 Note","DDR4 DSP","DDR4 Note","DDR5 DSP","DDR5 Note"],"rates":[[0.2,0.13,0.4,0.4,null,null],[0.2,0.17,0.45,0.44,0.46,0.5],[0.17,0.17,0.5,0.45,0.43,0.5],[0.16,0.16,0.5,0.5,0.44,0.45],[null,null,0.51,0.53,0.56,0.53]]}},"sale_auto":{"source":"AKIBA PC Hotline! 相場調査（メモリ／SSD／HDD）","articles":{"memory":{"title":"DDR5メモリは引き続き上昇傾向、DDR4メモリは32GB×2枚組が59,980円で特売 [11月後半のメモリ価格]","date":"2026/11/26","url":"https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2158920.html"},"hdd":{"title":"「WD Blue」12TB HDDが72,980円など特売、東芝のNAS向けHDD「N300」のキャッシュ1GBモデルが増加 [11月後半のHDD価格]","date":"2026/11/25","url":"https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2158917.html"},"ssd":{"title":"PCIe 4.0対応SSDの特価・下落が多数、キオクシア製2TB SSDが50,980円など [11月後半のSSD価格]","date":"2026/11/25","url":"https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2158918.html"}},"survey_periods":{"hdd":"2026年11月14日(土)～2026年11月21日(土)","memory":"2026年11月14日(土)～2026年11月21日(土)","ssd":"2026年11月14日(土)～2026年11月21日(土)"},"updated_at":"2026-12-08","rule":{"memory_factor":0.6,"ssd_factor":0.6,"hdd_factor":0.4,"outlier_ratio":2.0,"guard_ratio":0.5},"changed_cells":["storage 2TB 列0: 販売 ¥32,000 -> ¥45,000","storage 2TB 列2: 販売 ¥27,000 -> ¥30,400","storage 2TB 列4: 販売 ¥8,000 -> ¥9,000","storage 960GB〜1TB 列0: 販売 ¥20,000 -> ¥18,900","storage 960GB〜1TB 列2: 販売 ¥15,000 -> ¥14,000","storage 500GB〜512GB 列0: 販売 ¥11,000 -> ¥10,200","storage 500GB〜512GB 列2: 販売 ¥9,000 -> ¥8,400","storage 240GB〜256GB 列0: 販売 ¥5,000 -> ¥5,900","storage 240GB〜256GB 列2: 販売 ¥5,000 -> ¥4,800","storage 257GB〜499GB 列2: 販売 ¥6,000 -> ¥8,800","storage 4TB 列2: 販売 ¥48,000 -> ¥63,100","storage 4TB 列4: 販売 ¥12,000 -> ¥12,700","storage 120GB〜128GB 列2: 販売 ¥3,000 -> ¥3,300","memory 16GB 列4: 販売 ¥25,000 -> ¥22,600","memory 16GB 列2: 販売 ¥12,000 -> ¥10,000","memory 16GB 列5: 販売 ¥27,000 -> ¥26,800","memory 16GB 列3: 販売 ¥11,000 -> ¥10,600","memory 32GB 列4: 販売 ¥50,000 -> ¥44,900","memory 32GB 列2: 販売 ¥35,000 -> ¥34,200","memory 32GB 列5: 販売 ¥58,000 -> ¥49,100","memory 32GB 列3: 販売 ¥30,000 -> ¥26,400","memory 8GB 列4: 販売 ¥13,000 -> ¥12,300","memory 8GB 列2: 販売 ¥5,000 -> ¥5,100","memory 8GB 列3: 販売 ¥6,000 -> ¥7,600","memory 64GB 列4: 販売 ¥110,000 -> ¥139,500","memory 64GB 列5: 販売 ¥130,000 -> ¥120,900"],"held":["storage 4TB 列0: 計算値 ¥102,600 が前回 ¥55,000 の±50%超のため保持（AKIBA調査 M.2 NVMe 容量帯のモデル平均値の中央値 ¥170,980）"]},"notes":["M.2 NVMe → 切り欠きが1つのタイプ／M.2 SATA → 切り欠きが2つのタイプ","2GB以下はすべてジャンク。DDR1、DDR2はおまとめで買取り","DDR4、DDR5共にヒートシンク付き、RGB LED付きは高い場合があるので別途検索推奨","メモリが2個で1セットの場合、例8GB×2の16GBの場合は8GBを2枚の値段で買取","金額は自動更新です。販売＝AKIBA PC Hotline! 相場調査（最新は2026年11月14日〜21日の調査）の平均価格から自動計算（メモリ・SSDは×0.6、HDDは×0.4）。買取は店の掛率（元表から算出）＝販売価格 × 元表の同セルの買取÷販売で自動計算し、100円単位（小額は50円単位）に丸めています（DDR3 16〜20%、HDD小容量 17〜25%、DDR4/DDR5・大容量SSD 43〜56%）。調査に対象が無いセルは前回の金額のままです。計算値が前回の±50%を超えるセルは自動反映されません（例: 4TB M.2 NVMe）。相場の変動が大きい時期なので、高額なものは型番で再確認してください"],"items":[{"id":"mem-d5-5600-16-d","category":"memory","name":"メモリ デスクトップPC用 DDR5-5600 16GB","spec":"DDR5 / DIMM / 5600 / SPD（標準）・1枚","capacity":"16GB","search":"DDR5 5600 16GB","pck":{"form":"デスクトップPC用","ddr":"DDR5","speed":5600,"capacity":"16GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥16,000","note":"買取上限・SPD品で確認","date":"2026-12-08"},"market":null},{"id":"mem-d5-4800-16-d","category":"memory","name":"メモリ デスクトップPC用 DDR5-4800 16GB","spec":"DDR5 / DIMM / 4800 / SPD（標準）・1枚","capacity":"16GB","search":"DDR5 4800 16GB","pck":{"form":"デスクトップPC用","ddr":"DDR5","speed":4800,"capacity":"16GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥16,000","note":"買取上限・SPD品で確認","date":"2026-12-08"},"market":null},{"id":"mem-d5-32-d","category":"memory","name":"メモリ デスクトップPC用 DDR5 32GB","spec":"DDR5 / DIMM / 1枚","capacity":"32GB","search":"DDR5 32GB","pck":{"form":"デスクトップPC用","ddr":"DDR5","speed":null,"capacity":"32GB","profile":"SPD"},"buy":null,"market":null},{"id":"mem-d5-8000-64-d","category":"memory","name":"メモリ デスクトップPC用 DDR5-8000 64GB","spec":"DDR5 / DIMM / 8000 / SPD・1枚","capacity":"64GB","search":"DDR5 8000 64GB","pck":{"form":"デスクトップPC用","ddr":"DDR5","speed":8000,"capacity":"64GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥40,000","note":"買取上限・SPD品で確認（中古の日適用価格は含まない）","date":"2026-12-08"},"market":null},{"id":"mem-d4-3200-16-d","category":"memory","name":"メモリ デスクトップPC用 DDR4-3200 16GB","spec":"DDR4 / DIMM / 3200 / 1枚","capacity":"16GB","search":"DDR4 3200 16GB","pck":{"form":"デスクトップPC用","ddr":"DDR4","speed":3200,"capacity":"16GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥6,000","note":"買取上限","date":"2026-12-08"},"market":null},{"id":"mem-d4-32-d","category":"memory","name":"メモリ デスクトップPC用 DDR4 32GB","spec":"DDR4 / DIMM / 1枚","capacity":"32GB","search":"DDR4 32GB","pck":{"form":"デスクトップPC用","ddr":"DDR4","speed":null,"capacity":"32GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥16,000","note":"買取上限・速度違いでも同額で確認","date":"2026-12-08"},"market":null},{"id":"mem-d4-8-d","category":"memory","name":"メモリ デスクトップPC用 DDR4 8GB","spec":"DDR4 / DIMM / 1枚","capacity":"8GB","search":"DDR4 8GB","pck":{"form":"デスクトップPC用","ddr":"DDR4","speed":null,"capacity":"8GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥1,000","note":"買取上限・速度違いでも同額で確認","date":"2026-12-08"},"market":null},{"id":"mem-d4-4-d","category":"memory","name":"メモリ デスクトップPC用 DDR4 4GB","spec":"DDR4 / DIMM / 1枚","capacity":"4GB","search":"DDR4 4GB","pck":{"form":"デスクトップPC用","ddr":"DDR4","speed":null,"capacity":"4GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥100","note":"買取上限・速度違いでも同額で確認","date":"2026-12-08"},"market":null},{"id":"mem-d3-8-d","category":"memory","name":"メモリ デスクトップPC用 DDR3 8GB","spec":"DDR3 / DIMM / 1枚","capacity":"8GB","search":"DDR3 8GB","pck":{"form":"デスクトップPC用","ddr":"DDR3","speed":null,"capacity":"8GB","profile":"SPD"},"buy":null,"market":null},{"id":"mem-d5-5600-16-n","category":"memory","name":"メモリ ノートPC用 DDR5-5600 16GB","spec":"DDR5 / SO-DIMM / 5600 / SPD（標準）・1枚","capacity":"16GB","search":"DDR5 5600 16GB","pck":{"form":"ノートPC用","ddr":"DDR5","speed":5600,"capacity":"16GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥15,000","note":"買取上限・SPD品で確認","date":"2026-12-08"},"market":null},{"id":"mem-d5-4800-16-n","category":"memory","name":"メモリ ノートPC用 DDR5-4800 16GB","spec":"DDR5 / SO-DIMM / 4800 / SPD（標準）・1枚","capacity":"16GB","search":"DDR5 4800 16GB","pck":{"form":"ノートPC用","ddr":"DDR5","speed":4800,"capacity":"16GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥15,000","note":"買取上限・SPD品で確認","date":"2026-12-08"},"market":null},{"id":"mem-d4-3200-16-n","category":"memory","name":"メモリ ノートPC用 DDR4-3200 16GB","spec":"DDR4 / SO-DIMM / 3200 / 1枚","capacity":"16GB","search":"DDR4 3200 16GB","pck":{"form":"ノートPC用","ddr":"DDR4","speed":3200,"capacity":"16GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥4,000","note":"買取上限","date":"2026-12-08"},"market":null},{"id":"mem-d4-32-n","category":"memory","name":"メモリ ノートPC用 DDR4 32GB","spec":"DDR4 / SO-DIMM / 1枚","capacity":"32GB","search":"DDR4 32GB","pck":{"form":"ノートPC用","ddr":"DDR4","speed":null,"capacity":"32GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥9,000","note":"買取上限・DDR4-2133で確認","date":"2026-12-08"},"market":null},{"id":"mem-d4-16-n","category":"memory","name":"メモリ ノートPC用 DDR4 16GB（2666等）","spec":"DDR4 / SO-DIMM / 1枚","capacity":"16GB","search":"DDR4 16GB","pck":{"form":"ノートPC用","ddr":"DDR4","speed":2666,"capacity":"16GB","profile":"SPD"},"buy":{"site":"パソコン工房 買取","price":"¥4,000","note":"買取上限・2133のみ¥3,500で確認","date":"2026-12-08"},"market":null},{"id":"ssd-nvme4-2t","category":"ssd","name":"SSD NVMe Gen4 2TB","spec":"M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）","capacity":"2TB","search":"NVMe SSD 2TB Gen4","pck":null,"buy":null,"market":null},{"id":"ssd-nvme4-1t","category":"ssd","name":"SSD NVMe Gen4 1TB","spec":"M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）","capacity":"1TB","search":"NVMe SSD 1TB Gen4","pck":null,"buy":null,"market":null},{"id":"ssd-nvme4-500","category":"ssd","name":"SSD NVMe Gen4 500GB","spec":"M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）","capacity":"500GB","search":"NVMe SSD 500GB Gen4","pck":null,"buy":null,"market":null},{"id":"ssd-nvme3-1t","category":"ssd","name":"SSD NVMe Gen3 1TB","spec":"M.2 2280 / PCIe Gen3 x4 NVMe（メーカー不問の目安）","capacity":"1TB","search":"NVMe SSD 1TB Gen3","pck":null,"buy":null,"market":null},{"id":"ssd-nvme3-500","category":"ssd","name":"SSD NVMe Gen3 500GB","spec":"M.2 2280 / PCIe Gen3 x4 NVMe（メーカー不問の目安）","capacity":"500GB","search":"NVMe SSD 500GB","pck":null,"buy":null,"market":null},{"id":"ssd-sata-1t","category":"ssd","name":"SSD SATA 2.5インチ 1TB","spec":"2.5インチ / SATA（メーカー不問の目安）","capacity":"1TB","search":"SSD 1TB 2.5インチ SATA","pck":null,"buy":null,"market":null},{"id":"ssd-sata-500","category":"ssd","name":"SSD SATA 2.5インチ 500GB","spec":"2.5インチ / SATA（メーカー不問の目安）","capacity":"500GB","search":"SSD 500GB 2.5インチ SATA","pck":null,"buy":null,"market":null},{"id":"ssd-sata-250","category":"ssd","name":"SSD SATA 2.5インチ 250GB","spec":"2.5インチ / SATA（メーカー不問の目安）","capacity":"250GB","search":"SSD 250GB 2.5インチ SATA","pck":null,"buy":null,"market":null},{"id":"ssd-sn770-1t","category":"ssd","name":"WD Black SN770 1TB","spec":"M.2 2280 / PCIe Gen4 x4 NVMe / 型番で確認","capacity":"1TB","search":"WD Black SN770 1TB","pck":null,"buy":null,"market":null},{"id":"ssd-990pro-1t","category":"ssd","name":"Samsung 990 PRO 1TB","spec":"M.2 2280 / PCIe Gen4 x4 NVMe / 型番で確認","capacity":"1TB","search":"Samsung 990 PRO 1TB","pck":null,"buy":null,"market":null},{"id":"ssd-mx500-1t","category":"ssd","name":"Crucial MX500 1TB","spec":"2.5インチ / SATA / 型番で確認","capacity":"1TB","search":"Crucial MX500 1TB","pck":null,"buy":null,"market":null},{"id":"ssd-mx500-500","category":"ssd","name":"Crucial MX500 500GB","spec":"2.5インチ / SATA / 型番で確認","capacity":"500GB","search":"Crucial MX500 500GB","pck":null,"buy":null,"market":null}]};
+// parts.json が読めないときは、内蔵の初期金額でごまかさない:
+//   (1) 前回読み込めた parts.json がこの端末に保存されていればそれを表示し、
+//   (2) 無ければ「読み込めませんでした」バナー＋ファイル選択を表示し、
+//       金額は空にする（models.json が読めないときと同じ扱い）。
+var PARTS_CACHE_KEY = "hardoff_parts_cache_v1";
 var partsData = null;
 var partsLoaded = false;
+var partsSource = "";
 var partsCat = "all";
+function partsCacheSave(d){ try{ localStorage.setItem(PARTS_CACHE_KEY, JSON.stringify(d)); }catch(e){} }
+function partsCacheLoad(){ try{ var t = localStorage.getItem(PARTS_CACHE_KEY); if(!t) return null; var d = JSON.parse(t); if(!d || !Array.isArray(d.items) || !d.matrices) return null; return d; }catch(e){ return null; } }
+function showPartsError(){ var b = document.getElementById("partsError"); if(b) b.classList.add("show"); }
+function hidePartsError(){ var b = document.getElementById("partsError"); if(b) b.classList.remove("show"); }
+function applyPartsData(d, source){
+  partsData = d; partsLoaded = true; partsSource = source || "parts.json";
+  if(source !== "cache") partsCacheSave(d);
+  hidePartsError();
+}
 var partsQuery = "";
 function partsEsc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function partsYen(n){ return Number(n).toLocaleString("ja-JP") + "円"; }
@@ -2444,7 +2462,13 @@ function mxTable(mx, kind){
 function renderMatrix(){
   var box = document.getElementById("partsMatrix");
   if(!box) return;
-  var data = partsData || PARTS_FALLBACK;
+  var data = partsData;
+  if(!data || !data.matrices){
+    box.innerHTML = '<p class="market-note">金額表（parts.json）が読み込めていません。上の案内から parts.json を選ぶか、GitHub Pagesの公開URLから開いてください。金額は index.html には入っていないため、ここに初期値は表示しません（コピペでプログラムを更新しても金額表が巻き戻らないようにするための仕様です）。</p>';
+    var nb0 = document.getElementById("partsNotes");
+    if(nb0){ nb0.innerHTML = ""; nb0.style.display = "none"; }
+    return;
+  }
   var mx = data.matrices || {};
   var order = ["storage", "memory"];
   var h = "";
@@ -2475,7 +2499,15 @@ function renderParts(){
   renderMatrix();
   var tbody = document.getElementById("partsTbody");
   if(!tbody) return;
-  var data = partsData || PARTS_FALLBACK;
+  var data = partsData;
+  if(!data){
+    tbody.innerHTML = '<tr><td colspan="6" class="p-none">金額表（parts.json）が読み込めていません。</td></tr>';
+    var upd0 = document.getElementById("partsUpdated");
+    if(upd0) upd0.textContent = "💾 自動取得データ 最終更新日：—（parts.json 未読込）";
+    var au0 = document.getElementById("partsAutoUpdated");
+    if(au0) au0.textContent = "🔄 最終自動更新日時：—（parts.json 未読込）";
+    return;
+  }
   var items = (data.items || []).filter(function(it){
     if(partsCat !== "all" && it.category !== partsCat) return false;
     if(partsQuery){
@@ -2516,13 +2548,21 @@ function loadParts(force){
     if(!r.ok) throw new Error("http " + r.status);
     return r.json();
   }).then(function(d){
-    if(!d || !Array.isArray(d.items)) throw new Error("bad parts.json");
-    partsData = d; partsLoaded = true;
-    if(status) status.textContent = "parts.json を読み込みました（自動取得データ最終更新日：" + (d.updated_at || "—") + "）。マトリクス表の販売価格は自動更新（" + (d.matrix_updated_at || "—") + "）、買取価格は店の掛率で自動計算した金額です。";
+    if(!d || !Array.isArray(d.items) || !d.matrices) throw new Error("bad parts.json");
+    applyPartsData(d, "parts.json");
+    if(status) status.textContent = "金額表は別ファイル parts.json から読み込みました（自動取得データ最終更新日：" + (d.updated_at || "—") + "）。マトリクス表の販売価格は自動更新（" + (d.matrix_updated_at || "—") + "）、買取価格は店の掛率で自動計算した金額です。プログラム（index.html）をコピペで更新しても、parts.json を上書きしない限りこの金額表は消えません。";
     renderParts();
   }).catch(function(){
-    partsData = null; partsLoaded = true;
-    if(status) status.textContent = "parts.json が読み込めなかったため、内蔵の初期データ（マトリクス＝2026-12-08の自動更新分、参考リスト＝2026-12-08確認分）を表示しています。GitHubに parts.json もアップロードすると、自動更新された金額が表示されます。";
+    var cached = partsCacheLoad();
+    if(cached){
+      partsData = cached; partsLoaded = true; partsSource = "cache";
+      showPartsError();
+      if(status) status.textContent = "parts.json が読み込めなかったため、前回読み込めた金額表（この端末に保存した分）を表示しています。金額の本体は parts.json です。GitHub Pagesの公開URLから開くか、上のボタンで parts.json を選んでください。";
+    }else{
+      partsData = null; partsLoaded = true; partsSource = "";
+      showPartsError();
+      if(status) status.textContent = "金額表（parts.json）が読み込めませんでした。金額は index.html には入っていないため、金額は表示しません。parts.json を index.html と同じ場所に置くか、上のボタンで選んでください。";
+    }
     renderParts();
   });
 }
@@ -2552,6 +2592,22 @@ document.getElementById("partsCatMemory").addEventListener("click", function(){ 
 document.getElementById("partsCatSsd").addEventListener("click", function(){ setPartsCat("ssd"); });
 document.getElementById("partsSearch").addEventListener("input", function(e){ partsQuery = e.target.value.trim(); renderParts(); });
 document.getElementById("partsReload").addEventListener("click", function(){ partsLoaded = false; loadParts(true); });
+(function initPartsFile(){
+  var inp = document.getElementById("partsFile"); if(!inp) return;
+  inp.addEventListener("change", function(e){
+    var f = e.target.files && e.target.files[0]; if(!f) return;
+    f.text().then(function(text){
+      var data; try{ data = JSON.parse(text); }catch(err){ try{ toast("JSONとして読めませんでした。parts.json を選んでください"); }catch(e2){} return; }
+      if(!data || !Array.isArray(data.items) || !data.matrices){ try{ toast("金額表の形式ではありませんでした。parts.json を選んでください"); }catch(e2){} return; }
+      applyPartsData(data, "file");
+      var st = document.getElementById("partsFetchStatus");
+      if(st) st.textContent = "選択した parts.json から金額表を読み込みました（自動取得データ最終更新日：" + (data.updated_at || "—") + "）。";
+      renderParts();
+      try{ toast("金額表（parts.json）を読み込みました"); }catch(e2){}
+    }).catch(function(){ try{ toast("ファイルを読み込めませんでした"); }catch(e2){} });
+    e.target.value = "";
+  });
+})();
 </script>
 </body>
 </html>
