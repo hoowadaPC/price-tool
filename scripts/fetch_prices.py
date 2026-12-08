@@ -346,10 +346,13 @@ def run_usedlab(prices: dict, updated_keys: list, skipped: list) -> None:
             continue
         for t in group:
             for storage in t.get("storages", []):
+                key = f"{t['model']}|{storage}"
                 item = usedlab_market_item(parsed, storage)
                 if item is None:
+                    # ページにその容量の集計自体が無い（代表容量のみ集計の機種）。
+                    # 金額は作らない。画面側では「その容量のデータなし」と明示される。
+                    log(f"  ― {key} はページに容量別データなし（代表容量のみ集計のためスキップ）")
                     continue
-                key = f"{t['model']}|{storage}"
                 entry = prices.get(key)
                 if entry is None:
                     entry = {"date": f"{today_jst()} 自動取得"}

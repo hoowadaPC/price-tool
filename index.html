@@ -89,6 +89,9 @@ button,[role="button"],select,input:not([type="checkbox"]){min-height:44px}
 .storage-chips{display:flex;flex-wrap:wrap;gap:8px}
 .storage-chips button{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:0 16px;min-height:40px;font-weight:800;cursor:pointer;color:var(--ink)}
 .storage-chips button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.storage-chips button.has-price{position:relative}
+.storage-chips button.has-price::after{content:"";position:absolute;top:5px;right:7px;width:7px;height:7px;border-radius:50%;background:#2e9e5b}
+.storage-chips button.active.has-price::after{background:#fff}
 .batt-wrap{display:none}
 .batt-wrap.show{display:block}
 .batt-control{display:flex;align-items:center;gap:12px}
@@ -196,6 +199,8 @@ input.out{width:100%;border:1.5px solid var(--line);border-radius:12px;backgroun
 .live-loading{font-size:13px;font-weight:700;color:var(--muted);margin:4px 0;line-height:1.6}
 .live-loading::before{content:"⏳ "}
 .live-err{font-size:13px;font-weight:600;color:var(--muted);margin:4px 0;line-height:1.6}
+.live-nodata{font-size:13px;font-weight:800;color:var(--ink);background:var(--surface2);border:1.5px dashed var(--line);border-radius:10px;padding:9px 11px;margin:4px 0 10px;line-height:1.65}
+.live-nodata b{color:var(--blue)}
 .live-meta{font-size:11.5px;color:var(--muted);line-height:1.6;margin:8px 0 0}
 .live-retry{margin-top:8px;min-height:40px;padding:0 16px;border-radius:9px;border:1.5px solid var(--blue);background:var(--surface);color:var(--blue);font-weight:900;font-size:13px;cursor:pointer}
 .live-retry:active{transform:scale(.98)}
@@ -266,7 +271,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
 
 /* wide desktop workspace: picker / form / preview side by side, market under the picker column */
 @media(min-width:1280px){
-  .wrap{display:grid;grid-template-columns:330px 350px minmax(0,1fr);grid-template-areas:"lead lead lead" "search form preview" "market form preview" "gh gh gh" "foot foot foot";gap:18px;align-items:start;padding:20px 28px 40px}
+  .wrap{display:grid;grid-template-columns:330px 350px minmax(0,1fr);grid-template-areas:"lead lead lead" "tabs tabs tabs" "search form preview" "market form preview" "parts parts parts" "gh gh gh" "foot foot foot";gap:18px;align-items:start;padding:20px 28px 40px}
   .lead{grid-area:lead;margin:0}
   .lead h1{font-size:25px}
   .lead p{margin-top:4px;font-size:12.5px}
@@ -291,7 +296,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
    The preview column is narrower here, so the price card's type is set smaller
    (see .ho-card above) and everything on the card fits without being cut off. */
 @media(min-width:1400px){
-  .wrap{grid-template-columns:272px 292px minmax(0,1fr) 282px;grid-template-areas:"lead lead lead lead" "search form preview market" "gh gh gh gh" "foot foot foot foot";gap:16px;padding:20px 22px 40px}
+  .wrap{grid-template-columns:272px 292px minmax(0,1fr) 282px;grid-template-areas:"lead lead lead lead" "tabs tabs tabs tabs" "search form preview market" "parts parts parts parts" "gh gh gh gh" "foot foot foot foot";gap:16px;padding:20px 22px 40px}
   #marketSection{margin-top:0}
   #marketSection .snap-grid{grid-template-columns:1fr}
   #marketSection .snap.market-main strong{font-size:23px}
@@ -372,6 +377,59 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
   .link-grid a{min-height:34px;padding:5px 4px;font-size:12px;border-radius:8px}
   footer{font-size:10.5px;line-height:1.45}
 }
+
+/* ===== main tabs (プライス作成 / メモリ・SSD相場) ===== */
+.main-tabs{display:flex;gap:8px;margin:0 0 14px}
+.main-tabs button{flex:1;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);border-radius:12px;padding:12px 10px;font-weight:900;font-size:15.5px;cursor:pointer;box-shadow:var(--shadow)}
+.main-tabs button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+.main-tabs button:active{transform:scale(.98)}
+@media(min-width:1280px){.main-tabs{grid-area:tabs;margin:0}}
+#partsSection{display:none}
+@media(min-width:1280px){#partsSection{grid-area:parts}}
+.wrap.show-parts #partsSection{display:block}
+.wrap.show-parts .search-card,.wrap.show-parts .panel-form,.wrap.show-parts .panel-preview,.wrap.show-parts #marketSection,.wrap.show-parts .gh-panel,.wrap.show-parts footer{display:none!important}
+.parts-seg{grid-template-columns:1fr 1fr 1fr}
+.parts-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.parts-table{width:100%;border-collapse:collapse;min-width:760px;background:var(--surface)}
+.parts-table th{font-size:11.5px;letter-spacing:.05em;text-align:left;background:var(--surface2);color:var(--ink);padding:9px 10px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+.parts-table td{padding:9px 10px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}
+.parts-table tr:last-child td{border-bottom:0}
+.parts-table .p-name{font-weight:800;line-height:1.45}
+.parts-table .p-spec{color:var(--muted);font-size:12px;line-height:1.5}
+.parts-table .p-price{font-weight:900;font-family:"IBM Plex Mono",monospace;font-size:16px;white-space:nowrap}
+.parts-table .p-sub{color:var(--muted);font-size:11.5px;line-height:1.5;display:block}
+.parts-table .p-none{color:var(--muted);font-weight:700}
+.parts-links{display:flex;flex-wrap:wrap;gap:5px}
+.parts-links a{display:inline-flex;align-items:center;min-height:32px;padding:3px 9px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:11.5px;font-weight:800;text-decoration:none;white-space:nowrap}
+.parts-links a:hover{border-color:var(--blue);color:var(--blue)}
+.parts-cat-badge{display:inline-block;font-size:10.5px;font-weight:900;padding:2px 7px;border-radius:999px;margin-bottom:3px}
+.parts-cat-badge.mem{background:#e6f4ea;color:#137333;border:1px solid #a8dab5}
+.parts-cat-badge.ssd{background:#e8eefc;color:#1a56db;border:1px solid #b6c9f5}
+@media(prefers-color-scheme:dark){.parts-cat-badge.mem{background:#123324;color:#7dd3a8;border-color:#1e4d33}.parts-cat-badge.ssd{background:#16294d;color:#93b8f5;border-color:#274a85}}
+
+/* ===== parts matrix (容量×種類・販売/買取の2表並列) ===== */
+.mx-group{margin:14px 0 6px}
+.mx-group-title{font-size:19px;font-weight:900;margin:0 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mx-group-title .mx-basis{font-size:12px;font-weight:700;color:var(--muted)}
+.mx-pair{display:grid;gap:14px}
+@media(min-width:980px){.mx-pair{grid-template-columns:1fr 1fr}}
+.mx-box{border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.mx-box-title{font-weight:900;font-size:15.5px;text-align:center;padding:7px 8px;letter-spacing:.06em}
+.mx-box.sale .mx-box-title{background:var(--yellow);color:var(--yellow-ink)}
+.mx-box.buy .mx-box-title{background:var(--ink);color:var(--surface)}
+.mx-table-wrap{overflow-x:auto}
+.mx-table{width:100%;border-collapse:collapse;min-width:430px}
+.mx-table th,.mx-table td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+.mx-table thead th{font-size:12.5px;font-weight:900;line-height:1.35}
+.mx-table .mx-cap{font-weight:900;font-size:13.5px;background:var(--surface2);white-space:nowrap;line-height:1.4}
+.mx-table td.mx-val{font-weight:900;font-size:17.5px;font-family:"IBM Plex Mono","Noto Sans JP",monospace;white-space:nowrap}
+.mx-table td.mx-none{background-image:linear-gradient(to top right,transparent calc(50% - 1px),var(--muted) calc(50% - 1px),var(--muted) calc(50% + 1px),transparent calc(50% + 1px))}
+.mx-c0{--mx:#e8833a}.mx-c1{--mx:#4a90d9}.mx-c2{--mx:#5da85f}.mx-c3{--mx:#9aa3b2}.mx-c4{--mx:#e5c100}.mx-c5{--mx:#7a9fd4}
+.mx-table thead th[class*="mx-c"]{background:color-mix(in srgb,var(--mx) 42%,var(--surface))}
+.mx-table td[class*="mx-c"]{background:color-mix(in srgb,var(--mx) 22%,var(--surface))}
+.mx-notes{margin:12px 0 4px;border:1.5px dashed var(--line);border-radius:12px;padding:10px 14px;background:var(--surface2)}
+.mx-notes p{margin:4px 0;font-size:14.5px;font-weight:700;line-height:1.65}
+.parts-ref-head{font-size:15px;font-weight:900;margin:20px 0 2px;border-top:1.5px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
@@ -380,6 +438,11 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
     <div class="lead-top"><h1>機種名を入れるだけ。<br><span>プライス用スペック</span>がすぐ作れる。</h1><button class="settings-btn" id="openSettingsBtn" type="button" aria-haspopup="dialog" aria-controls="adminModal">⚙ 設定</button></div>
     <p>ハードオフ等の買い取り・販売プライス作成用。<b>機種を選ぶ → 容量と状態を確認 → コピー</b>するだけです。DBにない機種も手入力で作れます。</p>
     <p class="last-updated" id="lastUpdatedTop">💹 相場・買取価格データ 最終更新日：<span id="lastUpdatedDate">2026年12月5日</span>（内蔵スナップショット）</p>
+  </div>
+
+  <div class="main-tabs" role="tablist" aria-label="ツールの切り替え">
+    <button id="mainTabPrice" class="active" type="button">📱 スマホ・タブレット プライス作成</button>
+    <button id="mainTabParts" type="button">💾 メモリ・SSD 相場表</button>
   </div>
 
   <!-- SEARCH -->
@@ -594,6 +657,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
       <div class="field">
         <label>容量 (ストレージ) <span>— 実機の容量を選んでください</span></label>
         <div class="storage-chips" id="storageChips"></div>
+        <p class="hint" id="storageDotHint" style="display:none;margin:6px 0 0;font-size:11.5px">●（緑の点）の付いた容量は相場データ収録済みです。点の無い容量は、その容量の相場データ自体が無いため、容量を変えても金額は変わりません（理由は下の相場欄に表示します）。</p>
         <input id="fStorageCustom" type="text" placeholder="その他の容量を手入力（例：1TB）" style="margin-top:8px;width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);color:var(--ink);font-weight:600">
       </div>
 
@@ -704,6 +768,28 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
       <p class="market-note">※ 金額は下記スナップショットの取得時点の目安です。買取価格は端末の状態・付属品・ネットワーク利用制限・SIMロック等で大きく変わり、相場も日々変動します。プライスを付ける前に、必ず各リンク先で最新の金額を確認してください。スナップショット未収録の機種・容量は金額を表示せず、リンク先での確認のみとなります（金額を推測で表示することはしていません）。</p>
     </div>
   </div>
+
+  <!-- PARTS (メモリ・SSD相場) -->
+  <section id="partsSection" aria-label="メモリ・SSD相場表">
+    <div class="panel parts-panel">
+      <h2><i>💾</i>メモリ・SSD 相場表</h2>
+      <p class="sub">今までExcelで作っていた「容量×種類」の価格表を、そのままページにしたものです（左が販売価格・右が買取価格、色の付いていない斜線セルは該当なし）。表の金額は店の価格表が正本で、直すときは parts.json を編集します。下部には、パソコン工房買取の公開価格表から毎日自動取得する参考相場も付けています（スマホ価格と同じ 12:17／17:45）。</p>
+      <div id="partsMatrix"></div>
+      <div class="mx-notes" id="partsNotes"></div>
+      <h3 class="parts-ref-head">📡 自動取得の相場（参考）— パソコン工房 買取の公開価格から毎日自動取得</h3>
+      <p class="mq" id="partsUpdated" style="font-weight:700"></p>
+      <div class="seg parts-seg" role="tablist" aria-label="メモリとSSDの切り替え">
+        <button id="partsCatAll" class="active" type="button">すべて</button>
+        <button id="partsCatMemory" type="button">メモリ</button>
+        <button id="partsCatSsd" type="button">SSD</button>
+      </div>
+      <div class="search-box"><input id="partsSearch" type="search" placeholder="規格・型番で絞り込み 例：DDR5 / 16GB / SN770" autocomplete="off"></div>
+      <div class="parts-table-wrap"><table class="parts-table"><thead><tr><th>品目</th><th>規格</th><th>販売相場</th><th>買取価格</th><th>最終確認</th><th>確認リンク</th></tr></thead><tbody id="partsTbody"></tbody></table></div>
+      <p class="market-note">※ 買取価格は「買取上限」の目安です。実際の査定は状態・動作確認・付属品で変わります。販売相場は中古ショップの掲載が型番・状態・SSDの健康度（使用時間・書込量）で大きくバラつくため、自動集計の金額は出さず、リンク先の現在価格で確認してください。SSDの買取は、パソコン工房の公開リストに単体SSDの掲載が無いため自動収録していません（じゃんぱら買取へのリンクで確認してください）。</p>
+      <p class="market-note" id="partsFetchStatus"></p>
+      <button type="button" class="live-retry" id="partsReload">🔄 最新を取り直す</button>
+    </div>
+  </section>
 
   <footer><span id="footerUpdated" style="font-weight:700">価格データ最終更新日：2026年12月5日（内蔵スナップショット）</span><br>収録機種はすべて日本国内で販売されたモデルです。スペックは価格.com・メーカー公式・キャリア公式・Wikipedia等で確認した内容のみを登録し、確認できない機種は収録していません（海外専売モデルは削除済み）。載っていない機種は、画面右上の「⚙ 設定」から管理者コードを入力した人だけが追加でき、追加分はこのブラウザに保存されて次回も選べます。端末リストはプログラム（index.html）とは別のファイル models.json で管理しているので、プログラムを更新しても、models.json を上書きしない限り追加した機種は消えません（書き出した models.json をGitHubに上げれば全店舗でも使えます）。手入力だけでもプライスは作成でき、プレビュー下のリンクから価格.comで相場・スペックも確認できます。</footer>
 </div>
@@ -1722,8 +1808,18 @@ function renderLiveBox() {
   var headNote = '📡 中古ショップ販売価格（ライブ取得・' + escapeHtml(st.fetchedAt) + ' 取得）';
   if (st.refreshing) headNote = '📡 中古ショップ販売価格（前回 ' + escapeHtml(st.fetchedAt) + ' 取得分を表示中・最新を確認中…）';
   else if (st.partial) headNote = '📡 中古ショップ販売価格（ライブ取得・' + escapeHtml(st.fetchedAt) + ' 取得・残りを取得中…）';
-  var h = '<div class="live-box"><div class="live-head">' + headNote + '</div><div class="snap-grid">';
   var ul = st.ul, pr = st.pr;
+  // 選択中の容量の集計がユーズドラボに無い場合の明示（金額が変わらない理由）。
+  // 以前は代表容量の金額を大きなメイン表示のまま出していたため、容量を
+  // 変えても同じ金額に見えた。今回は「その容量のデータは無い」ことを
+  // 先に明示し、代表容量は通常サイズの「参考」表示に分離する。
+  var ulNoDataNote = "";
+  if (ul && ul.headStorage && ul.median && t.storage
+      && ul.headStorage !== String(t.storage).toUpperCase()
+      && !(ul.monthly && ul.monthly[String(t.storage).toUpperCase()])) {
+    ulNoDataNote = '<p class="live-nodata">⚠ <b>' + escapeHtml(t.model) + " " + escapeHtml(t.storage) + '</b> の相場データは、集計元（ユーズドラボ）にありません。この機種で集計されているのは <b>' + escapeHtml(ul.headStorage) + '</b> のみのため、容量を変えても金額は変わりません。下の金額は ' + escapeHtml(ul.headStorage) + ' の参考価格です（' + escapeHtml(t.storage) + ' の金額ではありません）。</p>';
+  }
+  var h = '<div class="live-box"><div class="live-head">' + headNote + '</div>' + ulNoDataNote + '<div class="snap-grid">';
   if (ul) {
     if (ul.headStorage && t.storage && ul.headStorage === String(t.storage).toUpperCase()) {
       h += '<div class="snap market-main"><small>中古相場（中央値）— ユーズドラボ（イオシス・ゲオ・じゃんぱら・にこスマ集計）</small><strong>' + yenFmt(ul.median) + '</strong><span>最安 ' + yenFmt(ul.low) + " 〜 最高 " + yenFmt(ul.high) + "・" + ul.count + "件・" + escapeHtml(ul.dateLabel) + "時点</span></div>";
@@ -1731,9 +1827,10 @@ function renderLiveBox() {
       var mo = ul.monthly[String(t.storage).toUpperCase()];
       h += '<div class="snap market-main"><small>中古相場（月別平均）— ユーズドラボ（イオシス・ゲオ・じゃんぱら・にこスマ集計）</small><strong>' + yenFmt(mo.avg) + '</strong><span>' + escapeHtml(mo.ym) + "の平均・範囲 " + yenFmt(mo.low) + " 〜 " + yenFmt(mo.high) + "（容量 " + escapeHtml(t.storage) + "）</span></div>";
     } else if (ul.headStorage && ul.median) {
-      // 選択中の容量の集計が無い機種では、代表容量の相場を「参考」として明示して出す
-      // （以前は取得できていても何も表示されず、失敗に見えていた）
-      h += '<div class="snap market-main"><small>中古相場（中央値・代表容量 ' + escapeHtml(ul.headStorage) + '）— ユーズドラボ（イオシス・ゲオ・じゃんぱら・にこスマ集計）</small><strong>' + yenFmt(ul.median) + '</strong><span>最安 ' + yenFmt(ul.low) + " 〜 最高 " + yenFmt(ul.high) + "・" + ul.count + "件・" + escapeHtml(ul.dateLabel) + "時点（選択中の容量 " + escapeHtml(t.storage || "") + " の集計がないため代表容量を表示）</span></div>";
+      // 選択中の容量の集計が無い機種: 代表容量はメイン表示にせず、通常サイズの
+      // 「参考」として分離して出す（理由は上の ulNoDataNote で明示済み）。
+      // 選択中容量の金額と誤認されないよう、ラベルにも容量を明記する。
+      h += '<div class="snap"><small>参考：代表容量 ' + escapeHtml(ul.headStorage) + ' の中古相場（中央値）— ユーズドラボ（イオシス・ゲオ・じゃんぱら・にこスマ集計）※選択中の ' + escapeHtml(t.storage || "") + ' の金額ではありません</small><strong>' + yenFmt(ul.median) + '</strong><span>最安 ' + yenFmt(ul.low) + " 〜 最高 " + yenFmt(ul.high) + "・" + ul.count + "件・" + escapeHtml(ul.dateLabel) + "時点</span></div>";
     }
   }
   if (pr) {
@@ -1785,7 +1882,32 @@ function updateMarket(t){
     if(PRICES_UPDATED_AT) h += '<p class="market-note">価格データ最終更新日：' + escapeHtml(formatUpdatedJP(PRICES_UPDATED_AT)) + '</p>';
     box.innerHTML=h;
   }else{
-    box.innerHTML='<div class="market-empty">この機種・容量の金額スナップショットは未収録のため、金額は表示していません。下のリンクから各サイトで最新の相場・買取価格を確認してください。</div>' + (PRICES_UPDATED_AT ? '<p class="market-note" style="margin-top:8px">価格データ最終更新日：' + escapeHtml(formatUpdatedJP(PRICES_UPDATED_AT)) + '</p>' : '');
+    // 選択中の容量が未収録でも、同機種の別容量に相場がある場合は「参考」として
+    // 容量を明記して出す。容量を変えても金額が変わらない（出ない）理由が
+    // 分かるようにするためで、選択中容量の金額としては表示しない。
+    var refHtml="";
+    var prefix=t.model+"|";
+    Object.keys(PRICES).forEach(function(k){
+      if(k.indexOf(prefix)!==0) return;
+      var e=PRICES[k]; if(!e || !e.market) return;
+      var cap=k.slice(prefix.length);
+      refHtml+='<div class="snap"><small>参考：'+escapeHtml(cap)+' の'+escapeHtml(e.market.label)+' — '+escapeHtml(e.market.source)+'（選択中の '+escapeHtml(t.storage||"")+' の金額ではありません）</small><strong>'+escapeHtml(e.market.price)+'</strong><span>'+escapeHtml(e.market.note)+'</span></div>';
+    });
+    if(refHtml) refHtml='<div class="snap-grid" style="margin-top:8px">'+refHtml+'</div>';
+    box.innerHTML='<div class="market-empty">この機種・容量（'+escapeHtml(t.model)+' '+escapeHtml(t.storage||"")+'）の金額スナップショットは未収録です。集計元にこの容量の相場データが無い機種では、容量を変えても金額は変わりません。' + (refHtml ? '同機種の別容量の相場を「参考」として下に出しています。' : '下のリンクから各サイトで最新の相場・買取価格を確認してください。') + '</div>' + refHtml + (PRICES_UPDATED_AT ? '<p class="market-note" style="margin-top:8px">価格データ最終更新日：' + escapeHtml(formatUpdatedJP(PRICES_UPDATED_AT)) + '</p>' : '');
+  }
+  // 容量チップに「相場データ収録済み」の緑ドットを付ける（データの無い容量が一目で分かるように）
+  var scEl=$("storageChips");
+  if(scEl){
+    var sbtns=scEl.querySelectorAll("button"), anyPrice=false;
+    for(var si=0;si<sbtns.length;si++){
+      var sTxt=sbtns[si].textContent.trim();
+      var hasP=!!PRICES[t.model+"|"+sTxt];
+      sbtns[si].classList.toggle("has-price",hasP);
+      sbtns[si].title=hasP ? "相場データ収録済みの容量です" : "この容量の相場データはありません（金額は変わりません）";
+      if(hasP) anyPrice=true;
+    }
+    var dhEl=$("storageDotHint"); if(dhEl) dhEl.style.display=anyPrice ? "block" : "none";
   }
   var links=yenLinks(q);
   function fill(id, arr){ var w=$(id); w.innerHTML=""; arr.forEach(function(p){ var a=document.createElement("a"); a.href=p[1]; a.target="_blank"; a.rel="noopener"; a.textContent=p[0]+" ↗"; w.appendChild(a); }); }
@@ -2274,6 +2396,149 @@ function initDefaultSelection(){
   update();
 }
 initDefaultSelection();
+</script>
+
+<script>
+// ===== メモリ・SSD相場タブ =====
+// 主表示は「容量×種類」のマトリクス表（店の価格表＝Excelが正本）。
+// データ本体は別ファイル parts.json（スマホの prices.json と同じ考え方）。
+// マトリクスの金額は自動取得では書き換えず、parts.json の matrices を
+// 編集して直す。下部の参考リスト（items）は GitHub Actions が
+// scripts/fetch_parts.py で毎日自動更新する。
+// parts.json が読めない環境（index.html だけ差し替えた直後など）では、
+// 内蔵の初期データ（マトリクス＝店の価格表 2026/04/24、参考リスト＝
+// 2026-12-08にパソコン工房買取の実ページで確認した分）を表示する。
+var PARTS_FALLBACK = {"updated_at": "2026-12-08", "matrix_updated_at": "2026-04-24", "matrices": {"storage": {"title": "SSD/HDD", "columns": ["M.2 NVMe", "M.2 SATA", "2.5 SSD", "2.5 HDD", "3.5 HDD"], "rows": [{"capacity": "64GB", "sale": [1500, 1000, 1000, null, null], "buy": [500, 400, 300, null, null]}, {"capacity": "120GB〜128GB", "sale": [2500, 1500, 2200, 300, 500], "buy": [800, 800, 800, 50, 100]}, {"capacity": "240GB〜256GB", "sale": [5000, 4500, 4500, 500, 800], "buy": [2000, 1500, 1500, 100, 200]}, {"capacity": "257GB〜499GB", "sale": [null, null, 5000, 800, 1000], "buy": [null, null, 2000, 200, 300]}, {"capacity": "500GB〜512GB", "sale": [8500, 8000, 7500, 1000, 1500], "buy": [3500, 3000, 3000, 300, 400]}, {"capacity": "513GB〜959GB", "sale": [null, null, null, 1500, 2000], "buy": [null, null, null, 500, 600]}, {"capacity": "960GB〜1TB", "sale": [15000, 14000, 12000, 2000, 2500], "buy": [6500, 5000, 4500, 800, 1000]}, {"capacity": "2TB", "sale": [23000, 23000, 20000, 3000, 3500], "buy": [10000, 7500, 7500, 1500, 1500]}, {"capacity": "3TB", "sale": [30000, 30000, 25000, 3500, 4300], "buy": [15000, 10000, 10000, 1500, 2000]}, {"capacity": "4TB", "sale": [36000, 35000, 30000, 4500, 5000], "buy": [20000, 15000, 13000, 1800, 2300]}]}, "memory": {"title": "メモリ", "columns": ["DDR3 DSP", "DDR3 Note", "DDR4 DSP", "DDR4 Note", "DDR5 DSP", "DDR5 Note"], "rows": [{"capacity": "4GB", "sale": [500, 800, 2000, 2000, null, null], "buy": [100, 100, 800, 800, null, null]}, {"capacity": "8GB", "sale": [1500, 1800, 4000, 4500, 13000, 10000], "buy": [300, 300, 1800, 2000, 6000, 5000]}, {"capacity": "16GB", "sale": [3000, 3000, 10000, 11000, 23000, 18000], "buy": [500, 500, 5000, 5000, 10000, 9000]}, {"capacity": "32GB", "sale": [5000, 5000, 18000, 20000, 45000, 40000], "buy": [800, 800, 9000, 10000, 20000, 18000]}, {"capacity": "64GB", "sale": [null, null, 35000, 38000, 80000, 85000], "buy": [null, null, 18000, 20000, 45000, 45000]}]}}, "notes": ["M.2 NVMe → 切り欠きが1つのタイプ／M.2 SATA → 切り欠きが2つのタイプ", "2GB以下はすべてジャンク。DDR1、DDR2はおまとめで買取り", "DDR4、DDR5共にヒートシンク付き、RGB LED付きは高い場合があるので別途検索推奨", "メモリが2個で1セットの場合、例8GB×2の16GBの場合は8GBを2枚の値段で買取"], "items": [{"id": "mem-d5-5600-16-d", "category": "memory", "name": "メモリ デスクトップPC用 DDR5-5600 16GB", "spec": "DDR5 / DIMM / 5600 / SPD（標準）・1枚", "capacity": "16GB", "search": "DDR5 5600 16GB", "buy": {"site": "パソコン工房 買取", "price": "¥16,000", "note": "買取上限・SPD品で確認", "date": "2026-12-08"}, "market": null}, {"id": "mem-d5-4800-16-d", "category": "memory", "name": "メモリ デスクトップPC用 DDR5-4800 16GB", "spec": "DDR5 / DIMM / 4800 / SPD（標準）・1枚", "capacity": "16GB", "search": "DDR5 4800 16GB", "buy": {"site": "パソコン工房 買取", "price": "¥16,000", "note": "買取上限・SPD品で確認", "date": "2026-12-08"}, "market": null}, {"id": "mem-d5-32-d", "category": "memory", "name": "メモリ デスクトップPC用 DDR5 32GB", "spec": "DDR5 / DIMM / 1枚", "capacity": "32GB", "search": "DDR5 32GB", "buy": null, "market": null}, {"id": "mem-d5-8000-64-d", "category": "memory", "name": "メモリ デスクトップPC用 DDR5-8000 64GB", "spec": "DDR5 / DIMM / 8000 / SPD・1枚", "capacity": "64GB", "search": "DDR5 8000 64GB", "buy": {"site": "パソコン工房 買取", "price": "¥40,000", "note": "買取上限・SPD品で確認（中古の日適用価格は含まない）", "date": "2026-12-08"}, "market": null}, {"id": "mem-d4-3200-16-d", "category": "memory", "name": "メモリ デスクトップPC用 DDR4-3200 16GB", "spec": "DDR4 / DIMM / 3200 / 1枚", "capacity": "16GB", "search": "DDR4 3200 16GB", "buy": {"site": "パソコン工房 買取", "price": "¥6,000", "note": "買取上限", "date": "2026-12-08"}, "market": null}, {"id": "mem-d4-32-d", "category": "memory", "name": "メモリ デスクトップPC用 DDR4 32GB", "spec": "DDR4 / DIMM / 1枚", "capacity": "32GB", "search": "DDR4 32GB", "buy": {"site": "パソコン工房 買取", "price": "¥16,000", "note": "買取上限・速度違いでも同額で確認", "date": "2026-12-08"}, "market": null}, {"id": "mem-d4-8-d", "category": "memory", "name": "メモリ デスクトップPC用 DDR4 8GB", "spec": "DDR4 / DIMM / 1枚", "capacity": "8GB", "search": "DDR4 8GB", "buy": {"site": "パソコン工房 買取", "price": "¥1,000", "note": "買取上限・速度違いでも同額で確認", "date": "2026-12-08"}, "market": null}, {"id": "mem-d4-4-d", "category": "memory", "name": "メモリ デスクトップPC用 DDR4 4GB", "spec": "DDR4 / DIMM / 1枚", "capacity": "4GB", "search": "DDR4 4GB", "buy": {"site": "パソコン工房 買取", "price": "¥100", "note": "買取上限・速度違いでも同額で確認", "date": "2026-12-08"}, "market": null}, {"id": "mem-d3-8-d", "category": "memory", "name": "メモリ デスクトップPC用 DDR3 8GB", "spec": "DDR3 / DIMM / 1枚", "capacity": "8GB", "search": "DDR3 8GB", "buy": null, "market": null}, {"id": "mem-d5-5600-16-n", "category": "memory", "name": "メモリ ノートPC用 DDR5-5600 16GB", "spec": "DDR5 / SO-DIMM / 5600 / SPD（標準）・1枚", "capacity": "16GB", "search": "DDR5 5600 16GB", "buy": {"site": "パソコン工房 買取", "price": "¥15,000", "note": "買取上限・SPD品で確認", "date": "2026-12-08"}, "market": null}, {"id": "mem-d5-4800-16-n", "category": "memory", "name": "メモリ ノートPC用 DDR5-4800 16GB", "spec": "DDR5 / SO-DIMM / 4800 / SPD（標準）・1枚", "capacity": "16GB", "search": "DDR5 4800 16GB", "buy": {"site": "パソコン工房 買取", "price": "¥15,000", "note": "買取上限・SPD品で確認", "date": "2026-12-08"}, "market": null}, {"id": "mem-d4-3200-16-n", "category": "memory", "name": "メモリ ノートPC用 DDR4-3200 16GB", "spec": "DDR4 / SO-DIMM / 3200 / 1枚", "capacity": "16GB", "search": "DDR4 3200 16GB", "buy": {"site": "パソコン工房 買取", "price": "¥4,000", "note": "買取上限", "date": "2026-12-08"}, "market": null}, {"id": "mem-d4-32-n", "category": "memory", "name": "メモリ ノートPC用 DDR4 32GB", "spec": "DDR4 / SO-DIMM / 1枚", "capacity": "32GB", "search": "DDR4 32GB", "buy": {"site": "パソコン工房 買取", "price": "¥9,000", "note": "買取上限・DDR4-2133で確認", "date": "2026-12-08"}, "market": null}, {"id": "mem-d4-16-n", "category": "memory", "name": "メモリ ノートPC用 DDR4 16GB（2666等）", "spec": "DDR4 / SO-DIMM / 1枚", "capacity": "16GB", "search": "DDR4 16GB", "buy": {"site": "パソコン工房 買取", "price": "¥4,000", "note": "買取上限・2133のみ¥3,500で確認", "date": "2026-12-08"}, "market": null}, {"id": "ssd-nvme4-2t", "category": "ssd", "name": "SSD NVMe Gen4 2TB", "spec": "M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）", "capacity": "2TB", "search": "NVMe SSD 2TB Gen4", "buy": null, "market": null}, {"id": "ssd-nvme4-1t", "category": "ssd", "name": "SSD NVMe Gen4 1TB", "spec": "M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）", "capacity": "1TB", "search": "NVMe SSD 1TB Gen4", "buy": null, "market": null}, {"id": "ssd-nvme4-500", "category": "ssd", "name": "SSD NVMe Gen4 500GB", "spec": "M.2 2280 / PCIe Gen4 x4 NVMe（メーカー不問の目安）", "capacity": "500GB", "search": "NVMe SSD 500GB Gen4", "buy": null, "market": null}, {"id": "ssd-nvme3-1t", "category": "ssd", "name": "SSD NVMe Gen3 1TB", "spec": "M.2 2280 / PCIe Gen3 x4 NVMe（メーカー不問の目安）", "capacity": "1TB", "search": "NVMe SSD 1TB Gen3", "buy": null, "market": null}, {"id": "ssd-nvme3-500", "category": "ssd", "name": "SSD NVMe Gen3 500GB", "spec": "M.2 2280 / PCIe Gen3 x4 NVMe（メーカー不問の目安）", "capacity": "500GB", "search": "NVMe SSD 500GB", "buy": null, "market": null}, {"id": "ssd-sata-1t", "category": "ssd", "name": "SSD SATA 2.5インチ 1TB", "spec": "2.5インチ / SATA（メーカー不問の目安）", "capacity": "1TB", "search": "SSD 1TB 2.5インチ SATA", "buy": null, "market": null}, {"id": "ssd-sata-500", "category": "ssd", "name": "SSD SATA 2.5インチ 500GB", "spec": "2.5インチ / SATA（メーカー不問の目安）", "capacity": "500GB", "search": "SSD 500GB 2.5インチ SATA", "buy": null, "market": null}, {"id": "ssd-sata-250", "category": "ssd", "name": "SSD SATA 2.5インチ 250GB", "spec": "2.5インチ / SATA（メーカー不問の目安）", "capacity": "250GB", "search": "SSD 250GB 2.5インチ SATA", "buy": null, "market": null}, {"id": "ssd-sn770-1t", "category": "ssd", "name": "WD Black SN770 1TB", "spec": "M.2 2280 / PCIe Gen4 x4 NVMe / 型番で確認", "capacity": "1TB", "search": "WD Black SN770 1TB", "buy": null, "market": null}, {"id": "ssd-990pro-1t", "category": "ssd", "name": "Samsung 990 PRO 1TB", "spec": "M.2 2280 / PCIe Gen4 x4 NVMe / 型番で確認", "capacity": "1TB", "search": "Samsung 990 PRO 1TB", "buy": null, "market": null}, {"id": "ssd-mx500-1t", "category": "ssd", "name": "Crucial MX500 1TB", "spec": "2.5インチ / SATA / 型番で確認", "capacity": "1TB", "search": "Crucial MX500 1TB", "buy": null, "market": null}, {"id": "ssd-mx500-500", "category": "ssd", "name": "Crucial MX500 500GB", "spec": "2.5インチ / SATA / 型番で確認", "capacity": "500GB", "search": "Crucial MX500 500GB", "buy": null, "market": null}]};
+var partsData = null;
+var partsLoaded = false;
+var partsCat = "all";
+var partsQuery = "";
+function partsEsc(s){ return String(s==null?"":s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function partsYen(n){ return Number(n).toLocaleString("ja-JP") + "円"; }
+function mxTable(mx, kind){
+  var cols = mx.columns || [];
+  var head = '<tr><th class="mx-cap"></th>' + cols.map(function(c, i){ return '<th class="mx-c' + (i % 6) + '">' + partsEsc(c) + '</th>'; }).join("") + '</tr>';
+  var body = (mx.rows || []).map(function(r){
+    var vals = (kind === "sale" ? r.sale : r.buy) || [];
+    var tds = cols.map(function(c, i){
+      var v = vals[i];
+      if(v === null || v === undefined) return '<td class="mx-none mx-c' + (i % 6) + '"></td>';
+      return '<td class="mx-val mx-c' + (i % 6) + '">' + partsYen(v) + '</td>';
+    }).join("");
+    return '<tr><td class="mx-cap">' + partsEsc(r.capacity) + '</td>' + tds + '</tr>';
+  }).join("");
+  var title = kind === "sale" ? "販売価格" : "買取価格";
+  return '<div class="mx-box ' + kind + '"><div class="mx-box-title">' + partsEsc(mx.title) + '・' + title + '</div><div class="mx-table-wrap"><table class="mx-table"><thead>' + head + '</thead><tbody>' + body + '</tbody></table></div></div>';
+}
+function renderMatrix(){
+  var box = document.getElementById("partsMatrix");
+  if(!box) return;
+  var data = partsData || PARTS_FALLBACK;
+  var mx = data.matrices || {};
+  var order = ["storage", "memory"];
+  var h = "";
+  order.forEach(function(key){
+    var m = mx[key];
+    if(!m) return;
+    h += '<div class="mx-group"><h3 class="mx-group-title">' + partsEsc(m.title) + '<span class="mx-basis">店の価格表（更新日：' + partsEsc(data.matrix_updated_at || "—") + '）</span></h3><div class="mx-pair">' + mxTable(m, "sale") + mxTable(m, "buy") + '</div></div>';
+  });
+  box.innerHTML = h || '<p class="market-note">マトリクス表のデータがありません。</p>';
+  var nb = document.getElementById("partsNotes");
+  if(nb){
+    var notes = data.notes || [];
+    nb.innerHTML = notes.map(function(n){ return '<p>・' + partsEsc(n) + '</p>'; }).join("");
+    nb.style.display = notes.length ? "" : "none";
+  }
+}
+function partsLinks(it){
+  var q = encodeURIComponent(it.search || it.name);
+  var sale = '<a href="https://netmall.hardoff.co.jp/search/?q=' + q + '" target="_blank" rel="noopener">オフモール（中古販売）↗</a>'
+    + '<a href="https://used.dospara.co.jp/sale/search?KEYWORD=' + q + '" target="_blank" rel="noopener">ドスパラ中古 ↗</a>'
+    + '<a href="https://kakaku.com/search_results/' + q + '/" target="_blank" rel="noopener">価格.com（新品）↗</a>';
+  var buy = (it.category === "memory")
+    ? '<a href="https://www.pc-koubou.jp/kaitori/re/search.html?SearchWord=' + q + '" target="_blank" rel="noopener">パソコン工房 買取 ↗</a>'
+    : '<a href="https://buy.janpara.co.jp/buy/search" target="_blank" rel="noopener">じゃんぱら買取 ↗</a>';
+  return '<div class="parts-links">' + sale + buy + '</div>';
+}
+function renderParts(){
+  renderMatrix();
+  var tbody = document.getElementById("partsTbody");
+  if(!tbody) return;
+  var data = partsData || PARTS_FALLBACK;
+  var items = (data.items || []).filter(function(it){
+    if(partsCat !== "all" && it.category !== partsCat) return false;
+    if(partsQuery){
+      var hay = (it.name + " " + (it.spec||"") + " " + (it.capacity||"")).toLowerCase();
+      if(hay.indexOf(partsQuery.toLowerCase()) === -1) return false;
+    }
+    return true;
+  });
+  if(!items.length){
+    tbody.innerHTML = '<tr><td colspan="6" class="p-none">該当する項目がありません。絞り込みを変えてください。</td></tr>';
+    return;
+  }
+  tbody.innerHTML = items.map(function(it){
+    var badge = it.category === "memory" ? '<span class="parts-cat-badge mem">メモリ</span>' : '<span class="parts-cat-badge ssd">SSD</span>';
+    var marketCell = it.market
+      ? '<span class="p-price">' + partsEsc(it.market.price) + '</span><span class="p-sub">' + partsEsc(it.market.label || "中古販売相場") + (it.market.note ? "・" + partsEsc(it.market.note) : "") + '</span>'
+      : '<span class="p-none">—</span><span class="p-sub">自動収録なし（リンクで確認）</span>';
+    var buyCell = it.buy
+      ? '<span class="p-price">' + partsEsc(it.buy.price) + '</span><span class="p-sub">' + partsEsc(it.buy.site || "") + (it.buy.note ? "・" + partsEsc(it.buy.note) : "") + '</span>'
+      : '<span class="p-none">—</span><span class="p-sub">自動収録なし（リンクで確認）</span>';
+    var date = (it.buy && it.buy.date) || (it.market && it.market.date) || "—";
+    return '<tr><td><span class="p-name">' + badge + '<br>' + partsEsc(it.name) + '</span></td>'
+      + '<td><span class="p-spec">' + partsEsc(it.spec || "") + '</span></td>'
+      + '<td>' + marketCell + '</td><td>' + buyCell + '</td>'
+      + '<td><span class="p-spec">' + partsEsc(date) + '</span></td>'
+      + '<td>' + partsLinks(it) + '</td></tr>';
+  }).join("");
+  var upd = document.getElementById("partsUpdated");
+  if(upd) upd.textContent = "💾 自動取得データ 最終更新日：" + (data.updated_at || "—") + "（参考リスト収録 " + (data.items || []).length + " 項目／マトリクス表は店の価格表 " + (data.matrix_updated_at || "—") + "）";
+}
+function loadParts(force){
+  var status = document.getElementById("partsFetchStatus");
+  if(partsLoaded && !force){ renderParts(); return; }
+  if(status) status.textContent = "最新の parts.json を確認しています…";
+  fetch("parts.json?ts=" + Date.now(), {cache: "no-store"}).then(function(r){
+    if(!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  }).then(function(d){
+    if(!d || !Array.isArray(d.items)) throw new Error("bad parts.json");
+    partsData = d; partsLoaded = true;
+    if(status) status.textContent = "parts.json を読み込みました（自動取得データ最終更新日：" + (d.updated_at || "—") + "）。マトリクス表は店の価格表（" + (d.matrix_updated_at || "—") + "）の金額です。";
+    renderParts();
+  }).catch(function(){
+    partsData = null; partsLoaded = true;
+    if(status) status.textContent = "parts.json が読み込めなかったため、内蔵の初期データ（マトリクス＝店の価格表 2026/04/24、参考リスト＝2026-12-08確認分）を表示しています。GitHubに parts.json もアップロードすると、自動更新された金額が表示されます。";
+    renderParts();
+  });
+}
+function setPartsCat(cat){
+  partsCat = cat;
+  [["partsCatAll","all"],["partsCatMemory","memory"],["partsCatSsd","ssd"]].forEach(function(p){
+    var b = document.getElementById(p[0]);
+    if(b) b.classList.toggle("active", p[1] === cat);
+  });
+  renderParts();
+}
+function showPartsTab(){
+  document.querySelector(".wrap").classList.add("show-parts");
+  document.getElementById("mainTabPrice").classList.remove("active");
+  document.getElementById("mainTabParts").classList.add("active");
+  loadParts(false);
+}
+function showPriceTab(){
+  document.querySelector(".wrap").classList.remove("show-parts");
+  document.getElementById("mainTabParts").classList.remove("active");
+  document.getElementById("mainTabPrice").classList.add("active");
+}
+document.getElementById("mainTabParts").addEventListener("click", showPartsTab);
+document.getElementById("mainTabPrice").addEventListener("click", showPriceTab);
+document.getElementById("partsCatAll").addEventListener("click", function(){ setPartsCat("all"); });
+document.getElementById("partsCatMemory").addEventListener("click", function(){ setPartsCat("memory"); });
+document.getElementById("partsCatSsd").addEventListener("click", function(){ setPartsCat("ssd"); });
+document.getElementById("partsSearch").addEventListener("input", function(e){ partsQuery = e.target.value.trim(); renderParts(); });
+document.getElementById("partsReload").addEventListener("click", function(){ partsLoaded = false; loadParts(true); });
 </script>
 </body>
 </html>
