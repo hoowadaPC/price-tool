@@ -1,11 +1,13 @@
-name: 価格データを毎日自動更新
+name: 価格データを15分ごとに自動更新
 
-# 毎日 12:17 と 17:45（日本時間）に買取価格を取得して prices.json を自動コミットする。
+# 15分ごと（毎時7分・22分・37分・52分、日本時間）に価格を取得して
+# prices.json / parts.json を自動コミットする。毎時0分ちょうどは GitHub 側が
+# 混み合って遅延・欠落しやすいため、7分ずらしてある（間隔は15分）。
+# 金額に変化が無い回はコミットしない（スクリプト側で判定）。
 # Actions タブから手動実行（workflow_dispatch）もできる。
 on:
   schedule:
-    - cron: "17 3 * * *" # UTC 03:17 = 日本時間 12:17
-    - cron: "45 8 * * *" # UTC 08:45 = 日本時間 17:45
+    - cron: "7,22,37,52 * * * *" # 15分ごと（日本時間でも毎時7・22・37・52分）
   workflow_dispatch: {}
 
 # prices.json をコミットするために書き込み権限が必要
@@ -41,7 +43,7 @@ jobs:
             git config user.name "github-actions[bot]"
             git config user.email "github-actions[bot]@users.noreply.github.com"
             git add prices.json parts.json
-            git commit -m "価格データを自動更新 ($(date -u +%Y-%m-%d))"
+            git commit -m "価格データを自動更新 ($(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M'))"
             git push
             echo "prices.json / parts.json を更新してコミットしました。" >> "$GITHUB_STEP_SUMMARY"
           else
