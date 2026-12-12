@@ -437,7 +437,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
   <div class="lead">
     <div class="lead-top"><h1>機種名を入れるだけ。<br><span>プライス用スペック</span>がすぐ作れる。</h1><button class="settings-btn" id="openSettingsBtn" type="button" aria-haspopup="dialog" aria-controls="adminModal">⚙ 設定</button></div>
     <p>ハードオフ等の買い取り・販売プライス作成用。<b>機種を選ぶ → 容量と状態を確認 → コピー</b>するだけです。DBにない機種も手入力で作れます。</p>
-    <p class="last-updated" id="lastUpdatedTop">💹 相場・買取価格データ 最終更新日：<span id="lastUpdatedDate">2026年12月5日</span>（内蔵スナップショット）</p>
+    <p class="last-updated" id="lastUpdatedTop">💹 相場・買取価格データ 最終更新日時：<span id="lastUpdatedDate">2026年12月5日</span>（内蔵スナップショット）</p>
   </div>
 
   <div class="main-tabs" role="tablist" aria-label="ツールの切り替え">
@@ -779,13 +779,14 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
       <div class="mx-notes" id="partsNotes"></div>
       <div class="mx-notes" id="partsExplain">
         <p>・この表は、今までExcelで作っていた「容量×種類」の価格表をページにしたものです。各グループとも左が販売価格・右が買取価格で、色の付いていない斜線セルは該当なしです。</p>
-        <p>・販売価格は自動更新です。AKIBA PC Hotline! の相場調査（メモリ／SSD／HDD、月2回）の最新記事から、毎日（スマホ価格と同じ 12:17／17:45）に自動計算します。計算式: メモリ＝調査の平均値（1枚あたり）×0.6、SSD＝容量ごとのモデル平均値の中央値×0.6（最安モデルの2倍を超える高額モデルは除外）、HDD＝同中央値×0.4。100円単位（1,000円未満は50円単位）に丸めます。</p>
+        <p>・販売価格は自動更新です。AKIBA PC Hotline! の相場調査（メモリ／SSD／HDD、月2回）の最新記事から、15分ごと（スマホ価格と同じタイミング）に自動計算します。計算式: メモリ＝調査の平均値（1枚あたり）×0.6、SSD＝容量ごとのモデル平均値の中央値×0.6（最安モデルの2倍を超える高額モデルは除外）、HDD＝同中央値×0.4。100円単位（1,000円未満は50円単位）に丸めます。</p>
         <p>・買取価格は、店の掛率（元のExcel表の「買取÷販売」から算出。DDR3は16〜20%、HDD小容量は17〜25%、DDR4/DDR5・大容量SSDは43〜56%）で、販売価格から自動計算します（買取＝販売×掛率）。掛率表は parts.json の buy_rates が正本です。</p>
         <p>・調査に対象が無いセル（DDR3、M.2 SATA、2.5 HDD、メモリ4GB、SSD/HDDの一部容量など）は、前回の販売価格のまま保持されます。斜線セルが自動で埋まることはありません。また安全装置として、計算値が前回値の±50%を超えるセルは自動反映せず保持し、parts.json の sale_auto.held に記録します。</p>
         <p>・係数や掛率を変えたいときは parts.json の sale_auto.rule／buy_rates を編集してください（自動取得スクリプト scripts/fetch_parts.py の SALE_RULE／BUY_RATES も同じ値に揃えてください）。</p>
+        <p>・表の上の「最終自動更新日時」は、金額が実際に変わって保存された日時（日本時間）です。15分ごとの取得で金額に変化が無かった回は、日時も金額もそのままになります（履歴を増やさないため）。</p>
         <p>・金額表の本体は別ファイル <code>parts.json</code> です。このページ（index.html）には金額データを入れていないので、プログラムをコピペで更新（index.html だけ差し替え）しても、parts.json を上書きしない限り金額表は消えません。parts.json が読み込めないときは金額を初期値でごまかさず、案内バナーとファイル選択を表示します。</p>
       </div>
-      <h3 class="parts-ref-head">📡 自動取得の相場（参考）— パソコン工房 買取の公開価格から毎日自動取得</h3>
+      <h3 class="parts-ref-head">📡 自動取得の相場（参考）— パソコン工房 買取の公開価格から15分ごとに自動取得</h3>
       <p class="mq" id="partsUpdated" style="font-weight:700"></p>
       <div class="seg parts-seg" role="tablist" aria-label="メモリとSSDの切り替え">
         <button id="partsCatAll" class="active" type="button">すべて</button>
@@ -800,7 +801,7 @@ footer{margin-top:20px;color:var(--muted);font-size:12px;line-height:1.7;text-al
     </div>
   </section>
 
-  <footer><span id="footerUpdated" style="font-weight:700">価格データ最終更新日：2026年12月5日（内蔵スナップショット）</span><br>収録機種はすべて日本国内で販売されたモデルです。スペックは価格.com・メーカー公式・キャリア公式・Wikipedia等で確認した内容のみを登録し、確認できない機種は収録していません（海外専売モデルは削除済み）。載っていない機種は、画面右上の「⚙ 設定」から管理者コードを入力した人だけが追加でき、追加分はこのブラウザに保存されて次回も選べます。端末リストはプログラム（index.html）とは別のファイル models.json で管理しているので、プログラムを更新しても、models.json を上書きしない限り追加した機種は消えません（書き出した models.json をGitHubに上げれば全店舗でも使えます）。メモリ・SSDの金額表も、プログラムとは別のファイル parts.json で管理しているので、同じくプログラム更新で上書きしない限り消えません。手入力だけでもプライスは作成でき、プレビュー下のリンクから価格.comで相場・スペックも確認できます。</footer>
+  <footer><span id="footerUpdated" style="font-weight:700">価格データ最終更新日時：2026年12月5日（内蔵スナップショット）</span><br>収録機種はすべて日本国内で販売されたモデルです。スペックは価格.com・メーカー公式・キャリア公式・Wikipedia等で確認した内容のみを登録し、確認できない機種は収録していません（海外専売モデルは削除済み）。載っていない機種は、画面右上の「⚙ 設定」から管理者コードを入力した人だけが追加でき、追加分はこのブラウザに保存されて次回も選べます。端末リストはプログラム（index.html）とは別のファイル models.json で管理しているので、プログラムを更新しても、models.json を上書きしない限り追加した機種は消えません（書き出した models.json をGitHubに上げれば全店舗でも使えます）。メモリ・SSDの金額表も、プログラムとは別のファイル parts.json で管理しているので、同じくプログラム更新で上書きしない限り消えません。手入力だけでもプライスは作成でき、プレビュー下のリンクから価格.comで相場・スペックも確認できます。</footer>
 </div>
 <div class="toast" id="toast">コピーしました ✓</div>
 
@@ -1263,15 +1264,15 @@ var PRICES = {
 // 無い場合（ローカル単体・プレビュー等）は内蔵スナップショットのまま動作する。
 var PRICES_UPDATED_AT = "2026-12-05"; // 内蔵スナップショット時点（同梱prices.jsonのupdated_atと一致）
 var PRICES_SOURCE = "内蔵スナップショット";
-function formatUpdatedJP(s){ var m=/^(\d{4})-(\d{2})-(\d{2})/.exec(s||""); return m ? (m[1]+"年"+(+m[2])+"月"+(+m[3])+"日") : (s||""); }
+function formatUpdatedJP(s){ var m=/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2}))?/.exec(s||""); if(!m) return s||""; var d=m[1]+"年"+(+m[2])+"月"+(+m[3])+"日"; return m[4] ? (d+" "+m[4]+":"+m[5]) : d; }
 function renderLastUpdated(n){
   var jp = formatUpdatedJP(PRICES_UPDATED_AT);
   var top = document.getElementById("lastUpdatedTop");
-  if(top) top.textContent = "💹 相場・買取価格データ 最終更新日：" + (jp||"―") + "（" + PRICES_SOURCE + (typeof n==="number" ? "・"+n+"件" : "") + "）";
+  if(top) top.textContent = "💹 相場・買取価格データ 最終更新日時：" + (jp||"―") + "（" + PRICES_SOURCE + (typeof n==="number" ? "・"+n+"件" : "") + "）";
   var f = document.getElementById("footerUpdated");
-  if(f) f.textContent = "価格データ最終更新日：" + (jp||"―") + "（" + PRICES_SOURCE + "）";
+  if(f) f.textContent = "価格データ最終更新日時：" + (jp||"―") + "（" + PRICES_SOURCE + "）";
   var el = document.getElementById("pricesUpdated");
-  if(el) el.textContent = "価格データ：" + PRICES_SOURCE + (jp ? "・最終更新日 " + jp : "") + (typeof n==="number" ? "（"+n+"件を反映）" : "");
+  if(el) el.textContent = "価格データ：" + PRICES_SOURCE + (jp ? "・最終更新日時 " + jp : "") + (typeof n==="number" ? "（"+n+"件を反映）" : "");
 }
 var PRICES_FETCHED_AT = ""; // prices.json を実際に取得できた時刻
 var PRICES_FETCH_STATE = "idle"; // idle|loading|ok|error
@@ -1280,7 +1281,7 @@ function renderPricesFetchStatus(){
   var el = document.getElementById("pricesFetchStatus");
   if(!el) return;
   if(PRICES_FETCH_STATE === "loading"){ el.textContent = "価格データ（prices.json）を取得中…"; return; }
-  if(PRICES_FETCH_STATE === "ok"){ el.textContent = "価格データ取得：" + PRICES_FETCHED_AT + " に最新の prices.json を読み込みました（データ最終更新日：" + (formatUpdatedJP(PRICES_UPDATED_AT) || "―") + "）。機種・容量を選び直すたびに取り直します。"; return; }
+  if(PRICES_FETCH_STATE === "ok"){ el.textContent = "価格データ取得：" + PRICES_FETCHED_AT + " に最新の prices.json を読み込みました（データ最終更新日時：" + (formatUpdatedJP(PRICES_UPDATED_AT) || "―") + "）。機種・容量を選び直すたびに取り直します。"; return; }
   if(PRICES_FETCH_STATE === "error"){ el.textContent = "価格データ（prices.json）を取得できませんでした。内蔵スナップショット（" + (formatUpdatedJP(PRICES_UPDATED_AT) || "―") + "）を表示しています。"; return; }
   el.textContent = "";
 }
@@ -1888,7 +1889,7 @@ function updateMarket(t){
     if(snap.market) h+='<div class="snap market-main"><small>'+escapeHtml(snap.market.label)+' — '+escapeHtml(snap.market.source)+'</small><strong>'+escapeHtml(snap.market.price)+'</strong><span>'+escapeHtml(snap.market.note)+'</span></div>';
     (snap.buy||[]).forEach(function(b){ h+='<div class="snap"><small>買取 — '+escapeHtml(b.site)+'</small><strong>'+escapeHtml(b.price)+'</strong><span>'+escapeHtml(b.note)+'</span></div>'; });
     h+='</div><p class="market-note" style="margin-top:8px">出典：各社公式買取価格表およびその転記まとめ（'+escapeHtml(snap.date)+'）。金額はスナップショットであり、現在の金額とは異なる場合があります。</p>';
-    if(PRICES_UPDATED_AT) h += '<p class="market-note">価格データ最終更新日：' + escapeHtml(formatUpdatedJP(PRICES_UPDATED_AT)) + '</p>';
+    if(PRICES_UPDATED_AT) h += '<p class="market-note">価格データ最終更新日時：' + escapeHtml(formatUpdatedJP(PRICES_UPDATED_AT)) + '</p>';
     box.innerHTML=h;
   }else{
     // 選択中の容量が未収録でも、同機種の別容量に相場がある場合は「参考」として
@@ -1903,7 +1904,7 @@ function updateMarket(t){
       refHtml+='<div class="snap"><small>参考：'+escapeHtml(cap)+' の'+escapeHtml(e.market.label)+' — '+escapeHtml(e.market.source)+'（選択中の '+escapeHtml(t.storage||"")+' の金額ではありません）</small><strong>'+escapeHtml(e.market.price)+'</strong><span>'+escapeHtml(e.market.note)+'</span></div>';
     });
     if(refHtml) refHtml='<div class="snap-grid" style="margin-top:8px">'+refHtml+'</div>';
-    box.innerHTML='<div class="market-empty">この機種・容量（'+escapeHtml(t.model)+' '+escapeHtml(t.storage||"")+'）の金額スナップショットは未収録です。集計元にこの容量の相場データが無い機種では、容量を変えても金額は変わりません。' + (refHtml ? '同機種の別容量の相場を「参考」として下に出しています。' : '下のリンクから各サイトで最新の相場・買取価格を確認してください。') + '</div>' + refHtml + (PRICES_UPDATED_AT ? '<p class="market-note" style="margin-top:8px">価格データ最終更新日：' + escapeHtml(formatUpdatedJP(PRICES_UPDATED_AT)) + '</p>' : '');
+    box.innerHTML='<div class="market-empty">この機種・容量（'+escapeHtml(t.model)+' '+escapeHtml(t.storage||"")+'）の金額スナップショットは未収録です。集計元にこの容量の相場データが無い機種では、容量を変えても金額は変わりません。' + (refHtml ? '同機種の別容量の相場を「参考」として下に出しています。' : '下のリンクから各サイトで最新の相場・買取価格を確認してください。') + '</div>' + refHtml + (PRICES_UPDATED_AT ? '<p class="market-note" style="margin-top:8px">価格データ最終更新日時：' + escapeHtml(formatUpdatedJP(PRICES_UPDATED_AT)) + '</p>' : '');
   }
   // 容量チップに「相場データ収録済み」の緑ドットを付ける（データの無い容量が一目で分かるように）
   var scEl=$("storageChips");
@@ -2475,7 +2476,7 @@ function renderMatrix(){
   order.forEach(function(key){
     var m = mx[key];
     if(!m) return;
-    h += '<div class="mx-group"><h3 class="mx-group-title">' + partsEsc(m.title) + '<span class="mx-basis">販売は自動更新（' + partsEsc(data.matrix_updated_at || "—") + '）・買取は掛率で自動計算</span></h3><div class="mx-pair">' + mxTable(m, "sale") + mxTable(m, "buy") + '</div></div>';
+    h += '<div class="mx-group"><h3 class="mx-group-title">' + partsEsc(m.title) + '<span class="mx-basis">販売は自動更新（' + partsEsc(formatUpdatedJP(data.matrix_updated_at) || "—") + '）・買取は掛率で自動計算</span></h3><div class="mx-pair">' + mxTable(m, "sale") + mxTable(m, "buy") + '</div></div>';
   });
   box.innerHTML = h || '<p class="market-note">マトリクス表のデータがありません。</p>';
   var nb = document.getElementById("partsNotes");
@@ -2503,7 +2504,7 @@ function renderParts(){
   if(!data){
     tbody.innerHTML = '<tr><td colspan="6" class="p-none">金額表（parts.json）が読み込めていません。</td></tr>';
     var upd0 = document.getElementById("partsUpdated");
-    if(upd0) upd0.textContent = "💾 自動取得データ 最終更新日：—（parts.json 未読込）";
+    if(upd0) upd0.textContent = "💾 自動取得データ 最終更新日時：—（parts.json 未読込）";
     var au0 = document.getElementById("partsAutoUpdated");
     if(au0) au0.textContent = "🔄 最終自動更新日時：—（parts.json 未読込）";
     return;
@@ -2536,9 +2537,9 @@ function renderParts(){
       + '<td>' + partsLinks(it) + '</td></tr>';
   }).join("");
   var upd = document.getElementById("partsUpdated");
-  if(upd) upd.textContent = "💾 自動取得データ 最終更新日：" + (data.updated_at || "—") + "（参考リスト収録 " + (data.items || []).length + " 項目／マトリクス表の販売価格 最終自動更新 " + (data.matrix_updated_at || "—") + "）";
+  if(upd) upd.textContent = "💾 自動取得データ 最終更新日時：" + (formatUpdatedJP(data.updated_at) || "—") + "（参考リスト収録 " + (data.items || []).length + " 項目／マトリクス表の販売価格 最終自動更新 " + (formatUpdatedJP(data.matrix_updated_at) || "—") + "）";
   var au = document.getElementById("partsAutoUpdated");
-  if(au) au.textContent = "🔄 最終自動更新日時：" + (((data.sale_auto || {}).updated_at) || data.matrix_updated_at || data.updated_at || "—") + "（販売価格）";
+  if(au) au.textContent = "🔄 最終自動更新日時：" + (formatUpdatedJP(((data.sale_auto || {}).updated_at) || data.matrix_updated_at || data.updated_at) || "—") + "（販売価格）";
 }
 function loadParts(force){
   var status = document.getElementById("partsFetchStatus");
@@ -2550,7 +2551,7 @@ function loadParts(force){
   }).then(function(d){
     if(!d || !Array.isArray(d.items) || !d.matrices) throw new Error("bad parts.json");
     applyPartsData(d, "parts.json");
-    if(status) status.textContent = "金額表は別ファイル parts.json から読み込みました（自動取得データ最終更新日：" + (d.updated_at || "—") + "）。マトリクス表の販売価格は自動更新（" + (d.matrix_updated_at || "—") + "）、買取価格は店の掛率で自動計算した金額です。プログラム（index.html）をコピペで更新しても、parts.json を上書きしない限りこの金額表は消えません。";
+    if(status) status.textContent = "金額表は別ファイル parts.json から読み込みました（自動取得データ最終更新日時：" + (formatUpdatedJP(d.updated_at) || "—") + "）。マトリクス表の販売価格は自動更新（" + (formatUpdatedJP(d.matrix_updated_at) || "—") + "）、買取価格は店の掛率で自動計算した金額です。プログラム（index.html）をコピペで更新しても、parts.json を上書きしない限りこの金額表は消えません。";
     renderParts();
   }).catch(function(){
     var cached = partsCacheLoad();
@@ -2601,7 +2602,7 @@ document.getElementById("partsReload").addEventListener("click", function(){ par
       if(!data || !Array.isArray(data.items) || !data.matrices){ try{ toast("金額表の形式ではありませんでした。parts.json を選んでください"); }catch(e2){} return; }
       applyPartsData(data, "file");
       var st = document.getElementById("partsFetchStatus");
-      if(st) st.textContent = "選択した parts.json から金額表を読み込みました（自動取得データ最終更新日：" + (data.updated_at || "—") + "）。";
+      if(st) st.textContent = "選択した parts.json から金額表を読み込みました（自動取得データ最終更新日時：" + (formatUpdatedJP(data.updated_at) || "—") + "）。";
       renderParts();
       try{ toast("金額表（parts.json）を読み込みました"); }catch(e2){}
     }).catch(function(){ try{ toast("ファイルを読み込めませんでした"); }catch(e2){} });

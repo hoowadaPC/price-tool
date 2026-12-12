@@ -69,6 +69,11 @@ def today_jst() -> str:
     return datetime.now(JST).strftime("%Y-%m-%d")
 
 
+def now_jst() -> str:
+    """最終更新日時として記録する現在時刻（日本時間・分まで）。"""
+    return datetime.now(JST).strftime("%Y-%m-%d %H:%M")
+
+
 def log(msg: str) -> None:
     print(f"[{datetime.now(JST).strftime('%H:%M:%S')}] {msg}", flush=True)
 
@@ -355,10 +360,11 @@ def run_usedlab(prices: dict, updated_keys: list, skipped: list) -> None:
                     continue
                 entry = prices.get(key)
                 if entry is None:
-                    entry = {"date": f"{today_jst()} 自動取得"}
+                    entry = {"date": f"{now_jst()} 自動取得"}
                     prices[key] = entry
                 if entry.get("market") != item:
                     entry["market"] = item
+                    entry["date"] = f"{now_jst()} 自動取得"
                     if key not in updated_keys:
                         updated_keys.append(key)
                     log(f"  OK {key} -> {item['price']}（{item['label']}）")
@@ -431,11 +437,11 @@ def main() -> int:
             log("  自動取得対象外（既存スナップショットを保持）")
 
         if changed:
-            entry["date"] = f"{today_jst()} 自動取得"
+            entry["date"] = f"{now_jst()} 自動取得"
             updated_keys.append(key)
 
     if updated_keys:
-        data["updated_at"] = today_jst()
+        data["updated_at"] = now_jst()
         log(f"更新: {len(updated_keys)} 件 -> {', '.join(updated_keys)}")
     else:
         log("更新: 0 件（取得できなかった分は前回の金額・日付のまま保持します）")

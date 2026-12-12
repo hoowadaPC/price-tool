@@ -8,7 +8,7 @@
 やること:
   parts.json の各項目について、買取サイトの公開価格表を取得し、
   取れた金額だけを parts.json に反映する。スマホ価格の fetch_prices.py と
-  同じ GitHub Actions（毎日 12:17 / 17:45 JST）から実行される。
+  同じ GitHub Actions（15分ごと）から実行される。
 
 取得元（2026-12-08 に実ページで確認）:
   - メモリ買取: パソコン工房 買取の検索結果ページ
@@ -389,7 +389,7 @@ def update_matrix_from_survey(data, dry_run=False):
         "source": "AKIBA PC Hotline! 相場調査（メモリ／SSD／HDD）",
         "articles": {k: {"title": v[1], "date": v[2], "url": v[0]} for k, v in latest.items()},
         "survey_periods": periods,
-        "updated_at": today_jst(),
+        "updated_at": now_jst(),
         "rule": SALE_RULE,
         "changed_cells": changed,
         "held": held,
@@ -399,6 +399,11 @@ def update_matrix_from_survey(data, dry_run=False):
 
 def today_jst() -> str:
     return datetime.now(JST).strftime("%Y-%m-%d")
+
+
+def now_jst() -> str:
+    """最終更新日時として記録する現在時刻（日本時間・分まで）。"""
+    return datetime.now(JST).strftime("%Y-%m-%d %H:%M")
 
 
 def log(msg: str) -> None:
@@ -509,10 +514,16 @@ def main() -> int:
             log(f"  SALE {c}")
         if not args.dry_run and matrix_changed:
             data["sale_auto"] = sale_record
-            data["matrix_updated_at"] = today_jst()
-            data["updated_at"] = today_jst()
+            data["matrix_updated_at"] = now_jst()
+            data["updated_at"] = now_jst()
         elif not args.dry_run:
-            # 変更が無くても取得記録（記事・調査日）だけは残す
+            # 変更が無くても取得記録（記事・調査日）だけは残す。
+            # ただし「最終自動更新日時」は金額が実際に変わった時刻を
+            # 指すので、前回の updated_at を引き継ぐ（取得しただけの
+            # 時刻で上書きしない）。
+            prev = (data.get("sale_auto") or {}).get("updated_at")
+            if prev:
+                sale_record["updated_at"] = prev
             data["sale_auto"] = sale_record
     else:
         log("マトリクス販売価格: 取得できなかったため前回の金額を保持します")
@@ -559,9 +570,11 @@ def main() -> int:
                 "site": "パソコン工房 買取",
                 "price": f"¥{row['price']:,}",
                 "note": note,
-                "date": today_jst(),
+                "date": now_jst(),
             }
-            if it.get("buy") != new_buy:
+            old_buy = it.get("buy") or {}
+            if (old_buy.get("site"), old_buy.get("price"), old_buy.get("note")) != \
+                    (new_buy["site"], new_buy["price"], new_buy["note"]):
                 it["buy"] = new_buy
                 updated.append(it["id"])
                 log(f"  OK {it['id']} -> {new_buy['price']}")
@@ -570,7 +583,7 @@ def main() -> int:
         time.sleep(REQUEST_INTERVAL_SEC)
 
     if updated:
-        data["updated_at"] = today_jst()
+        data["updated_at"] = now_jst()
         log(f"更新: {len(updated)} 件 -> {', '.join(updated)}")
     else:
         log("更新: 0 件（取得できなかった分は前回の金額・日付のまま保持します）")
