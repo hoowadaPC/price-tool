@@ -1,0 +1,49 @@
+name: 価格データを毎日自動更新
+
+# 毎日 12:17 と 17:45（日本時間）に買取価格を取得して prices.json を自動コミットする。
+# Actions タブから手動実行（workflow_dispatch）もできる。
+on:
+  schedule:
+    - cron: "17 3 * * *" # UTC 03:17 = 日本時間 12:17
+    - cron: "45 8 * * *" # UTC 08:45 = 日本時間 17:45
+  workflow_dispatch: {}
+
+# prices.json をコミットするために書き込み権限が必要
+permissions:
+  contents: write
+
+# 同時実行を防ぐ
+concurrency:
+  group: update-prices
+  cancel-in-progress: false
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリを取得
+        uses: actions/checkout@v4
+
+      - name: Python をセットアップ
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 買取価格を取得して prices.json を更新
+        run: python scripts/fetch_prices.py
+
+      - name: メモリ相場を取得して parts.json を更新
+        run: python scripts/fetch_parts.py
+
+      - name: 変更があればコミットして push
+        run: |
+          if [ -n "$(git status --porcelain prices.json parts.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add prices.json parts.json
+            git commit -m "価格データを自動更新 ($(date -u +%Y-%m-%d))"
+            git push
+            echo "prices.json / parts.json を更新してコミットしました。" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "価格に変更はありませんでした（取得できなかった分は前回データを保持）。" >> "$GITHUB_STEP_SUMMARY"
+          fi
