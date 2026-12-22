@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-23 07:24",
-  "matrix_updated_at": "2026-12-23 07:24",
+  "updated_at": "2026-12-23 08:45",
+  "matrix_updated_at": "2026-12-23 08:45",
   "note": "金額表の本体はこのファイルです。メモリ・SSDの金額表（matrices／buy_rates／notes／items／sale_auto）は、プログラム（index.html）とは別のファイルである、この parts.json にだけ入っています。index.html には金額データを入れていません。プログラムを更新するときは index.html だけを差し替えてください。このファイルを新しいセットの同名ファイルで上書きすると、自動更新された金額や掛率の編集が初期値に戻ってしまいます（上書き禁止。models.json／prices.json と同じ扱い）。このファイルを更新するのは GitHub Actions の自動更新（scripts/fetch_parts.py）と、掛率・係数を変えるときの手編集だけです。 メモリ・SSDの相場表です。上のマトリクス表（容量×種類）の販売価格は、AKIBA PC Hotline! の相場調査（メモリ／SSD／HDD、月2回）の最新記事から自動計算して、15分ごと（スマホ価格と同じタイミング）に自動更新します。計算式: メモリ＝調査の平均値（1枚あたり）×0.6、SSD＝容量ごとのモデル平均値の中央値×0.6（最安モデルの2倍を超える高額モデルは除外）、HDD＝同中央値×0.4。100円単位（1,000円未満は50円単位）に丸めます。買取価格は店の掛率（元Excel表から算出した parts.json の buy_rates）で、販売価格から自動計算します（買取＝販売×掛率）。調査に対象が無いセル（DDR3、M.2 SATA、2.5 HDD、メモリ4GB、SSD/HDDの一部容量など）は前回の販売価格を保持します。斜線セルは自動で埋めません。安全装置として、計算値が前回値の±50%を超えるセルは自動反映せず保持し、parts.json の sale_auto.held に記録します（今回: 4TB M.2 NVMe は計算値¥102,600が前回¥55,000の+87%のため保持）。係数や掛率を変えたいときは parts.json の sale_auto.rule／buy_rates を編集してください（スクリプト側の正本は scripts/fetch_parts.py の SALE_RULE／BUY_RATES）。下の「自動取得の相場（参考）」は、パソコン工房買取の公開価格表から自動取得できた分だけを入れます（取得できない項目は空欄のまま＝金額を作りません）。 【2026-12-08 手動見直し】manual_revision に記録の通り、AKIBA調査対象外セルの販売価格を中古ショップの現行価格で見直し、買取は全セル再計算した。この見直しを反映するには parts.json 自体の差し替えが必要（今回は例外的に parts.json もアップロード対象）。",
   "matrices": {
     "storage": {
@@ -139,14 +139,14 @@
             26000,
             37300,
             5000,
-            8800
+            9000
           ],
           "buy": [
             16700,
             8600,
             14200,
             2500,
-            3800
+            3900
           ]
         },
         {
@@ -173,7 +173,7 @@
             38000,
             62800,
             7500,
-            12500
+            12700
           ],
           "buy": [
             30800,
@@ -879,27 +879,27 @@
     "source": "AKIBA PC Hotline! 相場調査（メモリ／SSD／HDD）",
     "articles": {
       "ssd": {
-        "title": "SSDは大幅特価が一段落して上昇が目立つ、劇場版「チェンソーマン」とのコラボSSDが発売 [12月後半のSSD価格]イオシスが2027年新春福袋を予告、「大福袋」や「闇袋」「ジャンク福袋」など全4種類0.4mmの超短ストロークなアケコン用交換ボタン「OneFRAME TE」、24mm/30mmの2サイズビックカメラ、1月1日に「2027年福箱」を店頭販売ITPROTECHのマクロキーパッド「ちょい足しキーボード」に4キーモデルデュアルエアフロー構造を採用したミドルタワーケース「Okinos Air Cross Starship」が登場5G対応の6.5インチスマホ「Xperia 1 III」が42,800円！未使用品セール「Apple Watch SE 3」のGPSモデルが33,800円から、イオシスの未使用品が期間限定セール抹茶をその場でたてるラテ店「The Darumatcha」がオープン、声優「宮村優子」のコラボカフェ開催、「魚丼 秋葉原店」で1周年記念メニュー発売など～ 最近の秋葉原 飲食店編～おサイフケータイ対応の6.5インチスマホ「Xperia 1 II」が32,800円！未使用品セールTurtle Beachのゲームパッド「Rematch Wireless RGB」が登場、TMRスティック搭載フリップ・トゥ・タッチパッド設計のゲームパッド「Stealth Flip」がTurtle BeachからTurtle Beachのタッチスクリーン搭載ゲームパッド「Stealth Ultra II」が登場連載想い出のレトロゲームたち「みんなのゴルフ」シリーズのキーマンが始めて手がけた エニックス『No.1ゴルフ』Core i5-1245U+16GBメモリを搭載したDELLの13.3型ノートPCが47,800円から！中古品の期間限定セール   Impress Watchシリーズ 人気記事1時間24時間1週間1カ月もっと見るもっと見るもっと見るもっと見るipc.loader.queue.load.push(function(){  var e = new Date();  var query_string = '?' + e.getFullYear() + ('0' + (e.getMonth() + 1)).slice(-2) + e.getDate() + ('0' + e.getHours()).slice(-2);  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-latest', '/include/auto/watch/ranking/access_1_10.json'+query_string, 5, 'allsite-access-ranking');  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-daily', '/include/auto/watch/ranking/access_24_10.json'+query_string, 5, 'allsite-access-ranking');  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-weekly', '/include/auto/watch/ranking/access_168_10.json'+query_string, 5, 'allsite-access-ranking');  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-monthly', '/include/auto/watch/ranking/access_720_10.json'+query_string, 5, 'allsite-access-ranking');});#all-ranking-1-select:checked   ~ #all-ranking-1-list , #all-ranking-24-select:checked  ~ #all-ranking-24-list , #all-ranking-168-select:checked ~ #all-ranking-168-list , #all-ranking-720-select:checked ~ #all-ranking-720-list {   display: block; } input[name=\"all-ranking\"] {   display: none; } #extra .topics >p.hdg {   margin: 0; }#extra .ranking >ul#allsite-access-ranking-ul-latest {  padding:0;} #extra .list ul[id^=\"allsite-access-ranking-ul-\"] >li >span {   font-size: 12px;   line-height: 1.4; }   相場調査 2026年 記事一覧2026年2025年2024年2023年2022年2021年2020年2019年2018年2017年2016年2015年2014年2013年2025年秋葉原情報価格情報価格動向Ryzen 9000シリーズなど最大20％近い大幅特価、Core Ultra 200S Plusも特売 [12月前半のCPU価格]",
-        "date": "2026/12/10",
-        "url": "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2167053.html"
+        "title": "Seagate「BarraCuda」8TB HDDが一時3万円割れ、データセンター向けのSeagate「Exos M」32TB HDDが店頭販売 [12月後半のHDD価格]相場調査SSDは大幅特価が一段落して上昇が目立つ、劇場版「チェンソーマン」とのコラボSSDが発売 [12月後半のSSD価格]イオシスが2027年新春福袋を予告、「大福袋」や「闇袋」「ジャンク福袋」など全4種類0.4mmの超短ストロークなアケコン用交換ボタン「OneFRAME TE」、24mm/30mmの2サイズビックカメラ、1月1日に「2027年福箱」を店頭販売ITPROTECHのマクロキーパッド「ちょい足しキーボード」に4キーモデルデュアルエアフロー構造を採用したミドルタワーケース「Okinos Air Cross Starship」が登場5G対応の6.5インチスマホ「Xperia 1 III」が42,800円！未使用品セール「Apple Watch SE 3」のGPSモデルが33,800円から、イオシスの未使用品が期間限定セール抹茶をその場でたてるラテ店「The Darumatcha」がオープン、声優「宮村優子」のコラボカフェ開催、「魚丼 秋葉原店」で1周年記念メニュー発売など～ 最近の秋葉原 飲食店編～おサイフケータイ対応の6.5インチスマホ「Xperia 1 II」が32,800円！未使用品セールTurtle Beachのゲームパッド「Rematch Wireless RGB」が登場、TMRスティック搭載フリップ・トゥ・タッチパッド設計のゲームパッド「Stealth Flip」がTurtle BeachからTurtle Beachのタッチスクリーン搭載ゲームパッド「Stealth Ultra II」が登場連載想い出のレトロゲームたち「みんなのゴルフ」シリーズのキーマンが始めて手がけた エニックス『No.1ゴルフ』   Impress Watchシリーズ 人気記事1時間24時間1週間1カ月もっと見るもっと見るもっと見るもっと見るipc.loader.queue.load.push(function(){  var e = new Date();  var query_string = '?' + e.getFullYear() + ('0' + (e.getMonth() + 1)).slice(-2) + e.getDate() + ('0' + e.getHours()).slice(-2);  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-latest', '/include/auto/watch/ranking/access_1_10.json'+query_string, 5, 'allsite-access-ranking');  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-daily', '/include/auto/watch/ranking/access_24_10.json'+query_string, 5, 'allsite-access-ranking');  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-weekly', '/include/auto/watch/ranking/access_168_10.json'+query_string, 5, 'allsite-access-ranking');  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-monthly', '/include/auto/watch/ranking/access_720_10.json'+query_string, 5, 'allsite-access-ranking');});#all-ranking-1-select:checked   ~ #all-ranking-1-list , #all-ranking-24-select:checked  ~ #all-ranking-24-list , #all-ranking-168-select:checked ~ #all-ranking-168-list , #all-ranking-720-select:checked ~ #all-ranking-720-list {   display: block; } input[name=\"all-ranking\"] {   display: none; } #extra .topics >p.hdg {   margin: 0; }#extra .ranking >ul#allsite-access-ranking-ul-latest {  padding:0;} #extra .list ul[id^=\"allsite-access-ranking-ul-\"] >li >span {   font-size: 12px;   line-height: 1.4; }   相場調査 2026年 記事一覧2026年2025年2024年2023年2022年2021年2020年2019年2018年2017年2016年2015年2014年2013年2025年秋葉原情報価格情報価格動向Seagate「BarraCuda」8TB HDDが一時3万円割れ、データセンター向けのSeagate「Exos M」32TB HDDが店頭販売 [12月後半のHDD価格]",
+        "date": "2026/12/23",
+        "url": "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2167022.html"
+      },
+      "hdd": {
+        "title": "Seagate「BarraCuda」8TB HDDが一時3万円割れ、データセンター向けのSeagate「Exos M」32TB HDDが店頭販売 [12月後半のHDD価格]相場調査SSDは大幅特価が一段落して上昇が目立つ、劇場版「チェンソーマン」とのコラボSSDが発売 [12月後半のSSD価格]イオシスが2027年新春福袋を予告、「大福袋」や「闇袋」「ジャンク福袋」など全4種類0.4mmの超短ストロークなアケコン用交換ボタン「OneFRAME TE」、24mm/30mmの2サイズビックカメラ、1月1日に「2027年福箱」を店頭販売ITPROTECHのマクロキーパッド「ちょい足しキーボード」に4キーモデルデュアルエアフロー構造を採用したミドルタワーケース「Okinos Air Cross Starship」が登場5G対応の6.5インチスマホ「Xperia 1 III」が42,800円！未使用品セール「Apple Watch SE 3」のGPSモデルが33,800円から、イオシスの未使用品が期間限定セール抹茶をその場でたてるラテ店「The Darumatcha」がオープン、声優「宮村優子」のコラボカフェ開催、「魚丼 秋葉原店」で1周年記念メニュー発売など～ 最近の秋葉原 飲食店編～おサイフケータイ対応の6.5インチスマホ「Xperia 1 II」が32,800円！未使用品セールTurtle Beachのゲームパッド「Rematch Wireless RGB」が登場、TMRスティック搭載フリップ・トゥ・タッチパッド設計のゲームパッド「Stealth Flip」がTurtle BeachからTurtle Beachのタッチスクリーン搭載ゲームパッド「Stealth Ultra II」が登場連載想い出のレトロゲームたち「みんなのゴルフ」シリーズのキーマンが始めて手がけた エニックス『No.1ゴルフ』   Impress Watchシリーズ 人気記事1時間24時間1週間1カ月もっと見るもっと見るもっと見るもっと見るipc.loader.queue.load.push(function(){  var e = new Date();  var query_string = '?' + e.getFullYear() + ('0' + (e.getMonth() + 1)).slice(-2) + e.getDate() + ('0' + e.getHours()).slice(-2);  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-latest', '/include/auto/watch/ranking/access_1_10.json'+query_string, 5, 'allsite-access-ranking');  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-daily', '/include/auto/watch/ranking/access_24_10.json'+query_string, 5, 'allsite-access-ranking');  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-weekly', '/include/auto/watch/ranking/access_168_10.json'+query_string, 5, 'allsite-access-ranking');  ipc.watch.ajax.insertRanking('allsite-access-ranking-ul-monthly', '/include/auto/watch/ranking/access_720_10.json'+query_string, 5, 'allsite-access-ranking');});#all-ranking-1-select:checked   ~ #all-ranking-1-list , #all-ranking-24-select:checked  ~ #all-ranking-24-list , #all-ranking-168-select:checked ~ #all-ranking-168-list , #all-ranking-720-select:checked ~ #all-ranking-720-list {   display: block; } input[name=\"all-ranking\"] {   display: none; } #extra .topics >p.hdg {   margin: 0; }#extra .ranking >ul#allsite-access-ranking-ul-latest {  padding:0;} #extra .list ul[id^=\"allsite-access-ranking-ul-\"] >li >span {   font-size: 12px;   line-height: 1.4; }   相場調査 2026年 記事一覧2026年2025年2024年2023年2022年2021年2020年2019年2018年2017年2016年2015年2014年2013年2025年秋葉原情報価格情報価格動向Seagate「BarraCuda」8TB HDDが一時3万円割れ、データセンター向けのSeagate「Exos M」32TB HDDが店頭販売 [12月後半のHDD価格]",
+        "date": "2026/12/23",
+        "url": "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2167022.html"
       },
       "memory": {
         "title": "「DDR5-5600」を中心にDDR5メモリは続騰の動き、64GB×2枚組は全て50万円台に [12月前半のメモリ価格]",
         "date": "2026/12/10",
         "url": "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2163416.html"
-      },
-      "hdd": {
-        "title": "Seagate製32TB HDDが8ヶ月ぶりに再入荷、東芝「N300」の大容量モデルが再び値下がり [12月前半のHDD価格](2026/12/9)秋葉原情報価格情報価格動向SandiskからNAS向けSSDなど複数の新製品、価格面でもSandiskを中心に特価・下落の動きが顕著 [12月前半のSSD価格](2026/12/9)秋葉原情報価格情報価格動向「Core Ultra 5 245K」が初の3万円割れ、Ryzenは値上がりの動きが目立つ [11月後半のCPU価格]",
-        "date": "2026/11/26",
-        "url": "https://akiba-pc.watch.impress.co.jp/docs/price/monthly_repo/2163031.html"
       }
     },
     "survey_periods": {
-      "hdd": "2026年11月28日(土)～2026年12月5日(土)",
+      "hdd": "2026年12月12日(土)～2026年12月19日(土)",
       "memory": "2026年11月28日(土)～2026年12月5日(土)",
       "ssd": "2026年12月12日(土)～2026年12月19日(土)"
     },
-    "updated_at": "2026-12-23 07:24",
+    "updated_at": "2026-12-23 08:45",
     "rule": {
       "memory_factor": 0.6,
       "ssd_factor": 0.6,
@@ -908,18 +908,10 @@
       "guard_ratio": 0.5
     },
     "changed_cells": [
-      "storage 2TB 列0: 販売 ¥45,000 -> ¥38,900",
-      "storage 2TB 列2: 販売 ¥30,400 -> ¥37,300",
-      "storage 960GB〜1TB 列0: 販売 ¥18,900 -> ¥20,300",
-      "storage 500GB〜512GB 列2: 販売 ¥8,400 -> ¥9,100",
-      "storage 240GB〜256GB 列0: 販売 ¥5,900 -> ¥6,200",
-      "storage 257GB〜499GB 列2: 販売 ¥8,800 -> ¥8,700",
-      "storage 120GB〜128GB 列2: 販売 ¥3,300 -> ¥3,200",
-      "storage 4TB 列2: 販売 ¥63,100 -> ¥62,800"
+      "storage 4TB 列4: 販売 ¥12,500 -> ¥12,700",
+      "storage 2TB 列4: 販売 ¥8,800 -> ¥9,000"
     ],
-    "held": [
-      "storage 4TB 列0: 計算値 ¥99,400 が前回 ¥55,000 の±50%超のため保持（AKIBA調査 M.2 NVMe 容量帯のモデル平均値の中央値 ¥165,749）"
-    ]
+    "held": []
   },
   "storage_policy": "separate_file: 金額表は parts.json が本体。プログラム更新では index.html のみ差し替え、parts.json は上書き禁止",
   "manual_revision": {
